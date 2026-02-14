@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://cx0uqxdmdmdau"]
+
+[ext_resource type="Script" uid="uid://cvsjlx4w25yi" path="res://scripts/player.gd" id="1_3vyb7"]
+[ext_resource type="Texture2D" uid="uid://bg5nswhegygal" path="res://placeholder assets/icon.svg" id="2_g2els"]
+[ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="3_qhqgy"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qhqgy"]
+size = Vector2(138, 121)
+
+[node name="Player" type="CharacterBody2D" unique_id=287193624 node_paths=PackedStringArray("health")]
+script = ExtResource("1_3vyb7")
+health = NodePath("HealthComponent")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927243594]
+position = Vector2(4, -4)
+texture = ExtResource("2_g2els")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748629454]
+position = Vector2(3, -4.5)
+shape = SubResource("RectangleShape2D_qhqgy")
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1023331445]
+
+[node name="HealthComponent" type="Node" parent="." unique_id=1664446749]
+script = ExtResource("3_qhqgy")
+metadata/_custom_type_script = "uid://dylcxsd8wlnue"

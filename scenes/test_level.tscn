@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://x2n8414jq1st"]
+
+[ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="1_2venv"]
+[ext_resource type="Texture2D" uid="uid://bg5nswhegygal" path="res://placeholder assets/icon.svg" id="1_paw1w"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_paw1w"]
+size = Vector2(117.399994, 12.449999)
+
+[node name="TestLevel" type="Node2D" unique_id=1706428748]
+
+[node name="Player" parent="." unique_id=287193624 instance=ExtResource("1_2venv")]
+position = Vector2(-1, -62)
+
+[node name="Platform" type="StaticBody2D" parent="." unique_id=1562914264]
+position = Vector2(-10, 75)
+
+[node name="Sprite2D" type="Sprite2D" parent="Platform" unique_id=392771891]
+scale = Vector2(9.124, 1)
+texture = ExtResource("1_paw1w")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Platform" unique_id=1310367547]
+position = Vector2(0, 1.25)
+scale = Vector2(10, 10)
+shape = SubResource("RectangleShape2D_paw1w")
