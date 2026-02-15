@@ -8,7 +8,7 @@
 ==================================================
 
 ### Player Mechanics
-- [ ] Player State Machine: Idle, movement, attack, jump, etc. → Jordan Sierp
+- [ ] Player State Machine: Idle, movement, attack, jump, etc.
 - [ ] Player has a health system
 - [ ] Hit Detection
 - [ ] Movement System (Directional, Jump, Dash/Double Jump, Slide/Crouch)
