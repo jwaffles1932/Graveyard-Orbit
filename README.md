@@ -1,10 +1,12 @@
 # Graveyard Orbit – Design & Task Document
 
+> **Note:** The checkboxes below are for **reference only**. Progress should be tracked via **GitHub Issues** and the **Project Board**. They are not interactive in this Markdown file.
+
 ---
 
-## Mechanics:
+## Mechanics
 
-### Player Mechanics:
+### Player Mechanics
 - [ ] Player State Machine: Idle, movement, attack, jump, etc. → Jordan Sierp
 - [ ] Player has a health system
 - [ ] Hit Detection
@@ -12,9 +14,7 @@
 - [ ] Aiming System
 - [ ] Game Over / Death State
 
----
-
-### Enemy Mechanics / Stats:
+### Enemy Mechanics / Stats
 - [ ] Enemy State Machine: Idle, follow, attack, etc. → Jordan Sierp
 - [ ] Resistance & Vulnerability System
 - [ ] Standard Enemy
@@ -26,9 +26,7 @@
 - [ ] AI Tracking / Pathfinding
 - [ ] Ranged Tactical Positioning
 
----
-
-### Weapon Mechanics / Stats:
+### Weapon Mechanics / Stats
 - [ ] Weapon Swapping
 - [ ] Sword Implementation
 - [ ] Shotgun Implementation
@@ -36,24 +34,18 @@
 - [ ] Damage Balancing
 - [ ] Knockback System
 
----
-
-### Projectile Mechanics:
+### Projectile Mechanics
 - [ ] Projectile Spawning
 - [ ] Projectile Collision Detection
 - [ ] Damage Falloff (Shotgun)
 - [ ] Projectile Deflection (Shielded Enemy)
 
----
-
-### Enemy Spawning:
+### Enemy Spawning
 - [ ] Spawn Logic
 - [ ] Enemy Count Tracking
 - [ ] Spawn Locations
 
----
-
-### Wave Management:
+### Wave Management
 - [ ] Wave Counter
 - [ ] Difficulty Scaling
 - [ ] Arena Effects (e.g., zero gravity, debuffs)
@@ -61,40 +53,40 @@
 
 ---
 
-## UI:
+## UI
 
-### Player UI:
+### Player UI
 - [ ] Player Health Display
 - [ ] Weapon Indicator
 - [ ] Damage Feedback
 
-### Enemy UI:
+### Enemy UI
 - [ ] Enemy Health Indicators (if applicable)
 
-### Level / Gamestate UI:
+### Level / Gamestate UI
 - [ ] Current Wave Display
 - [ ] Enemies Remaining Counter
 - [ ] Score System (if implemented)
 
-### Menus:
+### Menus
 - [ ] Main Menu
 - [ ] Pause Menu
 - [ ] Game Over Screen
 
-### Transition Screens:
+### Transition Screens
 - [ ] Wave Transition Screen
 - [ ] Intro / Story Screen
 
 ---
 
-## Audio:
+## Audio
 
-### Music:
+### Music
 - [ ] Background Music
 - [ ] Combat Music
 - [ ] Menu Music
 
-### Sound Effects:
+### Sound Effects
 - [ ] Player Attack Sounds
 - [ ] Enemy Attack Sounds
 - [ ] Enemy Death Sounds
@@ -104,16 +96,16 @@
 
 ---
 
-## Animations & Pixel Art:
+## Animations & Pixel Art
 
-### Player Animations / Sprites:
+### Player Animations / Sprites
 - [ ] Idle
 - [ ] Movement
 - [ ] Attack
 - [ ] Jump
 - [ ] Death
 
-### Enemy Animations / Sprites:
+### Enemy Animations / Sprites
 - [ ] Standard Enemy
 - [ ] Crawler
 - [ ] Sniper
@@ -121,58 +113,57 @@
 - [ ] Shielded Enemy
 - [ ] Flying Enemy
 
-### Level Tilesets:
+### Level Tilesets
 - [ ] Arena Base Tiles
 - [ ] Platform Tiles
 - [ ] Hazard Tiles
 
-### Pickup Item Animations / Sprites:
+### Pickup Item Animations / Sprites
 - [ ] Health Pickup
 - [ ] Powerup Pickup
 - [ ] Special Weapon Pickup
 
-### Weapon Sprites:
+### Weapon Sprites
 - [ ] Sword
 - [ ] Shotgun
 - [ ] Rifle / Sniper
+> Note: Separate weapon sprites may not be necessary if weapons are fully integrated into player animations.
 
-> Note: Separate weapon sprites may not be necessary if weapons are fully integrated into player animations (e.g., baked into attack frames). If this approach is used, standalone weapon sprites can be omitted.
-
-### UI Elements / Textures:
+### UI Elements / Textures
 - [ ] Health Bar Assets
 - [ ] Wave Counter Assets
 - [ ] Menu UI Assets
 
-### Text Fonts:
+### Text Fonts
 - [ ] Primary Font
 - [ ] Stylized / Title Font
 
-### Shaders:
+### Shaders
 - [ ] Damage Flash
 - [ ] Arena Effects Shader
 - [ ] Lighting Effects (Optional)
 
-### Other Assets:
+### Other Assets
 - [ ] Background Art
 - [ ] Environmental Props
 
 ---
 
-## Level Design:
+## Level Design
 
-### Tutorial Levels / Test Levels:
+### Tutorial Levels / Test Levels
 - [ ] Basic level for testing mechanics
 
-### Main Levels:
+### Main Levels
 - [ ] Final Arena Layout
 - [ ] Hazard Placement
 - [ ] Pickup Placement
 
 ---
 
-## QA:
+## QA
 
-### Needs Testing:
+### Needs Testing
 - [ ] Player Movement
 - [ ] Combat Balance
 - [ ] Enemy AI Behavior
@@ -180,5 +171,5 @@
 - [ ] Arena Effects
 - [ ] Performance / Optimization
 
-### Bugs:
+### Bugs
 - [ ] (Add known bugs here)
