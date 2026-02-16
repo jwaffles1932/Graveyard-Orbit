@@ -6,11 +6,18 @@ class_name Player extends CharacterBody2D
 @onready var state_machine = $StateMachine
 var horizontal_input: float  = 0
 
+enum Facing {
+	Left,
+	Right
+}
+
+var _direction_facing = Facing.Right
+
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # Create list of player states and pass in self to set value in PlayerState constructor
 func _ready() -> void:
-	var player_states: Array[State] = [PlayerIdleState.new(self), PlayerMoveState.new(self)]
+	var player_states: Array[State] = [PlayerIdleState.new(self), PlayerMoveState.new(self), PlayerJumpState.new(self)]
 	state_machine.initialize_machine(player_states)
 
 func _physics_process(delta: float) -> void:
@@ -19,5 +26,24 @@ func _physics_process(delta: float) -> void:
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta
+		state_machine.transition(PlayerJumpState.state_name)
+		
 	
 	move_and_slide()
+	
+func handle_direction_facing() -> void:
+	var flip: = 0
+	
+	if horizontal_input < 0:
+		flip = 1
+	elif horizontal_input > 0:
+		flip = -1
+		
+	# Flip the player sprite
+	if flip == -1:
+		sprite.flip_h = false
+		_direction_facing = Facing.Right
+	elif flip == 1:
+		sprite.flip_h = true
+		_direction_facing = Facing.Left
+		
