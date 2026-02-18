@@ -2,14 +2,6 @@ class_name PlayerJumpState extends PlayerState
 
 static var state_name = "PlayerJumpState"
 
-const JUMP_FORCE: float = 500
-const MAX_JUMP_FORCE: float = 2000
-
-
-const  ACCELERATION: float = 20
-const  MAX_SPEED: float = 350
-const  STOP_FORCE: float = 5
-
 var _is_jumping: bool = false
 
 func get_state_name() -> String:
@@ -17,17 +9,16 @@ func get_state_name() -> String:
 	
 func enter() -> void:
 	if player.is_on_floor():
-		player.velocity.y = -JUMP_FORCE
+		player.velocity.y = -movement_stats.jump_force
 	
 	_is_jumping = true
-	
 	
 func state_process(_delta: float) -> void:
 	animation_player.play("player_jump")
 	player.handle_direction_facing()
 
 func state_physics_process(_delta: float) -> void:
-	var input: float = player.horizontal_input * ACCELERATION
+	var input: float = player.horizontal_input * movement_stats.aerial_acceleration
 	
 	# If player is on the ground exit state
 	if player.is_on_floor() and _is_jumping:
@@ -38,12 +29,12 @@ func state_physics_process(_delta: float) -> void:
 		pass
 	
 	# Process mid-air horizontal movement	
-	if abs(input) < ACCELERATION * 0.2:
-		player.velocity.x = move_toward(player.velocity.x, 0, STOP_FORCE)
+	if abs(input) < movement_stats.aerial_acceleration * 0.2:
+		player.velocity.x = move_toward(player.velocity.x, 0, movement_stats.aerial_deceleration)
 	else:
 		player.velocity.x += input
 	
-	player.velocity.x = clamp(player.velocity.x, -MAX_SPEED, MAX_SPEED)
+	player.velocity.x = clamp(player.velocity.x, -movement_stats.max_move_speed, movement_stats.max_move_speed)
 	
 func exit() -> void:
 	_is_jumping = false

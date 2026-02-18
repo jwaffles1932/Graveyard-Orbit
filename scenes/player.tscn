@@ -2,8 +2,15 @@
 
 [ext_resource type="Script" uid="uid://cvsjlx4w25yi" path="res://scripts/player/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dbf4ye8kyb6nd" path="res://placeholder assets/Characters/Player/ROBO WITH HANDS.png" id="2_dqkch"]
+[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="4_dqkch"]
+
+[sub_resource type="Resource" id="Resource_qlg0r"]
+resource_local_to_scene = true
+resource_name = "PlayerMovementStats"
+script = ExtResource("2_qlg0r")
+metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
 radius = 7.0
@@ -87,6 +94,7 @@ _data = {
 [node name="Player" type="CharacterBody2D" unique_id=287193624 node_paths=PackedStringArray("health")]
 script = ExtResource("1_3vyb7")
 health = NodePath("HealthComponent")
+movement_stats = SubResource("Resource_qlg0r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927243594]
 position = Vector2(4, -4)

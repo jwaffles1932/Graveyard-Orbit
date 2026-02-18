@@ -1,9 +1,11 @@
 class_name Player extends CharacterBody2D
 
 @export var health : HealthComponent
+@export var movement_stats: MovementStats
 @onready var sprite = $Sprite2D
 @onready var animation_player = $AnimationPlayer
 @onready var state_machine = $StateMachine
+
 var horizontal_input: float  = 0
 
 enum Facing {
