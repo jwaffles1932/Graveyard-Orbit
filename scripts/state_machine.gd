@@ -12,16 +12,24 @@ func initialize_machine(initial_states: Array[State]) -> void:
 		states[state.get_state_name()] = state
 		
 	current_state = initial_states[0]
+	
 	if is_log_enabled:
 		print("[%s]: Entering state \"%s\"" % [_parent_node_name, current_state.get_state_name()])
+	
 	current_state.enter()
 	
 func _process(delta: float) -> void:
-	current_state.state_process(delta)
+	if current_state:
+		current_state.state_process(delta)
+	else:
+		push_error("Current state is null")
 	
 func _physics_process(delta: float) -> void:
-	current_state.state_physics_process(delta)
-	
+	if current_state:
+		current_state.state_physics_process(delta)
+	else:
+		push_error("Current state is null")
+
 func transition(new_state_name: String):
 	var new_state: State = states.get(new_state_name)
 	var current_state_name = current_state.get_state_name()

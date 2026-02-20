@@ -1,0 +1,12 @@
+class_name Enemy extends CharacterBody2D
+
+@export var health : HealthComponent
+@export var movement_stats: MovementStats
+@onready var sprite = $Sprite2D
+@onready var animation_player = $AnimationPlayer
+@onready var state_machine = $StateMachine
+
+func _ready() -> void:
+	var enemy_states: Array[State] = [EnemyIdleState.new(self), EnemyFollowState.new(self), 
+	EnemyJumpState.new(self), EnemyAttackState.new(self)]
+	state_machine.initialize_machine(enemy_states)

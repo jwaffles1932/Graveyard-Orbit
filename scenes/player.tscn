@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cx0uqxdmdmdau"]
 
-[ext_resource type="Script" uid="uid://cvsjlx4w25yi" path="res://scripts/player/player.gd" id="1_3vyb7"]
+[ext_resource type="Script" uid="uid://cvsjlx4w25yi" path="res://scripts/player_scripts/player.gd" id="1_3vyb7"]
 [ext_resource type="Texture2D" uid="uid://dbf4ye8kyb6nd" path="res://placeholder assets/Characters/Player/ROBO WITH HANDS.png" id="2_dqkch"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="3_qhqgy"]

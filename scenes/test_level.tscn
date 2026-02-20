@@ -2,6 +2,13 @@
 
 [ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="1_2venv"]
 [ext_resource type="Texture2D" uid="uid://bg5nswhegygal" path="res://placeholder assets/icon.svg" id="1_paw1w"]
+[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_j6w7d"]
+
+[sub_resource type="Resource" id="Resource_j6w7d"]
+resource_local_to_scene = true
+resource_name = "PlayerMovementStats"
+script = ExtResource("2_j6w7d")
+metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_paw1w"]
 size = Vector2(117.399994, 12.449999)
@@ -10,6 +17,7 @@ size = Vector2(117.399994, 12.449999)
 
 [node name="Player" parent="." unique_id=287193624 instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
+movement_stats = SubResource("Resource_j6w7d")
 
 [node name="Platform" type="StaticBody2D" parent="." unique_id=1562914264]
 position = Vector2(-10, 75)
