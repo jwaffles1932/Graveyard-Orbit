@@ -1,4 +1,4 @@
-class_name State
+@abstract class_name State
 
 # Called by the state machine when this state is transtioned to
 func enter() -> void:

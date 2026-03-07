@@ -119,4 +119,3 @@ metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1466634147]
 script = ExtResource("4_dqkch")
-is_log_enabled = true
