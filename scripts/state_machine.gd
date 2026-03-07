@@ -32,7 +32,6 @@ func _physics_process(delta: float) -> void:
 
 func transition(new_state_name: String):
 	var new_state: State = states.get(new_state_name)
-	var current_state_name = current_state.get_state_name()
 	
 	if new_state == null:
 		push_error("The state: (%s) being transitioned to does not exist." % new_state_name)
@@ -49,5 +48,6 @@ func transition(new_state_name: String):
 		
 		current_state.enter()
 	else:
-		push_warning("State being transitioned to is the current state")
+		return
+		#push_warning("State being transitioned to is the current state")
 		

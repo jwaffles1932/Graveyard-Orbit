@@ -28,7 +28,7 @@ func state_physics_process(_delta: float) -> void:
 			state_machine.transition(PlayerMoveState.state_name)
 		pass
 	
-	# Process mid-air horizontal movement	
+	# Process mid-air horizontal movement
 	if abs(input) < movement_stats.aerial_acceleration * 0.2:
 		player.velocity.x = move_toward(player.velocity.x, 0, movement_stats.aerial_deceleration)
 	else:
