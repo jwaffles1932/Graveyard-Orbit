@@ -55,12 +55,19 @@ func build_graph() -> void:
 	add_graph_points()
 	
 	if !(_show_debug_graph):
-		#connect_points()
-		pass
+		connect_points()
 
-func draw_debug_line() -> void:
-	pass
-	
+
+func draw_debug_line(to: Vector2, from: Vector2, color: Color) -> void:
+	if _show_debug_graph:
+		draw_line(to, from, color)
+		
+
+func _draw():
+	# If the debug graph should be visible
+	if _show_debug_graph:
+		connect_points()
+
 func add_graph_points() -> void:
 	for tile in _used_tiles:
 		add_left_edge_point(tile)
@@ -313,3 +320,55 @@ func add_fall_point(tile: Vector2i) -> void:
 				point.is_fall_point = true
 		
 			add_visual_point(fall_tile, Color("#ef7d57"), .3)
+
+## CONNECT GRAPH POINTS ##
+
+func connect_points() -> void:
+	for point in _points_list:
+		connect_horizontal_points(point)
+		#connect_jump_points(point)
+		#connect_fall_point(point)
+
+
+func connect_horizontal_points(p1: GraphPoint) -> void:
+	if (p1.is_point_left_edge or p1.is_point_left_wall or p1.is_fall_point):
+		
+		var closest_point: GraphPoint = null
+		
+		for p2 in _points_list:
+			if p1.point_id == p2.point_id:
+				continue
+			
+			if ((p2.is_point_right_edge or p2.is_point_right_wall or p2.is_fall_point) and
+				(p2.graph_position.y == p1.graph_position.y and 
+				p2.graph_position.x > p1.graph_position.x)):
+				
+				if closest_point == null:
+					closest_point = GraphPoint.new(p2.point_id, p2.graph_position)
+				
+				if p2.graph_position.x < closest_point.graph_position.x:
+					closest_point.graph_position = p2.graph_position
+					closest_point.point_id = p2.point_id
+					
+			if closest_point != null:
+					
+				if (!horizontal_connection_cannot_be_made(p1.graph_position as Vector2i, 
+					closest_point.graph_position as Vector2i)):
+			
+					_astar_graph.connect_points(p1.point_id, closest_point.point_id)
+					draw_debug_line(p1.graph_position, closest_point.graph_position, Color(0, 1, 0, 1))
+				
+
+
+func horizontal_connection_cannot_be_made(p1: Vector2i, p2: Vector2i) -> bool:
+	var start_scan: Vector2i = local_to_map(p1)
+	var end_scan: Vector2i = local_to_map(p2)
+	
+	for i in range(start_scan.x, end_scan.x):
+		
+		if (get_cell_source_id(Vector2i(i, start_scan.y)) != CELL_IS_EMPTY or 
+			get_cell_source_id(Vector2i(i, start_scan.y + 1)) == CELL_IS_EMPTY):
+				
+			return true
+			
+	return false
