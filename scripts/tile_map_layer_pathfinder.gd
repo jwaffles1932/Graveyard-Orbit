@@ -10,13 +10,12 @@ class GraphPoint:
 	var is_point_right_wall: bool
 	var is_fall_point: bool
 	var is_positon_point: bool
-	var is_position_point: bool
 	var point_id: int
 	var graph_position: Vector2
 	
-	func _init(point_id: int, graph_position: Vector2) -> void:
-		self.point_id = point_id
-		self.graph_position = graph_position
+	func _init(_point_id: int, _graph_position: Vector2) -> void:
+		self.point_id = _point_id
+		self.graph_position = _graph_position
 		
 
 # If the graph points and lines should be drawn
@@ -27,6 +26,13 @@ class GraphPoint:
 @export var _jump_height: int = 4
 # Map boundary to draw graph in(optional)
 @export var _map_boundary: Array[Vector2i]
+
+## Set to 1 when the collision shape of the characters are smalller than the tile size /
+## If the collision shape of the characters are larger than the tile size, set it to be larger than
+## than the smallest multiple of their ratio, else characters won't fall down when they reach the edge
+## e.g. char size is 20px in the x-axis, and tile size is 16px, set this to 2 (16 * 2 > 20)  
+@export var fall_tile_horizontal_scan = 2
+#=====================================
 
 # The collision layer for the tiles
 const COLLISION_LAYER: int = 0 
@@ -59,9 +65,14 @@ func add_graph_points() -> void:
 	for tile in _used_tiles:
 		add_left_edge_point(tile)
 		add_right_edge_point(tile)
+		add_left_wall_point(tile)
+		add_right_wall_point(tile)
+		add_fall_point(tile)
 
+## HELPER FUNCTIONS ##
 
 func is_tile_in_graph(tile: Vector2i) -> int:
+	
 	var tile_local_positon: Vector2 = map_to_local(tile)
 	
 	if _astar_graph.get_point_count() > 0:
@@ -74,6 +85,22 @@ func is_tile_in_graph(tile: Vector2i) -> int:
 	# Return -1 if the tile has not been made a point in the graph
 	return -1
 
+func tile_above_exists(tile: Vector2i) -> bool:
+	
+	# Check to see if a tile doesn't exist above a given tile (y-1)
+	if (get_cell_source_id(Vector2i(tile.x, tile.y - 1)) == CELL_IS_EMPTY):
+		return false   # If it's empty, return false
+	
+	return true
+
+func get_graph_point(tile: Vector2i) -> GraphPoint:
+	
+	for point in _points_list:
+		if point.graph_position == map_to_local(tile):
+			
+			return point
+		
+	return null
 
 func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_factor: float = 1.0) -> void:
 	#If the graph should not be shown, return out of the method
@@ -92,81 +119,197 @@ func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_fa
 	visual_point.position = map_to_local(tile);    
 	add_child(visual_point)                      
 
-
 ## ADD TILE EDGE AND WALL POINTS ##
 
 func add_left_edge_point(tile: Vector2i) -> void:
-	# If the is a tile above the current tile, not a walkable surface, so return
+	# If there is a tile above the current tile, not a walkable surface, so return
 	if tile_above_exists(tile):
 		return
 		
 	# Check to see if tile to the left is empty
 	if get_cell_source_id(Vector2i(tile.x - 1, tile.y)) == CELL_IS_EMPTY:
-		var tile_above: Vector2i = Vector2i(tile.x, tile.y - 1)
+		var walkable_tile: Vector2i = Vector2i(tile.x, tile.y - 1)
 		
 		# Check to see if tile is already in the graph
-		var existing_point_id: int = is_tile_in_graph(tile_above)
+		var existing_point_id: int = is_tile_in_graph(walkable_tile)
 		
 		# If tile has not been added get next available point and the tile
 		if existing_point_id == -1:
 			var point_id: int = _astar_graph.get_available_point_id()
-			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(tile_above) as Vector2i)
+			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
 			graph_point.is_point_left_edge = true
 			
 			_points_list.append(graph_point)
-			_astar_graph.add_point(point_id, map_to_local(tile_above) as Vector2i)
+			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			add_visual_point(tile_above)
+			add_visual_point(walkable_tile)
 		else:
 			#flag that it's a left edge
 			for point in _points_list:
 				if point.point_id == existing_point_id:
 					point.is_point_left_edge = true
 			
-			add_visual_point(tile_above, Color("#73eff7"))
+			add_visual_point(walkable_tile, Color("#73eff7"))
 
 
-func add_right_edge_point(tile: Vector2i):
-	# If the is a tile above the current tile, not a walkable surface, so return
+func add_right_edge_point(tile: Vector2i) -> void:
+	# If there is a tile above the current tile, not a walkable surface, so return
 	if tile_above_exists(tile):
 		return
 		
 	# Check to see if tile to the right is empty
 	if get_cell_source_id(Vector2i(tile.x + 1, tile.y)) == CELL_IS_EMPTY:
-		var tile_above: Vector2i = Vector2i(tile.x, tile.y - 1)
+		var walkable_tile: Vector2i = Vector2i(tile.x, tile.y - 1)
 		
 		# Check to see if tile is already in the graph
-		var existing_point_id: int = is_tile_in_graph(tile_above)
+		var existing_point_id: int = is_tile_in_graph(walkable_tile)
 		
 		# If tile has not been added get next available point and the tile
 		if existing_point_id == -1:
 			var point_id: int = _astar_graph.get_available_point_id()
-			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(tile_above) as Vector2i)
+			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
 			graph_point.is_point_right_edge = true
 			
 			_points_list.append(graph_point)
-			_astar_graph.add_point(point_id, map_to_local(tile_above) as Vector2i)
+			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			add_visual_point(tile_above, Color("#94b0c2"))
+			add_visual_point(walkable_tile, Color("#94b0c2"))
 		else:
 			# Flag that it's a right edge
 			for point in _points_list:
 				if point.point_id == existing_point_id:
 					point.is_point_right_edge = true
 			
-			add_visual_point(tile_above, Color("#ffcd75"))
+			add_visual_point(walkable_tile, Color("#ffcd75"))
 
 
+func add_left_wall_point(tile: Vector2i) -> void:
+	# If there is a tile above the current tile, not a walkable surface, so return
+	if tile_above_exists(tile):
+		return
+		
+	# Cell to the left of the walkable space is filled then it is next to a wall 
+	if get_cell_source_id(Vector2i(tile.x - 1, tile.y - 1)) != CELL_IS_EMPTY:
+		var  walkable_tile: Vector2i = Vector2i(tile.x, tile.y - 1)
+		
+		# Check to see if tile is already in the graph
+		var existing_point_id: int = is_tile_in_graph(walkable_tile)
+		
+		# If tile has not been added get next available point and add the tile
+		if existing_point_id == -1:
+			var point_id = _astar_graph.get_available_point_id()
+			var graph_point = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
+			
+			graph_point.is_point_left_wall = true
+			
+			_points_list.append(graph_point)
+			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
+			
+			add_visual_point(walkable_tile, Color(0, 0, 0, 1))
+		else:
+			for point in _points_list:
+				# Flag that it's a left wall
+				if point.point_id == existing_point_id:
+					point.is_point_left_wall = true
+			
+			add_visual_point(walkable_tile, Color(0, 0, 1, 1), .45) # Add a blue small point
 
 
-func tile_above_exists(tile: Vector2i) -> bool:
+func add_right_wall_point(tile: Vector2i) -> void:
+	# If there is a tile above the current tile, not a walkable surface, so return
+	if tile_above_exists(tile):
+		return
+		
+	# Cell to the right of the walkable space is filled then it is next to a wall 
+	if get_cell_source_id(Vector2i(tile.x + 1, tile.y - 1)) != CELL_IS_EMPTY:
+		var  walkable_tile: Vector2i = Vector2i(tile.x, tile.y - 1)
+		
+		# Check to see if tile is already in the graph
+		var existing_point_id: int = is_tile_in_graph(walkable_tile)
+		
+		# If tile has not been added get next available point and add the tile
+		if existing_point_id == -1:
+			var point_id = _astar_graph.get_available_point_id()
+			var graph_point = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
+			
+			graph_point.is_point_right_wall = true
+			
+			_points_list.append(graph_point)
+			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
+			
+			add_visual_point(walkable_tile, Color(0, 0, 0, 1))
+		else:
+			for point in _points_list:
+				# Flag that it's a right wall
+				if point.point_id == existing_point_id:
+					point.is_point_right_wall = true
+					
+			add_visual_point(walkable_tile, Color("#566c86"), .65)
+
+## ADD FALL POINTS ##
+
+func get_fall_point_scan_start(tile: Vector2i) -> Vector2i:
+	var tile_above: Vector2i = Vector2i(tile.x, tile.y - 1)
+	var point: GraphPoint = get_graph_point(tile_above)
 	
-	# Check to see if a tile doesn't exist above a given tile (y-1)
-	if (get_cell_source_id(Vector2i(tile.x, tile.y - 1)) == CELL_IS_EMPTY):
-		return false   # If it's empty, return false
 	
-	return true
+	if point == null:
+		return Vector2i.MAX # This represents the not found state
+	
+	var tile_scan: Vector2i = Vector2i.ZERO
+	
+	if point.is_point_left_edge:
+		# Start scan to the left of the edge
+		tile_scan = Vector2i(tile.x - fall_tile_horizontal_scan, tile.y - 1)
+		return tile_scan
+	elif point.is_point_right_edge:
+		# Start scan to the right of the edge
+		tile_scan = Vector2i(tile.x + fall_tile_horizontal_scan, tile.y - 1)
+		return tile_scan
+		
+	return Vector2i.MAX
 
- 
+
+func find_fall_point(tile: Vector2i) -> Vector2i:
+	var scan = get_fall_point_scan_start(tile)
+	
+	if scan == Vector2i.MAX:
+		return Vector2i.MAX
+	
+	var fall_tile: Vector2i = Vector2i.MAX
+	
+	for i in MAX_TILE_FALL_SCAN_DEPTH:
+		if get_cell_source_id(Vector2i(scan.x, scan.y + 1)) != CELL_IS_EMPTY:
+			fall_tile = scan
+			break
+		
+		scan.y += 1
+		
+	return fall_tile
+
+
+func add_fall_point(tile: Vector2i) -> void:
+	var fall_tile: Vector2i = find_fall_point(tile) 
+	
+	if fall_tile == Vector2i.MAX:
+		return
+	
+	var exsiting_point_id: int = is_tile_in_graph(fall_tile)
+	
+	if exsiting_point_id == -1:
+		var point_id: int = _astar_graph.get_available_point_id()
+		var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(fall_tile) as Vector2i)
+		
+		graph_point.is_fall_point = true
+		
+		_points_list.append(graph_point)
+		_astar_graph.add_point(point_id, map_to_local(fall_tile) as Vector2i)
+		add_visual_point(fall_tile, Color(1, .35, .1, 1), .35)
+	else:
+		for point in _points_list:
+			if point.point_id == exsiting_point_id:
+				point.is_fall_point = true
+		
+			add_visual_point(fall_tile, Color("#ef7d57"), .3)
