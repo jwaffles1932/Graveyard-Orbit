@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bl4bx3dvtq4gq"]
+
+[ext_resource type="Texture2D" uid="uid://cb3cv45cbkj86" path="res://placeholder assets/Graph Point/graph point.png" id="1_dnhol"]
+
+[node name="GraphPoint" type="Sprite2D" unique_id=1384818040]
+texture = ExtResource("1_dnhol")

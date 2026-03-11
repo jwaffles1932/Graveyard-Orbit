@@ -5,7 +5,7 @@
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
 
-[sub_resource type="Resource" id="Resource_j6w7d"]
+[sub_resource type="Resource" id="Resource_x4b8f"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -733,7 +733,7 @@ sources/0 = SubResource("TileSetAtlasSource_x4b8f")
 
 [node name="Player" parent="." unique_id=287193624 instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_j6w7d")
+movement_stats = SubResource("Resource_x4b8f")
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=389467593]
 
