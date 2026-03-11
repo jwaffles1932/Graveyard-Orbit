@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://b80rnuj6ki214"]
+
+[node name="Sword" type="Node2D" unique_id=1266664139]
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=384250924]
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2066367728]

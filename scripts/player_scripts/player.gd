@@ -1,5 +1,7 @@
 class_name Player extends CharacterBody2D
 
+const bulletPath = preload('res://scenes/bullet.tscn')
+
 @export var health : HealthComponent
 @export var movement_stats: MovementStats
 @onready var sprite = $Sprite2D
@@ -31,6 +33,9 @@ func _physics_process(delta: float) -> void:
 		state_machine.transition(PlayerJumpState.state_name)
 		
 	
+	if Input.is_action_just_pressed("attack"):
+		shoot()
+	
 	move_and_slide()
 	
 func handle_direction_facing() -> void:
@@ -49,3 +54,8 @@ func handle_direction_facing() -> void:
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
 		
+
+func shoot():
+	var bullet = bulletPath.instantiate()
+	owner.add_child(bullet)
+	bullet.transform = $Weapon.global_transform
