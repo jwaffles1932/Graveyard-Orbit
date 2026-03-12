@@ -4,10 +4,10 @@ class_name TileMapLayerPathFinder extends TileMapLayer
 const GRAPH_POINT_SCENE_FILEPATH: String = "res://scenes/graph_point.tscn"
 
 class GraphPoint:
-	var is_point_left_edge: bool
-	var is_point_right_edge: bool
-	var is_point_left_wall: bool
-	var is_point_right_wall: bool
+	var is_left_edge: bool
+	var is_right_edge: bool
+	var is_left_wall: bool
+	var is_right_wall: bool
 	var is_fall_point: bool
 	var is_positon_point: bool
 	var point_id: int
@@ -31,7 +31,7 @@ class GraphPoint:
 ## If the collision shape of the characters are larger than the tile size, set it to be larger than
 ## than the smallest multiple of their ratio, else characters won't fall down when they reach the edge
 ## e.g. char size is 20px in the x-axis, and tile size is 16px, set this to 2 (16 * 2 > 20)  
-@export var fall_tile_horizontal_scan = 2
+@export var fall_tile_horizontal_scan = 1
 #=====================================
 
 # The collision layer for the tiles
@@ -145,7 +145,7 @@ func add_left_edge_point(tile: Vector2i) -> void:
 			var point_id: int = _astar_graph.get_available_point_id()
 			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			graph_point.is_point_left_edge = true
+			graph_point.is_left_edge = true
 			
 			_points_list.append(graph_point)
 			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
@@ -155,7 +155,7 @@ func add_left_edge_point(tile: Vector2i) -> void:
 			#flag that it's a left edge
 			for point in _points_list:
 				if point.point_id == existing_point_id:
-					point.is_point_left_edge = true
+					point.is_left_edge = true
 			
 			add_visual_point(walkable_tile, Color("#73eff7"))
 
@@ -177,7 +177,7 @@ func add_right_edge_point(tile: Vector2i) -> void:
 			var point_id: int = _astar_graph.get_available_point_id()
 			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			graph_point.is_point_right_edge = true
+			graph_point.is_right_edge = true
 			
 			_points_list.append(graph_point)
 			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
@@ -187,7 +187,7 @@ func add_right_edge_point(tile: Vector2i) -> void:
 			# Flag that it's a right edge
 			for point in _points_list:
 				if point.point_id == existing_point_id:
-					point.is_point_right_edge = true
+					point.is_right_edge = true
 			
 			add_visual_point(walkable_tile, Color("#ffcd75"))
 
@@ -209,7 +209,7 @@ func add_left_wall_point(tile: Vector2i) -> void:
 			var point_id = _astar_graph.get_available_point_id()
 			var graph_point = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			graph_point.is_point_left_wall = true
+			graph_point.is_left_wall = true
 			
 			_points_list.append(graph_point)
 			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
@@ -219,7 +219,7 @@ func add_left_wall_point(tile: Vector2i) -> void:
 			for point in _points_list:
 				# Flag that it's a left wall
 				if point.point_id == existing_point_id:
-					point.is_point_left_wall = true
+					point.is_left_wall = true
 			
 			add_visual_point(walkable_tile, Color(0, 0, 1, 1), .45) # Add a blue small point
 
@@ -241,7 +241,7 @@ func add_right_wall_point(tile: Vector2i) -> void:
 			var point_id = _astar_graph.get_available_point_id()
 			var graph_point = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
 			
-			graph_point.is_point_right_wall = true
+			graph_point.is_right_wall = true
 			
 			_points_list.append(graph_point)
 			_astar_graph.add_point(point_id, map_to_local(walkable_tile) as Vector2i)
@@ -251,7 +251,7 @@ func add_right_wall_point(tile: Vector2i) -> void:
 			for point in _points_list:
 				# Flag that it's a right wall
 				if point.point_id == existing_point_id:
-					point.is_point_right_wall = true
+					point.is_right_wall = true
 					
 			add_visual_point(walkable_tile, Color("#566c86"), .65)
 
@@ -267,11 +267,11 @@ func get_fall_point_scan_start(tile: Vector2i) -> Vector2i:
 	
 	var tile_scan: Vector2i = Vector2i.ZERO
 	
-	if point.is_point_left_edge:
+	if point.is_left_edge:
 		# Start scan to the left of the edge
 		tile_scan = Vector2i(tile.x - fall_tile_horizontal_scan, tile.y - 1)
 		return tile_scan
-	elif point.is_point_right_edge:
+	elif point.is_right_edge:
 		# Start scan to the right of the edge
 		tile_scan = Vector2i(tile.x + fall_tile_horizontal_scan, tile.y - 1)
 		return tile_scan
@@ -326,12 +326,13 @@ func add_fall_point(tile: Vector2i) -> void:
 func connect_points() -> void:
 	for point in _points_list:
 		connect_horizontal_points(point)
-		#connect_jump_points(point)
-		#connect_fall_point(point)
+		connect_jump_points(point)
+		connect_fall_point(point)
 
 
 func connect_horizontal_points(p1: GraphPoint) -> void:
-	if (p1.is_point_left_edge or p1.is_point_left_wall or p1.is_fall_point):
+
+	if (p1.is_left_edge or p1.is_left_wall or p1.is_fall_point):
 		
 		var closest_point: GraphPoint = null
 		
@@ -339,9 +340,11 @@ func connect_horizontal_points(p1: GraphPoint) -> void:
 			if p1.point_id == p2.point_id:
 				continue
 			
-			if ((p2.is_point_right_edge or p2.is_point_right_wall or p2.is_fall_point) and
-				(p2.graph_position.y == p1.graph_position.y and 
-				p2.graph_position.x > p1.graph_position.x)):
+			if (
+					(p2.is_right_edge or p2.is_right_wall or p2.is_fall_point) 
+					and (p2.graph_position.y == p1.graph_position.y 
+					and p2.graph_position.x > p1.graph_position.x)
+			):
 				
 				if closest_point == null:
 					closest_point = GraphPoint.new(p2.point_id, p2.graph_position)
@@ -357,7 +360,82 @@ func connect_horizontal_points(p1: GraphPoint) -> void:
 			
 					_astar_graph.connect_points(p1.point_id, closest_point.point_id)
 					draw_debug_line(p1.graph_position, closest_point.graph_position, Color(0, 1, 0, 1))
-				
+
+
+func connect_jump_points(p1: GraphPoint) -> void:
+	for p2 in _points_list:
+		connect_horizontal_platform_jumps(p1, p2)
+		connect_diagonal_jump_right_edge_to_left_edge(p1, p2)
+		connect_diagonal_jump_left_edge_to_right_edge(p1, p2)
+
+
+func connect_horizontal_platform_jumps(p1: GraphPoint, p2: GraphPoint) -> void:
+	if p1.point_id == p2.point_id:
+		return
+	
+	if (p1.graph_position.y == p2.graph_position.y) and (p1.is_right_edge and p2.is_left_edge):
+		
+		if p2.graph_position.x > p1.graph_position.x:
+			var p1_map: Vector2i = local_to_map(p1.graph_position)
+			var p2_map: Vector2i = local_to_map(p2.graph_position)
+			
+			if p1_map.distance_to(p2_map) <= _jump_distance:
+				_astar_graph.connect_points(p1.point_id, p2.point_id)
+				draw_debug_line(p1.graph_position, p2.graph_position, Color(0, 1, 0, 1))
+
+
+func connect_diagonal_jump_right_edge_to_left_edge(p1: GraphPoint, p2: GraphPoint) -> void:
+	if p1.is_right_edge:
+		var p1_map: Vector2i = local_to_map(p1.graph_position)
+		var p2_map: Vector2i = local_to_map(p2.graph_position)
+		
+		if (	
+				p2.is_left_edge
+				and p2.graph_position.x > p1.graph_position.x
+				and p2.graph_position.y > p1.graph_position.y
+				and p2_map.distance_to(p1_map) < _jump_distance
+		):
+			_astar_graph.connect_points(p1.point_id, p2.point_id)
+			draw_debug_line(p1.graph_position, p2.graph_position, Color(0, 1, 0, 1))
+
+
+func connect_diagonal_jump_left_edge_to_right_edge(p1: GraphPoint, p2: GraphPoint) -> void:
+	if p1.is_left_edge:
+		var p1_map: Vector2i = local_to_map(p1.graph_position)
+		var p2_map: Vector2i = local_to_map(p2.graph_position)
+		
+		if (	
+				p2.is_right_edge
+				and p2.graph_position.x < p1.graph_position.x
+				and p2.graph_position.y > p1.graph_position.y
+				and p2_map.distance_to(p1_map) < _jump_distance
+		):
+			_astar_graph.connect_points(p1.point_id, p2.point_id)
+			draw_debug_line(p1.graph_position, p2.graph_position, Color(0, 1, 0, 1))
+
+
+func connect_fall_point(p1: GraphPoint) -> void:
+	if p1.is_left_edge or p1.is_right_edge:
+		
+		# find_fall_points expects the exact tile coordinate. The points in the graph is one tile above: y-1
+		# Therefore we adjust the y position with: y += 1
+		var tile_pos: Vector2i = local_to_map(p1.graph_position)
+		tile_pos.y += 1  # Adjust because graph point is one tile above
+		
+		var fall_point: Vector2i = find_fall_point(tile_pos)
+		if fall_point != Vector2i.MAX:
+			
+			var graph_point: GraphPoint = get_graph_point(fall_point)
+			var p1_map: Vector2i = local_to_map(graph_point.graph_position)
+			var p2_map: Vector2i = local_to_map(p1.graph_position)
+			
+			if p1_map.distance_to(p2_map) <= _jump_height:
+				_astar_graph.connect_points(p1.point_id, graph_point.point_id)
+				draw_debug_line(p1.graph_position, graph_point.graph_position, Color(0, 1, 0, 1))
+			else:
+				# Only allow edge -> fall_tile direction
+				_astar_graph.connect_points(p1.point_id, graph_point.point_id, false) 
+				draw_debug_line(p1.graph_position, graph_point.graph_position, Color(1, 1, 0, 1))
 
 
 func horizontal_connection_cannot_be_made(p1: Vector2i, p2: Vector2i) -> bool:
@@ -365,7 +443,8 @@ func horizontal_connection_cannot_be_made(p1: Vector2i, p2: Vector2i) -> bool:
 	var end_scan: Vector2i = local_to_map(p2)
 	
 	for i in range(start_scan.x, end_scan.x):
-		
+		# Checks if the connection will be made through a wall or across a gap
+		# Connection will not be made if this is the case
 		if (get_cell_source_id(Vector2i(i, start_scan.y)) != CELL_IS_EMPTY or 
 			get_cell_source_id(Vector2i(i, start_scan.y + 1)) == CELL_IS_EMPTY):
 				
