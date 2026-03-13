@@ -1,8 +1,8 @@
 extends Node
 
 @export var enemy_scene: PackedScene
+@export var spawn_points: Array[Marker2D] = []
 @export var min_spawn_distance: float = 200.0
-@export var pathfinder: TileMapLayerPathFinder
 
 var current_wave = 0
 var enemies_alive = 0
@@ -21,17 +21,16 @@ func get_spawn_position() -> Vector2:
 	var player = get_tree().get_first_node_in_group("player")
 	var player_pos = player.global_position
 	
-	# Get all valid graph points far enough from player
-	var valid_points = pathfinder._points_list.filter(func(p):
-		return p.graph_position.distance_to(player_pos) >= min_spawn_distance
+	# Filter spawn points far enough from player
+	var valid_points = spawn_points.filter(func(p):
+		return p.global_position.distance_to(player_pos) >= min_spawn_distance
 	)
 	
+	# Fall back to all points if none are valid
 	if valid_points.is_empty():
-		return player_pos + Vector2(min_spawn_distance, 0)
+		valid_points = spawn_points
 	
-	# Pick a random valid point
-	var random_point = valid_points[randi() % valid_points.size()]
-	return random_point.graph_position + Vector2(0, -8)
+	return valid_points[randi() % valid_points.size()].global_position
 
 func spawn_enemy(pos: Vector2):
 	var enemy = enemy_scene.instantiate()
