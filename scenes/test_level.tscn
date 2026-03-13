@@ -4,8 +4,10 @@
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_j6w7d"]
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
+[ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
+[ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="6_88ety"]
 
-[sub_resource type="Resource" id="Resource_x4b8f"]
+[sub_resource type="Resource" id="Resource_ahbqi"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -733,7 +735,7 @@ sources/0 = SubResource("TileSetAtlasSource_x4b8f")
 
 [node name="Player" parent="." unique_id=287193624 instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_x4b8f")
+movement_stats = SubResource("Resource_ahbqi")
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=389467593]
 
@@ -748,3 +750,19 @@ tile_map_data = PackedByteArray("AAD/////AAANAA4AAAD//wAAAAANAA8AAAAAAP//AAAOAA4
 tile_set = SubResource("TileSet_tmr53")
 script = ExtResource("4_x4b8f")
 _jump_distance = 5
+
+[node name="WaveManager" type="Node" parent="." unique_id=134946570]
+script = ExtResource("5_qcd3b")
+enemy_scene = ExtResource("6_88ety")
+
+[node name="SpawnPoint1" type="Marker2D" parent="WaveManager" unique_id=586963811]
+position = Vector2(342, -96)
+
+[node name="SpawnPoint2" type="Marker2D" parent="WaveManager" unique_id=1965397933]
+position = Vector2(325, -296)
+
+[node name="SpawnPoint3" type="Marker2D" parent="WaveManager" unique_id=2141669715]
+position = Vector2(-305, -362)
+
+[node name="SpawnPoint4" type="Marker2D" parent="WaveManager" unique_id=43410664]
+position = Vector2(-345, -78)
