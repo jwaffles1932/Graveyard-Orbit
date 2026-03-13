@@ -10,7 +10,12 @@ func _ready() -> void:
 	EnemyJumpState.new(self), EnemyAttackState.new(self)]
 	state_machine.initialize_machine(enemy_states)
 
+#Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
 func _input(event):
 	if event is InputEventKey and event.pressed:
 		if event.keycode == KEY_P:
 			health.set_current_health(0)
+
+#Clean up enemy sprites after death
+func die():
+	queue_free()
