@@ -108,6 +108,38 @@ func get_graph_point(tile: Vector2i) -> GraphPoint:
 			return point
 		
 	return null
+	
+func get_graph_point_at_position(pos: Vector2) -> GraphPoint:
+	# Create a new point with a default id of -10000
+	var new_graph_point = GraphPoint.new(-10000, pos)
+	new_graph_point.is_positon_point = true
+	
+	var tile: Vector2i = local_to_map(pos)
+	
+	# Check if there's a tile below
+	if get_cell_source_id(Vector2i(tile.x, tile. y + 1)) != CELL_IS_EMPTY:
+		
+		# Check for wall tiles
+		if get_cell_source_id(Vector2i(tile.x - 1, tile.y)) != CELL_IS_EMPTY:
+			new_graph_point.is_left_wall = true
+		
+		if get_cell_source_id(Vector2i(tile.x + 1, tile.y)) != CELL_IS_EMPTY:
+			new_graph_point.is_right_wall = true
+		
+		# Check for edge tiles
+		if get_cell_source_id(Vector2i(tile.x - 1, tile.y + 1)) == CELL_IS_EMPTY:
+			new_graph_point.is_left_edge = true
+		
+		if get_cell_source_id(Vector2i(tile.x + 1, tile.y + 1)) == CELL_IS_EMPTY:
+			new_graph_point.is_right_egde = true
+			
+	return new_graph_point
+	
+func get_graph_point_by_id(point_id: int) -> GraphPoint:
+	for point in _points_list:
+		if point.point_id == point_id:
+			return point
+	return null
 
 func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_factor: float = 1.0) -> void:
 	#If the graph should not be shown, return out of the method
@@ -124,7 +156,66 @@ func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_fa
 		visual_point.scale = Vector2(scale_factor, scale_factor) 
 		
 	visual_point.position = map_to_local(tile);    
-	add_child(visual_point)                      
+	add_child(visual_point) 
+					 
+## PATHFINDING ##
+
+func reverse_path_stack(path_stack: Array[GraphPoint]) -> Array[GraphPoint]:
+	var copy_of_stack: Array[GraphPoint] = path_stack.duplicate()
+	var path_stack_reversed: Array[GraphPoint]
+
+	while copy_of_stack.size() > 0:
+		path_stack_reversed.append(copy_of_stack.pop_back())
+
+	return path_stack_reversed
+		
+
+func get_platform_2d_path(start: Vector2, target: Vector2) -> Array[GraphPoint]:
+	var path_stack: Array[GraphPoint]
+	
+	# Find the ID path from the AStar graph
+	var id_path: Array = _astar_graph.get_id_path(
+		_astar_graph.get_closest_point(start),
+		_astar_graph.get_closest_point(target))
+	
+	# Return empty path if no path is found
+	if id_path.size() <= 0:
+		return path_stack
+		
+	var start_point: GraphPoint = get_graph_point_at_position(start)
+	var target_point: GraphPoint = get_graph_point_at_position(target)
+	var num_points_in_path: int = id_path.size()
+	
+	for i in range(num_points_in_path):
+		var current_point: GraphPoint = get_graph_point_by_id(id_path[i])
+		
+		if num_points_in_path == 1:
+			continue
+		
+		if i == 0 and num_points_in_path >= 2:
+			var second_point: GraphPoint = get_graph_point_by_id(id_path[i + 1])
+			if (
+					start_point.graph_position.distance_to(second_point.graph_position) 
+					< current_point.graph_position.distance_to(second_point.graph_position)
+			):
+				path_stack.append(start_point)
+				continue
+				
+		elif i == num_points_in_path - 1 and num_points_in_path >= 2:
+			var second_to_last_point: GraphPoint = get_graph_point_by_id(id_path[i - 1])
+			if (
+					target_point.graph_position.distance_to(second_to_last_point.graph_position)
+					< current_point.graph_position.distance_to(second_to_last_point.graph_position)
+			):
+				continue
+			else:
+				path_stack.append(current_point)
+				break
+				
+		path_stack.append(current_point)
+	
+	path_stack.append(target_point)
+	return reverse_path_stack(path_stack)
 
 ## ADD TILE EDGE AND WALL POINTS ##
 
