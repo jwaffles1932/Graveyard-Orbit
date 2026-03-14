@@ -754,7 +754,7 @@ _jump_distance = 5
 [node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("hud", "spawn_points")]
 script = ExtResource("5_qcd3b")
 hud = NodePath("../HUD")
-enemy_scene = ExtResource("6_88ety")
+enemy_scene = ExtResource("5_tmr53")
 spawn_points = [NodePath("Spawnpoint"), NodePath("Spawnpoint2"), NodePath("Spawnpoint3"), NodePath("Spawnpoint4"), NodePath("Spawnpoint5"), NodePath("Spawnpoint6"), NodePath("Spawnpoint7"), NodePath("Spawnpoint8"), NodePath("Spawnpoint9"), NodePath("Spawnpoint10")]
 
 [node name="Spawnpoint" type="Marker2D" parent="WaveManager" unique_id=1093548620]
