@@ -23,7 +23,7 @@ func start_wave():
 		spawn_enemy(get_spawn_position())
 
 func get_spawn_position() -> Vector2:
-	var player = get_tree().get_first_node_in_group("player")
+	var player = get_tree().get_first_node_in_group("Player")
 	var player_pos = player.global_position
 	
 	var valid_points = spawn_points.filter(func(p):

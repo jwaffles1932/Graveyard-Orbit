@@ -3,13 +3,10 @@
 [ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="1_2venv"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_j6w7d"]
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
-
-[ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
-[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
-
-
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/pathfinding_scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
+[ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_tmr53"]
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6w7d"]
 texture = ExtResource("3_j6w7d")
@@ -724,7 +721,7 @@ texture = ExtResource("3_j6w7d")
 physics_layer_0/collision_layer = 1
 sources/0 = SubResource("TileSetAtlasSource_x4b8f")
 
-[sub_resource type="Resource" id="Resource_tmr53"]
+[sub_resource type="Resource" id="Resource_88ety"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -812,7 +809,7 @@ horizontal_alignment = 1
 
 [node name="Player" parent="." unique_id=287193624 groups=["Player"] instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_tmr53")
+movement_stats = SubResource("Resource_88ety")
 
 [node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("5_tmr53")]
 position = Vector2(-253, -30)
