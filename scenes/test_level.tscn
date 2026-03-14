@@ -4,8 +4,11 @@
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_j6w7d"]
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
+[ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
+[ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="6_88ety"]
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
 
-[sub_resource type="Resource" id="Resource_x4b8f"]
+[sub_resource type="Resource" id="Resource_qcd3b"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -731,9 +734,9 @@ sources/0 = SubResource("TileSetAtlasSource_x4b8f")
 
 [node name="TestLevel" type="Node2D" unique_id=1706428748]
 
-[node name="Player" parent="." unique_id=287193624 instance=ExtResource("1_2venv")]
+[node name="Player" parent="." unique_id=287193624 groups=["player"] instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_x4b8f")
+movement_stats = SubResource("Resource_qcd3b")
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=389467593]
 
@@ -748,3 +751,62 @@ tile_map_data = PackedByteArray("AAD/////AAANAA4AAAD//wAAAAANAA8AAAAAAP//AAAOAA4
 tile_set = SubResource("TileSet_tmr53")
 script = ExtResource("4_x4b8f")
 _jump_distance = 5
+
+[node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("hud", "spawn_points")]
+script = ExtResource("5_qcd3b")
+hud = NodePath("../HUD")
+enemy_scene = ExtResource("6_88ety")
+spawn_points = [NodePath("Spawnpoint"), NodePath("Spawnpoint2"), NodePath("Spawnpoint3"), NodePath("Spawnpoint4"), NodePath("Spawnpoint5"), NodePath("Spawnpoint6"), NodePath("Spawnpoint7"), NodePath("Spawnpoint8"), NodePath("Spawnpoint9"), NodePath("Spawnpoint10")]
+
+[node name="Spawnpoint" type="Marker2D" parent="WaveManager" unique_id=1093548620]
+position = Vector2(96, -207)
+
+[node name="Spawnpoint2" type="Marker2D" parent="WaveManager" unique_id=399955388]
+position = Vector2(222, -350)
+
+[node name="Spawnpoint3" type="Marker2D" parent="WaveManager" unique_id=561115074]
+position = Vector2(-14, -290)
+
+[node name="Spawnpoint4" type="Marker2D" parent="WaveManager" unique_id=775853107]
+position = Vector2(-268, -236)
+
+[node name="Spawnpoint5" type="Marker2D" parent="WaveManager" unique_id=768280158]
+position = Vector2(-173, -333)
+
+[node name="Spawnpoint6" type="Marker2D" parent="WaveManager" unique_id=491885153]
+position = Vector2(-341, -236)
+
+[node name="Spawnpoint7" type="Marker2D" parent="WaveManager" unique_id=1939029064]
+position = Vector2(-342, -83)
+
+[node name="Spawnpoint8" type="Marker2D" parent="WaveManager" unique_id=1641033663]
+position = Vector2(222, -131)
+
+[node name="Spawnpoint9" type="Marker2D" parent="WaveManager" unique_id=1694994773]
+position = Vector2(-214, -36)
+
+[node name="Spawnpoint10" type="Marker2D" parent="WaveManager" unique_id=1328831349]
+position = Vector2(206, -35)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1969646754]
+script = ExtResource("7_88ety")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1092969604]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WaveCount" type="Label" parent="HUD/VBoxContainer" unique_id=1111818401]
+layout_mode = 2
+
+[node name="EnemyCount" type="Label" parent="HUD/VBoxContainer" unique_id=415765072]
+layout_mode = 2
+
+[node name="WaveAnnouncement" type="Label" parent="HUD" unique_id=133324712]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+horizontal_alignment = 1
