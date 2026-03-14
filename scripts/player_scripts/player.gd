@@ -8,6 +8,7 @@ const bulletPath = preload('res://scenes/bullet.tscn')
 @onready var state_machine = $StateMachine
 
 var horizontal_input: float = 0
+var current_weapon_index = 0
 
 enum Facing {
 	Left,
@@ -21,6 +22,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 func _ready() -> void:
 	var player_states: Array[State] = [PlayerIdleState.new(self), PlayerMoveState.new(self), PlayerJumpState.new(self)]
 	state_machine.initialize_machine(player_states)
+	equip_weapon(current_weapon_index)
 
 func _physics_process(delta: float) -> void:
 	horizontal_input = Input.get_axis("move_left", "move_right")
@@ -34,12 +36,27 @@ func _physics_process(delta: float) -> void:
 	var mouse_pos = get_global_mouse_position()
 	$Weapon.look_at(mouse_pos)
 
+	# Weapon swap
+	if Input.is_action_just_pressed("weapon_1"):
+		current_weapon_index = 0
+		equip_weapon(current_weapon_index)
+	if Input.is_action_just_pressed("weapon_2"):
+		current_weapon_index = 1
+		equip_weapon(current_weapon_index)
+
 	# Attack with currently equipped weapon
 	if Input.is_action_just_pressed("attack"):
-		if $Weapon.get_child_count() > 0:
-			$Weapon.get_child(0).attack()
+		var weapons = $Weapon.get_children()
+		if weapons.size() > current_weapon_index:
+			weapons[current_weapon_index].attack()
 	
 	move_and_slide()
+
+# Show only the active weapon, hide others
+func equip_weapon(index: int) -> void:
+	var weapons = $Weapon.get_children()
+	for i in weapons.size():
+		weapons[i].visible = (i == index)
 
 func handle_direction_facing() -> void:
 	var flip: = 0

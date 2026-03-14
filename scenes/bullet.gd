@@ -1,14 +1,19 @@
 extends Area2D
 
 var speed = 300.0
+var damage = 10
+var max_distance = 500.0
+var _distance_travelled = 0.0
 
 func _physics_process(delta: float) -> void:
-	position += transform.x * speed * delta
-
-
-
+	var movement = transform.x * speed * delta
+	position += movement
+	_distance_travelled += movement.length()
+	
+	if _distance_travelled >= max_distance:
+		queue_free()
 
 func _on_body_entered(body: Node2D) -> void:
-	if body.is_in_group("mobs"):
-		body.queue_free()
+	if body.has_method("take_damage"):
+		body.take_damage(damage)
 	queue_free()
