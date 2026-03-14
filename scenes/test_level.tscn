@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
 [ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="6_88ety"]
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
 
 [sub_resource type="Resource" id="Resource_qcd3b"]
 resource_local_to_scene = true
@@ -751,8 +752,9 @@ tile_set = SubResource("TileSet_tmr53")
 script = ExtResource("4_x4b8f")
 _jump_distance = 5
 
-[node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("spawn_points")]
+[node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("hud", "spawn_points")]
 script = ExtResource("5_qcd3b")
+hud = NodePath("../HUD")
 enemy_scene = ExtResource("6_88ety")
 spawn_points = [NodePath("Spawnpoint"), NodePath("Spawnpoint2"), NodePath("Spawnpoint3"), NodePath("Spawnpoint4"), NodePath("Spawnpoint5"), NodePath("Spawnpoint6"), NodePath("Spawnpoint7"), NodePath("Spawnpoint8"), NodePath("Spawnpoint9"), NodePath("Spawnpoint10")]
 
@@ -785,3 +787,26 @@ position = Vector2(-214, -36)
 
 [node name="Spawnpoint10" type="Marker2D" parent="WaveManager" unique_id=1328831349]
 position = Vector2(206, -35)
+
+[node name="HUD" type="CanvasLayer" parent="." unique_id=1969646754]
+script = ExtResource("7_88ety")
+
+[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1092969604]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="WaveCount" type="Label" parent="HUD/VBoxContainer" unique_id=1111818401]
+layout_mode = 2
+
+[node name="EnemyCount" type="Label" parent="HUD/VBoxContainer" unique_id=415765072]
+layout_mode = 2
+
+[node name="WaveAnnouncement" type="Label" parent="HUD" unique_id=133324712]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -20.0
+offset_right = 20.0
+offset_bottom = 23.0
+grow_horizontal = 2
+horizontal_alignment = 1
