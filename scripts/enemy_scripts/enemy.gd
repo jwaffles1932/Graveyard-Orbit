@@ -1,10 +1,6 @@
 class_name Enemy extends CharacterBody2D
-<<<<<<< Updated upstream
-@export var health : HealthComponent
-=======
 
 @export var health: HealthComponent
->>>>>>> Stashed changes
 @export var movement_stats: MovementStats
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
@@ -29,18 +25,6 @@ func _ready() -> void:
 	var enemy_states: Array[State] = [EnemyIdleState.new(self), EnemyMoveState.new(self), 
 	EnemyJumpState.new(self), EnemyAttackState.new(self)]
 	state_machine.initialize_machine(enemy_states)
-<<<<<<< Updated upstream
-
-#Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
-func _input(event):
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_P:
-			health.set_current_health(0)
-
-#Clean up enemy sprites after death
-func die():
-	queue_free()
-=======
 	_player = get_tree().get_first_node_in_group("Player") as Player
 	pathfinder.start_pathfinding(_player)
 
@@ -104,4 +88,13 @@ func jump() -> void:
 		or pathfinder.is_gap_between_left_edge_to_right_edge()
 	):
 		pass
->>>>>>> Stashed changes
+
+#Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
+func _input(event):
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_P:
+			health.set_current_health(0)
+
+#Clean up enemy sprites after death
+func die():
+	queue_free()
