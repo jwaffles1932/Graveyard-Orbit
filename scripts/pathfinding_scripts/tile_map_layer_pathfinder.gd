@@ -56,12 +56,9 @@ func build_graph() -> void:
 	
 	if !(_show_debug_graph):
 		connect_points()
-
-
 func draw_debug_line(to: Vector2, from: Vector2, color: Color) -> void:
 	if _show_debug_graph:
 		draw_line(to, from, color)
-		
 
 func _draw():
 	# If the debug graph should be visible
@@ -117,7 +114,7 @@ func get_graph_point_at_position(pos: Vector2) -> GraphPoint:
 	var tile: Vector2i = local_to_map(pos)
 	
 	# Check if there's a tile below
-	if get_cell_source_id(Vector2i(tile.x, tile. y + 1)) != CELL_IS_EMPTY:
+	if get_cell_source_id(Vector2i(tile.x, tile.y + 1)) != CELL_IS_EMPTY:
 		
 		# Check for wall tiles
 		if get_cell_source_id(Vector2i(tile.x - 1, tile.y)) != CELL_IS_EMPTY:
@@ -131,7 +128,7 @@ func get_graph_point_at_position(pos: Vector2) -> GraphPoint:
 			new_graph_point.is_left_edge = true
 		
 		if get_cell_source_id(Vector2i(tile.x + 1, tile.y + 1)) == CELL_IS_EMPTY:
-			new_graph_point.is_right_egde = true
+			new_graph_point.is_right_edge = true
 			
 	return new_graph_point
 	
@@ -149,15 +146,15 @@ func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_fa
 	
 	# If a custom color has been passed in change the point color to custom color
 	if (color !=  Color.TRANSPARENT):
-		visual_point.modulate = color;    
+		visual_point.modulate = color   
 		
 	# If a custom scale has been passed in, and it is within valid range
 	if (scale_factor != 1.0 && scale_factor > 0.1):
 		visual_point.scale = Vector2(scale_factor, scale_factor) 
 		
-	visual_point.position = map_to_local(tile);    
+	visual_point.position = map_to_local(tile)  
 	add_child(visual_point) 
-					 
+ 
 ## PATHFINDING ##
 
 func reverse_path_stack(path_stack: Array[GraphPoint]) -> Array[GraphPoint]:
@@ -168,7 +165,6 @@ func reverse_path_stack(path_stack: Array[GraphPoint]) -> Array[GraphPoint]:
 		path_stack_reversed.append(copy_of_stack.pop_back())
 
 	return path_stack_reversed
-		
 
 func get_platform_2d_path(start: Vector2, target: Vector2) -> Array[GraphPoint]:
 	var path_stack: Array[GraphPoint]
@@ -177,10 +173,11 @@ func get_platform_2d_path(start: Vector2, target: Vector2) -> Array[GraphPoint]:
 	var id_path: Array = _astar_graph.get_id_path(
 		_astar_graph.get_closest_point(start),
 		_astar_graph.get_closest_point(target))
-	
+		
 	# Return empty path if no path is found
 	if id_path.size() <= 0:
 		return path_stack
+
 		
 	var start_point: GraphPoint = get_graph_point_at_position(start)
 	var target_point: GraphPoint = get_graph_point_at_position(target)
@@ -231,7 +228,7 @@ func add_left_edge_point(tile: Vector2i) -> void:
 		# Check to see if tile is already in the graph
 		var existing_point_id: int = is_tile_in_graph(walkable_tile)
 		
-		# If tile has not been added get next available point and the tile
+		# If tile has not been added get next available point and add the tile
 		if existing_point_id == -1:
 			var point_id: int = _astar_graph.get_available_point_id()
 			var graph_point: GraphPoint = GraphPoint.new(point_id, map_to_local(walkable_tile) as Vector2i)
@@ -465,11 +462,11 @@ func connect_horizontal_platform_jumps(p1: GraphPoint, p2: GraphPoint) -> void:
 		return
 	
 	if (p1.graph_position.y == p2.graph_position.y) and (p1.is_right_edge and p2.is_left_edge):
-		
+	
 		if p2.graph_position.x > p1.graph_position.x:
 			var p1_map: Vector2i = local_to_map(p1.graph_position)
 			var p2_map: Vector2i = local_to_map(p2.graph_position)
-			
+	
 			if p1_map.distance_to(p2_map) <= _jump_distance:
 				_astar_graph.connect_points(p1.point_id, p2.point_id)
 				draw_debug_line(p1.graph_position, p2.graph_position, Color(0, 1, 0, 1))

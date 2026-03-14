@@ -5,9 +5,11 @@
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="2_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://d374pg8tkb61i" path="res://placeholder assets/Characters/Enemies/MINION_7.png" id="2_5uy6h"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_c4w8v"]
+[ext_resource type="Script" uid="uid://emwhv4qlxdqe" path="res://scripts/pathfinding_scripts/pathfinder.gd" id="6_xwavj"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_c4w8v")
+move_speed = 200.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
@@ -96,12 +98,13 @@ health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
+position = Vector2(0, -7)
 texture = ExtResource("2_5uy6h")
 hframes = 5
 vframes = 6
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
-position = Vector2(0, 6)
+position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_c4w8v")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787839301]
@@ -113,4 +116,9 @@ metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1883343453]
 script = ExtResource("2_4ra3w")
+is_log_enabled = true
 metadata/_custom_type_script = "uid://gqocp48ro2al"
+
+[node name="PathFinder" type="Node" parent="." unique_id=1548460106]
+script = ExtResource("6_xwavj")
+metadata/_custom_type_script = "uid://emwhv4qlxdqe"

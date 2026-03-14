@@ -23,6 +23,12 @@ SceneManager="*uid://cn1f5ki7fm44f"
 
 window/size/mode=2
 
+[global_group]
+
+PathFindingLayer="Map layer that will be used for pathfinding."
+Player="Player group"
+Enemy="Enemy group"
+
 [input]
 
 move_right={

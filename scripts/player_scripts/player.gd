@@ -2,11 +2,13 @@ class_name Player extends CharacterBody2D
 
 const bulletPath = preload('res://scenes/bullet.tscn')
 
-@export var health : HealthComponent
+@export var health: HealthComponent
 @export var movement_stats: MovementStats
-@onready var sprite = $Sprite2D
-@onready var animation_player = $AnimationPlayer
-@onready var state_machine = $StateMachine
+@onready var sprite: Sprite2D = $Sprite2D
+@onready var animation_player: AnimationPlayer = $AnimationPlayer
+@onready var state_machine: StateMachine = $StateMachine
+
+var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 var horizontal_input: float  = 0
 
@@ -16,8 +18,6 @@ enum Facing {
 }
 
 var _direction_facing = Facing.Right
-
-var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
 # Create list of player states and pass in self to set value in PlayerState constructor
 func _ready() -> void:
@@ -39,7 +39,7 @@ func _physics_process(delta: float) -> void:
 	move_and_slide()
 	
 func handle_direction_facing() -> void:
-	var flip: = 0
+	var flip: int = 0
 	
 	if horizontal_input < 0:
 		flip = 1
