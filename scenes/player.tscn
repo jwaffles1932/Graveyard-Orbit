@@ -5,6 +5,9 @@
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="3_qhqgy"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="4_dqkch"]
+[ext_resource type="PackedScene" uid="uid://brnajagaryxiq" path="res://scenes/Sniper.tscn" id="6_fjrip"]
+[ext_resource type="PackedScene" uid="uid://b80rnuj6ki214" path="res://scenes/sword.tscn" id="6_tuyoq"]
+[ext_resource type="Script" uid="uid://b4ymjtv6icwoy" path="res://scripts/sniper.gd" id="7_smehm"]
 
 [sub_resource type="Resource" id="Resource_qlg0r"]
 resource_local_to_scene = true
@@ -122,3 +125,8 @@ script = ExtResource("4_dqkch")
 
 [node name="Weapon" type="Marker2D" parent="." unique_id=914296972]
 position = Vector2(15, 5)
+
+[node name="Sniper" parent="Weapon" unique_id=760825904 instance=ExtResource("6_fjrip")]
+script = ExtResource("7_smehm")
+
+[node name="Sword" parent="Weapon" unique_id=1266664139 instance=ExtResource("6_tuyoq")]

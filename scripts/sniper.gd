@@ -1,0 +1,26 @@
+extends Node2D
+
+const bullet_scene = preload("res://scenes/bullet.tscn")
+@export var damage: int = 80
+@export var bullet_speed: float = 800.0
+@export var max_distance: float = 2500.0
+@export var fire_cooldown: float = 1.5
+
+var can_shoot: bool = true
+
+func attack():
+	if !can_shoot:
+		return
+	can_shoot = false
+	shoot()
+	await get_tree().create_timer(fire_cooldown).timeout
+	can_shoot = true
+
+func shoot():
+	print("Shooting from position: ", global_position)
+	var bullet = bullet_scene.instantiate()
+	bullet.speed = bullet_speed
+	bullet.damage = damage
+	bullet.max_distance = max_distance
+	get_tree().current_scene.add_child(bullet)
+	bullet.global_transform = global_transform

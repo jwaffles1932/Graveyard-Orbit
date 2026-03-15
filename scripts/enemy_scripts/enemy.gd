@@ -98,3 +98,6 @@ func _input(event):
 #Clean up enemy sprites after death
 func die():
 	queue_free()
+	
+func take_damage(amount: int):
+	health.set_current_health(health.current_health - amount)

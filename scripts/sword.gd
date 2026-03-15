@@ -1,0 +1,23 @@
+extends Node2D
+
+@onready var hitbox = $Area2D
+@onready var animation_player = $AnimationPlayer
+@export var damage: int = 20
+@export var attack_cooldown: float = 0.5
+
+var can_attack: bool = true
+
+func attack():
+	if !can_attack:
+		return
+	can_attack = false
+	animation_player.play("attack")
+	hitbox.monitoring = true
+	await get_tree().create_timer(0.2).timeout
+	hitbox.monitoring = false
+	await get_tree().create_timer(attack_cooldown).timeout
+	can_attack = true
+
+func _on_area_2d_body_entered(body):
+	if body.has_method("take_damage"):
+		body.take_damage(damage)
