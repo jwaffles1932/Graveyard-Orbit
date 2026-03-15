@@ -7,7 +7,7 @@ class_name Enemy extends CharacterBody2D
 @onready var state_machine: StateMachine = $StateMachine
 @onready var pathfinder: PathFinder = $PathFinder
 var _player: Player
-
+var _start_timer: Timer
 
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
@@ -27,6 +27,7 @@ func _ready() -> void:
 	state_machine.initialize_machine(enemy_states)
 	_player = get_tree().get_first_node_in_group("Player") as Player
 	pathfinder.start_pathfinding(_player)
+	_start_timer = $Timer
 
 func _physics_process(delta: float) -> void:
 	
@@ -38,20 +39,21 @@ func _physics_process(delta: float) -> void:
 	if pathfinder._target_point != null:
 		
 		if pathfinder._target_point.graph_position.x - 5 > position.x:
+			#print("here")
 			horizontal_direction.x = 1.0
 		elif pathfinder._target_point.graph_position.x + 5 < position.x:
 			horizontal_direction.x = -1.0
 		else:
 			if is_on_floor():
 				pathfinder.go_to_next_point_in_path()
+				jump()
 	
 	if horizontal_direction != Vector2.ZERO:
 		velocity.x = horizontal_direction.x * movement_stats.move_speed
 	else:
 		velocity.x = move_toward(velocity.x, 0, movement_stats.move_speed)
 	
-	if is_on_floor():
-		pathfinder.start_pathfinding(_player)
+	
 		
 	move_and_slide()
 	
@@ -60,7 +62,7 @@ func jump() -> void:
 			pathfinder._prev_target_point == null
 			or pathfinder._target_point == null
 			or pathfinder._prev_target_point.is_position_point
-			or pathfinder._target_point.is_positon_point
+			or pathfinder._target_point.is_position_point
 	):
 		return
 		
@@ -68,14 +70,14 @@ func jump() -> void:
 	if (
 			pathfinder._prev_target_point.graph_position.y < pathfinder._target_point.graph_position.y
 			and pathfinder._prev_target_point.graph_position.distance_to(pathfinder._target_point.graph_position) 
-			< 120.0
+			< 64
 	):
 		return
 		
 	# Skip jump if target is a fall tile below
 	if ( 
 			pathfinder._prev_target_point.graph_position.y 
-			< pathfinder.target_point.graph_position.y 
+			< pathfinder._target_point.graph_position.y 
 			and pathfinder._target_point.is_fall_point
 	):
 		return
@@ -87,7 +89,16 @@ func jump() -> void:
 		or pathfinder.is_gap_between_right_edge_to_left_edge()
 		or pathfinder.is_gap_between_left_edge_to_right_edge()
 	):
-		pass
+		var map_target := pathfinder.pathfinding_graph.local_to_map(pathfinder._target_point.graph_position)
+		var map_prev_target := pathfinder.pathfinding_graph.local_to_map(pathfinder._prev_target_point.graph_position)
+		var jump_distance: int = map_target.y - map_prev_target.y
+		
+		if abs(jump_distance) <= 1:
+			velocity.y = -200
+		elif abs(jump_distance) == 2:
+			velocity.y = -375
+		else:
+			velocity.y = -450
 
 #Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
 func _input(event):
@@ -101,3 +112,8 @@ func die():
 	
 func take_damage(amount: int):
 	health.set_current_health(health.current_health - amount)
+
+
+func _on_timer_timeout() -> void:
+	if is_on_floor():
+		pathfinder.start_pathfinding(_player)

@@ -9,7 +9,7 @@ class GraphPoint:
 	var is_left_wall: bool
 	var is_right_wall: bool
 	var is_fall_point: bool
-	var is_positon_point: bool
+	var is_position_point: bool
 	var point_id: int
 	var graph_position: Vector2
 	
@@ -24,8 +24,6 @@ class GraphPoint:
 @export var _jump_distance: int = 4
 # Height between two tiles to connect a jump                       
 @export var _jump_height: int = 4
-# Map boundary to draw graph in(optional)
-@export var _map_boundary: Array[Vector2i]
 
 ## Set to 1 when the collision shape of the characters are smalller than the tile size /
 ## If the collision shape of the characters are larger than the tile size, set it to be larger than
@@ -109,7 +107,7 @@ func get_graph_point(tile: Vector2i) -> GraphPoint:
 func get_graph_point_at_position(pos: Vector2) -> GraphPoint:
 	# Create a new point with a default id of -10000
 	var new_graph_point = GraphPoint.new(-10000, pos)
-	new_graph_point.is_positon_point = true
+	new_graph_point.is_position_point = true
 	
 	var tile: Vector2i = local_to_map(pos)
 	

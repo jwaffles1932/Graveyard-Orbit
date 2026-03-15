@@ -16,12 +16,7 @@ func start_pathfinding(target: Node2D) -> void:
 	if target != null:
 		
 		_path = pathfinding_graph.get_platform_2d_path(parent.position, target.position)
-		if _path.size() >= 0:
-			_target_point = _path.pop_back()
-			go_to_next_point_in_path()
-		else:
-			print("No path found")
-			return
+		go_to_next_point_in_path()
 
 func go_to_next_point_in_path() -> void:
 	if _path.size() <= 0:

@@ -4,12 +4,13 @@
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="1_md0e3"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="2_4ra3w"]
 [ext_resource type="Texture2D" uid="uid://d374pg8tkb61i" path="res://placeholder assets/Characters/Enemies/MINION_7.png" id="2_5uy6h"]
-[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/movement_stats.gd" id="2_c4w8v"]
+[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_c4w8v"]
 [ext_resource type="Script" uid="uid://emwhv4qlxdqe" path="res://scripts/pathfinding_scripts/pathfinder.gd" id="6_xwavj"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_c4w8v")
-move_speed = 200.0
+move_speed = 175.0
+max_move_speed = 200.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
@@ -93,6 +94,7 @@ _data = {
 }
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health")]
+collision_layer = 4
 script = ExtResource("1_4ra3w")
 health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
@@ -122,3 +124,9 @@ metadata/_custom_type_script = "uid://gqocp48ro2al"
 [node name="PathFinder" type="Node" parent="." unique_id=1548460106]
 script = ExtResource("6_xwavj")
 metadata/_custom_type_script = "uid://emwhv4qlxdqe"
+
+[node name="Timer" type="Timer" parent="." unique_id=722548771]
+wait_time = 0.5
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

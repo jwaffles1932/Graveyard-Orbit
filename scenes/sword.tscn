@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://b80rnuj6ki214"]
 
-[ext_resource type="Script" uid="uid://cm6fsjywd4dai" path="res://scripts/sword.gd" id="1_ycbs3"]
+[ext_resource type="Script" uid="uid://cm6fsjywd4dai" path="res://scripts/weapon_scripts/sword.gd" id="1_ycbs3"]
 
 [sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ycbs3"]
 size = Vector2(35, 8)
@@ -80,6 +80,8 @@ offset = Vector2(10, 0)
 libraries/ = SubResource("AnimationLibrary_s4ec8")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=929658792]
+collision_layer = 0
+collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158620703]
 position = Vector2(9, 0)
