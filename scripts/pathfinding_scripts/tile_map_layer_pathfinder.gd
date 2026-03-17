@@ -32,8 +32,6 @@ class GraphPoint:
 @export var fall_tile_horizontal_scan = 1
 #=====================================
 
-# The collision layer for the tiles
-const COLLISION_LAYER: int = 0 
 # TileMap defines an empty space as -1
 const CELL_IS_EMPTY: int = -1
 # Max number of tiles to scan downwards for a solid tile 
@@ -54,6 +52,7 @@ func build_graph() -> void:
 	
 	if !(_show_debug_graph):
 		connect_points()
+
 func draw_debug_line(to: Vector2, from: Vector2, color: Color) -> void:
 	if _show_debug_graph:
 		draw_line(to, from, color)
