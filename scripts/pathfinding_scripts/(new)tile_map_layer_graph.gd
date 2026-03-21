@@ -13,16 +13,16 @@ class GraphPoint:
 	var graph_position: Vector2i
 	var edges: Array[GraphEdge]
 	
-	func _init(point_id: int, graph_position: Vector2, point_type: int = 0) -> void:
+	func _init(point_id: int, graph_position: Vector2i, point_type: int = 0) -> void:
 		self.point_id = point_id
 		self.graph_position = graph_position
 		self.point_type = point_type
 		
 class GraphEdge:
 	enum EdgeType {
-		WALK = 1 << 0,
-		JUMP = 1 << 1,
-		FALL = 1 << 2,
+		WALK_TO = 1 << 0,
+		JUMP_TO = 1 << 1,
+		FALL_TO = 1 << 2,
 	}
 	
 	var edge_type: int
@@ -58,14 +58,15 @@ func build_graph() -> void:
 	add_graph_points()
 	
 	if !(show_debug_graph):
-		pass
-		#connect_points()
+		connect_points()
 		
-func draw_debug_line(to: Vector2, from: Vector2, color: Color) -> void:
-	pass
+func draw_debug_line(from: Vector2, to: Vector2, color: Color) -> void:
+	if show_debug_graph:
+		draw_line(from, to, color)
 
 func _draw():
-	pass
+	if show_debug_graph:
+		connect_points()
 	
 func add_graph_points() -> void:
 	for tile in _used_tiles:
@@ -84,7 +85,8 @@ func is_surface_tile(tile: Vector2i) -> bool:
 	return false
 
 func is_boundary_tile(tile: Vector2i) -> bool:
-	if get_cell_tile_data(Vector2i(tile.x, tile.y)).get_custom_data("map_boundary"):
+	var boundary: TileData = get_cell_tile_data(tile)
+	if boundary and boundary.get_custom_data("map_boundary"):
 		return true
 	
 	return false
@@ -96,11 +98,11 @@ func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_fa
 	var visual_point: Sprite2D = _graph_point.instantiate() as Sprite2D
 	
 	# If a custom color has been passed in change the point color to custom color
-	if (color !=  Color.TRANSPARENT):
+	if (color != Color.TRANSPARENT):
 		visual_point.modulate = color   
 		
 	# If a custom scale has been passed in, and it is within valid range
-	if (scale_factor != 1.0 && scale_factor > 0.1):
+	if (scale_factor != 1.0 and scale_factor > 0.1):
 		visual_point.scale = Vector2(scale_factor, scale_factor) 
 		
 	visual_point.position = map_to_local(tile)  
@@ -131,33 +133,62 @@ func add_edge_and_fall_points(tile: Vector2i) -> void:
 	if is_right_edge and get_cell_source_id(Vector2i(tile.x + 1, tile.y - 1)) == CELL_IS_EMPTY:
 		graph_point.point_type |= GraphPoint.PointType.RIGHT_EDGE
 		add_visual_point(surface_tile, Color(0.0, 0.875, 0.876, 1.0))
-		add_fall_points(graph_point)
-	elif is_left_edge and get_cell_source_id(Vector2i(tile.x - 1, tile.y - 1)) == CELL_IS_EMPTY:
+		find_fall_points(graph_point)
+		
+	if is_left_edge and get_cell_source_id(Vector2i(tile.x - 1, tile.y - 1)) == CELL_IS_EMPTY:
 		graph_point.point_type |= GraphPoint.PointType.LEFT_EDGE
 		add_visual_point(surface_tile, Color(0.0, 0.875, 0.876, 1.0))
-		add_fall_points(graph_point)
-	else:
-		return
+		find_fall_points(graph_point)
 
-func add_fall_points(graph_point: GraphPoint) -> void:
+func find_fall_points(graph_point: GraphPoint) -> void:
 	var tile: Vector2i = local_to_map(graph_point.graph_position)
 	
 	if graph_point.point_type & GraphPoint.PointType.RIGHT_EDGE:
-		tile = Vector2i(tile.x + 1, tile.y)
+		var right_tile = Vector2i(tile.x + 1, tile.y)
+		add_fall_point(right_tile)
 		
 	if graph_point.point_type & GraphPoint.PointType.LEFT_EDGE:
-		tile = Vector2i(tile.x - 1, tile.y)
-	
-	
+		var left_tile = Vector2i(tile.x - 1, tile.y)
+		add_fall_point(left_tile)
+
+func add_fall_point(tile: Vector2i):
 	var point_id: int = _astar_graph.get_available_point_id()
 	var fall_point: GraphPoint = GraphPoint.new(point_id, map_to_local(tile) as Vector2i)
-	graph_point.point_type |= GraphPoint.PointType.FALL
+	fall_point.point_type |= GraphPoint.PointType.FALL
 	
-	_graph_points_by_id[point_id] = fall_point
+	_graph_points_by_id[fall_point.point_id] = fall_point
 	_graph_points_by_position[fall_point.graph_position] = fall_point
 	
-	_astar_graph.add_point(point_id, map_to_local(tile) as Vector2i)
+	_astar_graph.add_point(fall_point.point_id, map_to_local(tile) as Vector2i)
 	
 	add_visual_point(tile, Color(0.576, 0.521, 0.0, 1.0))
+
+## CONNECT GRAPH POINTS ##
+func connect_points() -> void:
+	for position in _graph_points_by_position:
+		var point: GraphPoint = _graph_points_by_position[position]
+		connect_surface_points(point, local_to_map(position))
+		
+		
+func connect_surface_points(point: GraphPoint, point_position: Vector2i) -> void:
+	var left_point_position: Vector2i = map_to_local(Vector2i(point_position.x - 1, point_position.y))
+	var right_point_position: Vector2i = map_to_local(Vector2i(point_position.x + 1, point_position.y))
 	
-	
+	# Connections are bidirectional so only need to connect surface points from the left
+	if _graph_points_by_position.has(left_point_position):
+		var left_point: GraphPoint = _graph_points_by_position[left_point_position]
+		
+		if left_point.point_type & GraphPoint.PointType.FALL:
+			_astar_graph.connect_points(point.point_id, left_point.point_id, false)
+			draw_debug_line(point.graph_position, left_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
+		elif left_point.point_type & GraphPoint.PointType.SURFACE and !(point.point_type &GraphPoint.PointType.FALL):
+			_astar_graph.connect_points(point.point_id, left_point.point_id)
+			draw_debug_line(point.graph_position, left_point.graph_position, Color(1.0, 0.0, 0.141, 1.0))
+			
+	if _graph_points_by_position.has(right_point_position):
+		var right_point: GraphPoint = _graph_points_by_position[right_point_position]
+		
+		if right_point.point_type & GraphPoint.PointType.FALL:
+			_astar_graph.connect_points(point.point_id, right_point.point_id, false)
+			draw_debug_line(point.graph_position, right_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
+		
