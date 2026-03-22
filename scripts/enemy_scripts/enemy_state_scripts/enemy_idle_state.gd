@@ -9,5 +9,8 @@ func state_process(_delta: float) -> void:
 	animation_player.play("enemy_idle")
 
 func state_physics_process(_delta: float) -> void:
-	if enemy.horizontal_direction != Vector2.ZERO:
+	if navigator._moving_to != null:
 		state_machine.transition(EnemyMoveState.state_name)
+	
+	if enemy.velocity.x != 0:
+		enemy.velocity.x = move_toward(enemy.velocity.x, 0, movement_stats.move_speed)

@@ -28,6 +28,7 @@ window/size/mode=2
 PathFindingLayer="Map layer that will be used for pathfinding."
 Player="Player group"
 Enemy="Enemy group"
+Pathfinder="Gets a path from a given tile map graph"
 
 [input]
 

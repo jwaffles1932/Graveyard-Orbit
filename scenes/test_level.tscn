@@ -4,7 +4,7 @@
 [ext_resource type="TileSet" uid="uid://c178pbu7b4as" path="res://placeholder assets/Tilesets/main_tile_set_with_phyics.tres" id="2_ahbqi"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_j6w7d"]
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
-[ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/pathfinding_scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
+[ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/pathfinding_scripts/(old)tile_map_layer_pathfinder.gd" id="4_x4b8f"]
 [ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_tmr53"]
 [ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]

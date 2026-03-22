@@ -1,4 +1,4 @@
-class_name PathFinder extends Node
+class_name Pathing extends Node
 
 const TILE_MAP_GROUP_NAME: String = "PathFindingLayer"
 

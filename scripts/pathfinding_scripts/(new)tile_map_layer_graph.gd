@@ -181,8 +181,9 @@ func connect_surface_points(point: GraphPoint, point_position: Vector2i) -> void
 		if left_point.point_type & GraphPoint.PointType.FALL:
 			_astar_graph.connect_points(point.point_id, left_point.point_id, false)
 			draw_debug_line(point.graph_position, left_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
-		elif left_point.point_type & GraphPoint.PointType.SURFACE and !(point.point_type &GraphPoint.PointType.FALL):
+		elif left_point.point_type & GraphPoint.PointType.SURFACE and !(point.point_type & GraphPoint.PointType.FALL):
 			_astar_graph.connect_points(point.point_id, left_point.point_id)
+			#print(_astar_graph.get_id_path(17, 3))
 			draw_debug_line(point.graph_position, left_point.graph_position, Color(1.0, 0.0, 0.141, 1.0))
 			
 	if _graph_points_by_position.has(right_point_position):
