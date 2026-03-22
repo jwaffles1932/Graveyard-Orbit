@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://brnajagaryxiq" path="res://scenes/Sniper.tscn" id="6_fjrip"]
 [ext_resource type="PackedScene" uid="uid://b80rnuj6ki214" path="res://scenes/sword.tscn" id="6_tuyoq"]
 [ext_resource type="Script" uid="uid://b4ymjtv6icwoy" path="res://scripts/weapon_scripts/sniper.gd" id="7_smehm"]
+[ext_resource type="PackedScene" uid="uid://dg7236mmswbxb" path="res://scenes/shotgun.tscn" id="9_ur7pv"]
 
 [sub_resource type="Resource" id="Resource_qlg0r"]
 resource_local_to_scene = true
@@ -131,3 +132,5 @@ position = Vector2(15, 5)
 script = ExtResource("7_smehm")
 
 [node name="Sword" parent="Weapon" unique_id=1266664139 instance=ExtResource("6_tuyoq")]
+
+[node name="Shotgun" parent="Weapon" unique_id=844855090 instance=ExtResource("9_ur7pv")]

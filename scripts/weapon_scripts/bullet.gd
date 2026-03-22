@@ -1,9 +1,9 @@
 extends Area2D
 
-var speed = 300.0
 var damage = 10
 var max_distance = 500.0
 var _distance_travelled = 0.0
+var speed = 300.0
 
 func _physics_process(delta: float) -> void:
 	var movement = transform.x * speed * delta

@@ -45,7 +45,10 @@ func _physics_process(delta: float) -> void:
 	if Input.is_action_just_pressed("weapon_2"):
 		current_weapon_index = 1
 		equip_weapon(current_weapon_index)
-
+	if Input.is_action_just_pressed("weapon_3"):
+		current_weapon_index = 2
+		equip_weapon(current_weapon_index)
+	
 	# Attack with currently equipped weapon
 	if Input.is_action_just_pressed("attack"):
 		var weapons = $Weapon.get_children()
@@ -65,8 +68,10 @@ func handle_direction_facing() -> void:
 	
 	if horizontal_input < 0:
 		flip = 1
+		$Weapon.position.x = abs($Weapon.position.x) * -1
 	elif horizontal_input > 0:
 		flip = -1
+		$Weapon.position.x = abs($Weapon.position.x) * 1
 		
 	# Flip the player sprite
 	if flip == -1:
