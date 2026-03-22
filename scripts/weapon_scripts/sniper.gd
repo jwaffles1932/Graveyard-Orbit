@@ -6,6 +6,8 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var max_distance: float = 2500.0
 @export var fire_cooldown: float = 1.5
 
+@onready var weapon = $".."
+
 var can_shoot: bool = true
 
 func attack():
@@ -18,9 +20,16 @@ func attack():
 
 func shoot():
 	print("Shooting from position: ", global_position)
+	
+	# Implemented this to make it work for shotgun
+	var from_position = weapon.global_position
+	var to_position = get_global_mouse_position()
+	var direction = (to_position - from_position).normalized()
+	
 	var bullet = bullet_scene.instantiate()
 	bullet.speed = bullet_speed
 	bullet.damage = damage
+	bullet.direction = direction
 	bullet.max_distance = max_distance
 	get_tree().current_scene.add_child(bullet)
 	bullet.global_transform = global_transform

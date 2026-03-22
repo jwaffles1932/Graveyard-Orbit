@@ -30,7 +30,6 @@ func shoot():
 	# Rotating the bullets to be able to shoot multiple
 	for index in range(bullet_num):
 		var bullet = bullet_scene.instantiate()
-		bullet.speed = bullet_speed
 		bullet.damage = damage
 		bullet.max_distance = max_distance
 		
@@ -39,7 +38,8 @@ func shoot():
 		# Enable shooting multiple bullets in different directions
 		var a = -spread + index * (2 * spread) / max(1, bullet_num - 1)
 		var bullet_direction = direction.rotated(a)
-		bullet.speed = bullet_speed * bullet_direction
+		bullet.direction = bullet_direction
+		bullet.speed = bullet_speed
 		bullet.global_position = weapon.global_position
 		bullet.rotation = bullet_direction.angle()
 		
