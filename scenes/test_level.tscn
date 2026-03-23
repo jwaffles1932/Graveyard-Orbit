@@ -426,6 +426,3 @@ horizontal_alignment = 1
 [node name="Player" parent="." unique_id=287193624 groups=["Player"] instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
 movement_stats = SubResource("Resource_ahbqi")
-
-[node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("5_tmr53")]
-position = Vector2(-95, -30)

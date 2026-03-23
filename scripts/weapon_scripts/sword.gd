@@ -7,6 +7,9 @@ extends Node2D
 
 var can_attack: bool = true
 
+func _ready() -> void:
+	hitbox.monitoring = false
+
 func attack():
 	if !can_attack:
 		return
