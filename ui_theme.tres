@@ -1,0 +1,21 @@
+[gd_resource type="Theme" format=3 uid="uid://bqowbv5wmhxky"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dmjyp"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_touxu"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2pn01"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbeor"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mk0s6"]
+
+[resource]
+Button/constants/align_to_largest_stylebox = 1
+Button/constants/outline_size = 20
+Button/font_sizes/font_size = 30
+Button/styles/disabled = SubResource("StyleBoxEmpty_dmjyp")
+Button/styles/focus = SubResource("StyleBoxEmpty_touxu")
+Button/styles/hover = SubResource("StyleBoxEmpty_2pn01")
+Button/styles/normal = SubResource("StyleBoxEmpty_tbeor")
+Button/styles/pressed = SubResource("StyleBoxEmpty_mk0s6")

@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://ouc3hdhtbey1"]
+
+[ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scenes/level_ui.gd" id="1_exbfu"]
+
+[sub_resource type="Gradient" id="Gradient_ktpb8"]
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_exbfu"]
+gradient = SubResource("Gradient_ktpb8")
+width = 313
+fill_from = Vector2(1, 0)
+
+[sub_resource type="Gradient" id="Gradient_qvfhj"]
+colors = PackedColorArray(1, 0, 0, 1, 1, 1, 1, 1)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_lodbe"]
+gradient = SubResource("Gradient_qvfhj")
+width = 313
+fill_from = Vector2(1, 0)
+
+[node name="LevelUi" type="Control" unique_id=1294324126]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_exbfu")
+
+[node name="health" type="TextureProgressBar" parent="." unique_id=762445481]
+layout_mode = 1
+offset_right = 313.0
+offset_bottom = 64.0
+value = 50.0
+texture_under = SubResource("GradientTexture2D_exbfu")
+texture_progress = SubResource("GradientTexture2D_lodbe")

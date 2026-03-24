@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://cx0uqxdmdmdau"]
 
 [ext_resource type="Script" uid="uid://cvsjlx4w25yi" path="res://scripts/player_scripts/player.gd" id="1_3vyb7"]
-[ext_resource type="Texture2D" uid="uid://dbf4ye8kyb6nd" path="res://placeholder assets/Characters/Player/ROBO WITH HANDS.png" id="2_dqkch"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_qlg0r"]
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="3_qhqgy"]
+[ext_resource type="Texture2D" uid="uid://gnevo5264k35" path="res://original assets/player/animation-Sheet.png" id="3_smehm"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="4_dqkch"]
 [ext_resource type="PackedScene" uid="uid://brnajagaryxiq" path="res://scenes/Sniper.tscn" id="6_fjrip"]
 [ext_resource type="PackedScene" uid="uid://b80rnuj6ki214" path="res://scenes/sword.tscn" id="6_tuyoq"]
@@ -37,7 +37,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_tuyoq"]
 resource_name = "player_idle"
-length = 0.5
+loop_mode = 1
 step = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -46,15 +46,15 @@ tracks/0/path = NodePath("../Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [0, 1, 2, 3]
+"values": [0]
 }
 
 [sub_resource type="Animation" id="Animation_fjrip"]
 resource_name = "player_jump"
-loop_mode = 1
+loop_mode = 2
 step = 0.125
 tracks/0/type = "value"
 tracks/0/imported = false
@@ -63,15 +63,15 @@ tracks/0/path = NodePath("../Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.625, 0.75, 0.875),
-"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.125, 0.625, 0.75),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
 "update": 1,
-"values": [20, 21, 22, 23, 24, 25, 26, 27]
+"values": [8, 9, 10, 11]
 }
 
 [sub_resource type="Animation" id="Animation_smehm"]
 resource_name = "player_walk"
-length = 0.5
+length = 0.7
 loop_mode = 1
 step = 0.125
 tracks/0/type = "value"
@@ -81,10 +81,10 @@ tracks/0/path = NodePath("../Sprite2D:frame")
 tracks/0/interp = 1
 tracks/0/loop_wrap = true
 tracks/0/keys = {
-"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
-"transitions": PackedFloat32Array(1, 1, 1, 1),
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375, 0.5, 0.6),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1),
 "update": 1,
-"values": [10, 11, 12, 13]
+"values": [1, 2, 3, 4, 5, 6]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_ur7pv"]
@@ -103,9 +103,8 @@ movement_stats = SubResource("Resource_qlg0r")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1927243594]
 position = Vector2(4, -4)
-texture = ExtResource("2_dqkch")
-hframes = 10
-vframes = 11
+texture = ExtResource("3_smehm")
+hframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748629454]
 position = Vector2(4, 3)
