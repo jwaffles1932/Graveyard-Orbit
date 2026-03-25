@@ -21,6 +21,8 @@ SceneManager="*uid://cn1f5ki7fm44f"
 
 [display]
 
+window/size/viewport_width=576
+window/size/viewport_height=324
 window/size/mode=2
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"

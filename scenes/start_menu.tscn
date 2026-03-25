@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://cqkrvpg6dpawd"]
 
 [ext_resource type="Script" uid="uid://bfgsflbgamlf0" path="res://scripts/ui_scripts/start_menu.gd" id="1_ouf4f"]
+[ext_resource type="Shader" uid="uid://csmd6x1rv5rpq" path="res://scripts/ui_scripts/stars.gdshader" id="2_h61rw"]
 [ext_resource type="Texture2D" uid="uid://c5vxierr2kb08" path="res://original assets/go-start.png" id="2_m7x51"]
 [ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="2_thu50"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_fcv5n"]
+shader = ExtResource("2_h61rw")
+shader_parameter/bg_color = Color(0.09411765, 0.08235294, 0.16078432, 1)
+shader_parameter/offset = Vector2(30, 10)
+shader_parameter/bigStarSlow = 3.0
+shader_parameter/mediumStarSlow = 6.0
+shader_parameter/smallStarSlow = 8.0
+shader_parameter/smallStarAmount = 0.001
+shader_parameter/mediumStarAmount = 0.005
+shader_parameter/bigStarAmount = 0.02
 
 [sub_resource type="Theme" id="Theme_m7x51"]
 
@@ -13,6 +25,7 @@ script = ExtResource("1_ouf4f")
 layer = 0
 
 [node name="ColorRect" type="ColorRect" parent="background_layer" unique_id=654771797]
+material = SubResource("ShaderMaterial_fcv5n")
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
@@ -30,8 +43,8 @@ offset_left = -256.0
 offset_top = -256.0
 grow_horizontal = 0
 grow_vertical = 0
-scale = Vector2(4, 4)
-pivot_offset_ratio = Vector2(0.9, 0.8)
+scale = Vector2(2, 2)
+pivot_offset_ratio = Vector2(0.85, 0.7)
 size_flags_horizontal = 8
 size_flags_vertical = 0
 texture = ExtResource("2_m7x51")
@@ -47,8 +60,10 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 133
-theme_override_constants/margin_bottom = 133
+theme_override_constants/margin_left = 65
+theme_override_constants/margin_top = 65
+theme_override_constants/margin_right = 65
+theme_override_constants/margin_bottom = 65
 
 [node name="menu" type="VBoxContainer" parent="buttons_layer/MarginContainer" unique_id=1728667984]
 layout_mode = 2
