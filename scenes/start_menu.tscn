@@ -1,7 +1,10 @@
 [gd_scene format=3 uid="uid://cqkrvpg6dpawd"]
 
 [ext_resource type="Script" uid="uid://bfgsflbgamlf0" path="res://scripts/ui_scripts/start_menu.gd" id="1_ouf4f"]
+[ext_resource type="Texture2D" uid="uid://c5vxierr2kb08" path="res://original assets/go-start.png" id="2_m7x51"]
 [ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="2_thu50"]
+
+[sub_resource type="Theme" id="Theme_m7x51"]
 
 [node name="Node2D" type="Node2D" unique_id=1516876635]
 script = ExtResource("1_ouf4f")
@@ -17,39 +20,57 @@ grow_horizontal = 2
 grow_vertical = 2
 color = Color(0.09411765, 0.08235294, 0.16078432, 1)
 
+[node name="TextureRect" type="TextureRect" parent="background_layer" unique_id=1191032347]
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -256.0
+offset_top = -256.0
+grow_horizontal = 0
+grow_vertical = 0
+scale = Vector2(4, 4)
+pivot_offset_ratio = Vector2(0.9, 0.8)
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("2_m7x51")
+stretch_mode = 4
+
 [node name="buttons_layer" type="CanvasLayer" parent="." unique_id=1434635277]
 
 [node name="MarginContainer" type="MarginContainer" parent="buttons_layer" unique_id=759194668]
-anchors_preset = 2
-anchor_top = 1.0
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
-offset_top = -234.0
-offset_right = 212.0
-grow_vertical = 0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 theme_override_constants/margin_left = 133
 theme_override_constants/margin_bottom = 133
 
-[node name="HBoxContainer" type="VBoxContainer" parent="buttons_layer/MarginContainer" unique_id=1728667984]
+[node name="menu" type="VBoxContainer" parent="buttons_layer/MarginContainer" unique_id=1728667984]
 layout_mode = 2
-size_flags_horizontal = 0
+size_flags_vertical = 8
 theme = ExtResource("2_thu50")
-theme_override_constants/separation = 28
 
-[node name="start_button" type="Button" parent="buttons_layer/MarginContainer/HBoxContainer" unique_id=1458709526]
+[node name="start_button" type="Button" parent="buttons_layer/MarginContainer/menu" unique_id=1458709526]
 layout_mode = 2
 text = "START"
 alignment = 0
 
-[node name="option_button" type="Button" parent="buttons_layer/MarginContainer/HBoxContainer" unique_id=272547869]
+[node name="option_button" type="Button" parent="buttons_layer/MarginContainer/menu" unique_id=272547869]
 layout_mode = 2
+theme = SubResource("Theme_m7x51")
 text = "OPTIONS"
 alignment = 0
 
-[node name="quit_button" type="Button" parent="buttons_layer/MarginContainer/HBoxContainer" unique_id=368254077]
+[node name="quit_button" type="Button" parent="buttons_layer/MarginContainer/menu" unique_id=368254077]
 layout_mode = 2
 text = "QUIT"
 alignment = 0
 
-[connection signal="pressed" from="buttons_layer/MarginContainer/HBoxContainer/start_button" to="." method="_on_start_button_pressed"]
-[connection signal="pressed" from="buttons_layer/MarginContainer/HBoxContainer/option_button" to="." method="_on_option_button_pressed"]
-[connection signal="pressed" from="buttons_layer/MarginContainer/HBoxContainer/quit_button" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="buttons_layer/MarginContainer/menu/start_button" to="." method="_on_start_button_pressed"]
+[connection signal="pressed" from="buttons_layer/MarginContainer/menu/option_button" to="." method="_on_option_button_pressed"]
+[connection signal="pressed" from="buttons_layer/MarginContainer/menu/quit_button" to="." method="_on_quit_button_pressed"]

@@ -1,21 +1,22 @@
 [gd_resource type="Theme" format=3 uid="uid://bqowbv5wmhxky"]
 
+[ext_resource type="FontFile" uid="uid://b2c241ew7vsyu" path="res://placeholder assets/fonts/Nasalization Rg.otf" id="1_2pn01"]
+[ext_resource type="StyleBox" uid="uid://5tn2i7s0c77u" path="res://ui_hover_focus.tres" id="2_tbeor"]
+
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dmjyp"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_touxu"]
-
-[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_2pn01"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbeor"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_mk0s6"]
 
 [resource]
-Button/constants/align_to_largest_stylebox = 1
-Button/constants/outline_size = 20
-Button/font_sizes/font_size = 30
+Button/colors/font_color = Color(0.8235294, 0.8117647, 0.9490196, 1)
+Button/constants/align_to_largest_stylebox = 0
+Button/font_sizes/font_size = 40
+Button/fonts/font = ExtResource("1_2pn01")
 Button/styles/disabled = SubResource("StyleBoxEmpty_dmjyp")
-Button/styles/focus = SubResource("StyleBoxEmpty_touxu")
-Button/styles/hover = SubResource("StyleBoxEmpty_2pn01")
+Button/styles/focus = ExtResource("2_tbeor")
+Button/styles/hover = ExtResource("2_tbeor")
 Button/styles/normal = SubResource("StyleBoxEmpty_tbeor")
 Button/styles/pressed = SubResource("StyleBoxEmpty_mk0s6")
+VBoxContainer/constants/separation = 28
