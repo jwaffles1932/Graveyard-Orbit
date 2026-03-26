@@ -19,4 +19,7 @@ Button/styles/focus = ExtResource("2_tbeor")
 Button/styles/hover = ExtResource("2_tbeor")
 Button/styles/normal = SubResource("StyleBoxEmpty_tbeor")
 Button/styles/pressed = SubResource("StyleBoxEmpty_mk0s6")
+Label/colors/font_color = Color(0.8235294, 0.8117647, 0.9490196, 1)
+Label/font_sizes/font_size = 60
+Label/fonts/font = ExtResource("1_2pn01")
 VBoxContainer/constants/separation = 28

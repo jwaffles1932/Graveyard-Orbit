@@ -1,3 +1,70 @@
 [gd_scene format=3 uid="uid://b8fqq4cn0w816"]
 
+[ext_resource type="Script" uid="uid://dl0f7qjq8ry4t" path="res://scripts/ui_scripts/options_menu.gd" id="1_ijpji"]
+[ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="1_liyum"]
+
 [node name="OptionsMenu" type="Node2D" unique_id=58953584]
+script = ExtResource("1_ijpji")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=151384023]
+
+[node name="ColorRect" type="ColorRect" parent="CanvasLayer" unique_id=187620097]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.08235294, 0.16078432, 0.49019608)
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer" unique_id=711482586]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -329.0
+offset_right = 329.0
+offset_bottom = 272.0
+grow_horizontal = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/PanelContainer" unique_id=972562527]
+layout_mode = 2
+theme_override_constants/margin_left = 100
+theme_override_constants/margin_top = 100
+theme_override_constants/margin_right = 200
+theme_override_constants/margin_bottom = 100
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer" unique_id=1536175339]
+custom_minimum_size = Vector2(480, 0)
+layout_mode = 2
+theme = ExtResource("1_liyum")
+
+[node name="volume control" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=603149059]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control" unique_id=809344892]
+layout_mode = 2
+text = "VOLUME"
+
+[node name="volume slide" type="HSlider" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control" unique_id=1963457073]
+layout_mode = 2
+
+[node name="screen toggle" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1803083550]
+layout_mode = 2
+text = "WINDOWED"
+alignment = 0
+
+[node name="control scheme" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=970886489]
+visible = false
+layout_mode = 2
+selected = 0
+item_count = 1
+popup/item_0/text = "WASD"
+popup/item_0/id = 0
+
+[node name="exit" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1280826856]
+layout_mode = 2
+text = "RETURN"
+alignment = 0
+
+[connection signal="value_changed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control/volume slide" to="." method="_on_volume_slide_value_changed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/screen toggle" to="." method="_on_screen_toggle_pressed"]
+[connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]

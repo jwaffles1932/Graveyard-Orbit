@@ -31,9 +31,7 @@ func _add_scene_into_tree(scene) -> void:
 	# Optionally, to make it compatible with the SceneTree.change_scene_to_file() API.
 	get_tree().current_scene = current_scene
 
-#scene overlay functions to place/remove a scene inside of another scene (without removing the other scene)
-func close_last_scene_overlay() -> void:
-	current_scene.free().call_deferred()
+#scene overlay functions to place a scene inside of another scene (without removing the other scene)
 func open_scene_overlay(scene) -> void:
 	_add_scene_into_tree.call_deferred(scene)
 	
