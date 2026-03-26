@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://c5vxierr2kb08" path="res://original assets/go-start.png" id="2_m7x51"]
 [ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="2_thu50"]
 
+[sub_resource type="Theme" id="Theme_m7x51"]
+
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fcv5n"]
 shader = ExtResource("2_h61rw")
 shader_parameter/bg_color = Color(0.09411765, 0.08235294, 0.16078432, 1)
@@ -16,39 +18,8 @@ shader_parameter/smallStarAmount = 0.001
 shader_parameter/mediumStarAmount = 0.005
 shader_parameter/bigStarAmount = 0.02
 
-[sub_resource type="Theme" id="Theme_m7x51"]
-
 [node name="Node2D" type="Node2D" unique_id=1516876635]
 script = ExtResource("1_ouf4f")
-
-[node name="background_layer" type="CanvasLayer" parent="." unique_id=1445740083]
-layer = 0
-
-[node name="ColorRect" type="ColorRect" parent="background_layer" unique_id=654771797]
-material = SubResource("ShaderMaterial_fcv5n")
-anchors_preset = 15
-anchor_right = 1.0
-anchor_bottom = 1.0
-grow_horizontal = 2
-grow_vertical = 2
-color = Color(0.09411765, 0.08235294, 0.16078432, 1)
-
-[node name="TextureRect" type="TextureRect" parent="background_layer" unique_id=1191032347]
-anchors_preset = 3
-anchor_left = 1.0
-anchor_top = 1.0
-anchor_right = 1.0
-anchor_bottom = 1.0
-offset_left = -256.0
-offset_top = -256.0
-grow_horizontal = 0
-grow_vertical = 0
-scale = Vector2(2, 2)
-pivot_offset_ratio = Vector2(0.85, 0.7)
-size_flags_horizontal = 8
-size_flags_vertical = 0
-texture = ExtResource("2_m7x51")
-stretch_mode = 4
 
 [node name="buttons_layer" type="CanvasLayer" parent="." unique_id=1434635277]
 
@@ -60,10 +31,10 @@ grow_horizontal = 2
 grow_vertical = 2
 size_flags_horizontal = 3
 size_flags_vertical = 3
-theme_override_constants/margin_left = 65
-theme_override_constants/margin_top = 65
-theme_override_constants/margin_right = 65
-theme_override_constants/margin_bottom = 65
+theme_override_constants/margin_left = 160
+theme_override_constants/margin_top = 160
+theme_override_constants/margin_right = 160
+theme_override_constants/margin_bottom = 160
 
 [node name="menu" type="VBoxContainer" parent="buttons_layer/MarginContainer" unique_id=1728667984]
 layout_mode = 2
@@ -85,6 +56,50 @@ alignment = 0
 layout_mode = 2
 text = "QUIT"
 alignment = 0
+
+[node name="background_layer" type="CanvasLayer" parent="." unique_id=1445740083]
+layer = 0
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="background_layer" unique_id=1706885847]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+stretch = true
+stretch_shrink = 6
+
+[node name="SubViewport" type="SubViewport" parent="background_layer/SubViewportContainer" unique_id=1864484105]
+handle_input_locally = false
+size = Vector2i(320, 180)
+render_target_update_mode = 4
+
+[node name="ColorRect" type="ColorRect" parent="background_layer/SubViewportContainer/SubViewport" unique_id=654771797]
+material = SubResource("ShaderMaterial_fcv5n")
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.09411765, 0.08235294, 0.16078432, 1)
+
+[node name="TextureRect" type="TextureRect" parent="background_layer/SubViewportContainer/SubViewport" unique_id=1191032347]
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_left = -256.0
+offset_top = -128.0
+offset_bottom = 128.0
+grow_horizontal = 0
+grow_vertical = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+texture = ExtResource("2_m7x51")
+stretch_mode = 4
 
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/start_button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/option_button" to="." method="_on_option_button_pressed"]

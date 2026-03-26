@@ -19,15 +19,21 @@ func goto_scene(scene) -> void:
 	
 func _deferred_goto_scene(scene) -> void:
 	current_scene.free()
-
+	_add_scene_into_tree(scene)
+	
+func _add_scene_into_tree(scene) -> void:
 	# Load the new scene.
 	var s = ResourceLoader.load(scene)
-
 	# Instance the new scene.
 	current_scene = s.instantiate()
-
 	# Add it to the active scene, as child of root.
 	get_tree().root.add_child(current_scene)
-
 	# Optionally, to make it compatible with the SceneTree.change_scene_to_file() API.
 	get_tree().current_scene = current_scene
+
+#scene overlay functions to place/remove a scene inside of another scene (without removing the other scene)
+func close_last_scene_overlay() -> void:
+	current_scene.free().call_deferred()
+func open_scene_overlay(scene) -> void:
+	_add_scene_into_tree.call_deferred(scene)
+	

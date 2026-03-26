@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://bbels2svt0gl5" path="res://scripts/pathfinding_scripts/tile_map_layer_pathfinder.gd" id="4_x4b8f"]
 [ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_tmr53"]
+[ext_resource type="PackedScene" uid="uid://ouc3hdhtbey1" path="res://scenes/level_ui.tscn" id="7_7gix3"]
 [ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6w7d"]
@@ -333,7 +334,7 @@ texture = ExtResource("3_j6w7d")
 [sub_resource type="TileSet" id="TileSet_x4b8f"]
 sources/0 = SubResource("TileSetAtlasSource_j6w7d")
 
-[sub_resource type="Resource" id="Resource_ahbqi"]
+[sub_resource type="Resource" id="Resource_4asn1"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -423,6 +424,9 @@ offset_bottom = 23.0
 grow_horizontal = 2
 horizontal_alignment = 1
 
+[node name="LevelUi" parent="HUD" unique_id=1294324126 node_paths=PackedStringArray("player") instance=ExtResource("7_7gix3")]
+player = NodePath("../../Player")
+
 [node name="Player" parent="." unique_id=287193624 groups=["Player"] instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_ahbqi")
+movement_stats = SubResource("Resource_4asn1")
