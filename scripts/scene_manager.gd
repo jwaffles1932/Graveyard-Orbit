@@ -40,7 +40,7 @@ func open_scene_overlay(scene) -> void:
 
 ##UNTESTED BELOW	
 #add specified player and level into level loader scene
-func _compose_level(levelID, player) -> PackedScene:
+func _compose_level(levelID, player) -> Node:
 	var s = ResourceLoader.load(level_load)
 	var level = ResourceLoader.load(levelID)
 	var p = ResourceLoader.load(player)
