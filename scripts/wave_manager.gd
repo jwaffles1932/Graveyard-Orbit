@@ -15,8 +15,10 @@ func start_wave():
 	current_wave += 1
 	var enemy_count = 4 + (current_wave - 1) * 2
 	enemies_alive = enemy_count
+	#change hud update calls to signals so waveManager and hud can be separated
 	hud.update_wave(current_wave)
 	hud.update_enemies(enemies_alive)
+	#
 	print("Starting wave ", current_wave)
 	for i in enemy_count:
 		await get_tree().create_timer(0.5).timeout

@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ouc3hdhtbey1"]
+
+[ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scripts/ui_scripts/level_ui.gd" id="1_exbfu"]
+[ext_resource type="Texture2D" uid="uid://df603ggghtboj" path="res://original assets/ui/heart_back.png" id="2_lodbe"]
+[ext_resource type="Texture2D" uid="uid://drmehxssfdpne" path="res://original assets/ui/heart_fill.png" id="3_0tasm"]
+[ext_resource type="Texture2D" uid="uid://bel43qiyn1kit" path="res://original assets/ui/ammo_back.png" id="4_mb5y1"]
+[ext_resource type="Texture2D" uid="uid://dyhxjn555ipq0" path="res://original assets/ui/ammo_fill.png" id="5_mcfs6"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lodbe"]
+atlas = ExtResource("2_lodbe")
+region = Rect2(0, 0, 33, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0tasm"]
+atlas = ExtResource("3_0tasm")
+region = Rect2(0, 0, 33, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_t1san"]
+atlas = ExtResource("4_mb5y1")
+region = Rect2(0, 0, 15, 9)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_0y3tg"]
+atlas = ExtResource("5_mcfs6")
+region = Rect2(0, 0, 15, 9)
+
+[node name="playerUI" type="Control" unique_id=1407551152]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 360.0
+offset_bottom = 180.0
+script = ExtResource("1_exbfu")
+
+[node name="uiBorder" type="MarginContainer" parent="." unique_id=1009517610]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = 29.0
+offset_bottom = 7.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 6
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 6
+
+[node name="statsContainer" type="VBoxContainer" parent="uiBorder" unique_id=621436512]
+layout_mode = 2
+theme_override_constants/separation = 2
+
+[node name="health" type="TextureProgressBar" parent="uiBorder/statsContainer" unique_id=762445481]
+texture_repeat = 2
+layout_mode = 2
+max_value = 10.0
+value = 5.0
+texture_under = SubResource("AtlasTexture_lodbe")
+texture_progress = SubResource("AtlasTexture_0tasm")
+
+[node name="MarginContainer" type="MarginContainer" parent="uiBorder/statsContainer" unique_id=146740066]
+layout_mode = 2
+theme_override_constants/margin_left = 3
+
+[node name="TextureProgressBar" type="TextureProgressBar" parent="uiBorder/statsContainer/MarginContainer" unique_id=448694405]
+texture_repeat = 2
+layout_mode = 2
+max_value = 3.0
+value = 2.0
+texture_under = SubResource("AtlasTexture_t1san")
+texture_progress = SubResource("AtlasTexture_0y3tg")
