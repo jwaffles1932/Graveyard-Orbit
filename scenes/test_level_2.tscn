@@ -362,9 +362,15 @@ script = ExtResource("3_5h3no")
 script = ExtResource("6_5h3no")
 metadata/_custom_type_script = "uid://xnx62fjdbblu"
 
-[node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("3_slk0g")]
-position = Vector2(-136, -24)
-
 [node name="Player" parent="." unique_id=287193624 instance=ExtResource("4_gpf5q")]
 position = Vector2(44, -24)
 movement_stats = SubResource("Resource_slk0g")
+
+[node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("3_slk0g")]
+position = Vector2(-136, -24)
+
+[node name="Enemy2" parent="." unique_id=2040125026 instance=ExtResource("3_slk0g")]
+position = Vector2(-155, -234)
+
+[node name="Enemy3" parent="." unique_id=1733887025 instance=ExtResource("3_slk0g")]
+position = Vector2(70, -202)
