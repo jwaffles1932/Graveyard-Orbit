@@ -11,29 +11,12 @@ class GraphPoint:
 	var point_id: int
 	var point_type: int
 	var graph_position: Vector2i
-	var edges: Array[GraphEdge]
 	
 	func _init(point_id: int, graph_position: Vector2i, point_type: int = 0) -> void:
 		self.point_id = point_id
 		self.graph_position = graph_position
 		self.point_type = point_type
 		
-class GraphEdge:
-	enum EdgeType {
-		WALK_TO = 1 << 0,
-		JUMP_TO = 1 << 1,
-		FALL_TO = 1 << 2,
-	}
-	
-	var edge_type: int
-	var from_point: GraphPoint
-	var to_point: GraphPoint
-	var cost: int
-	
-	func _init(from: GraphPoint, to: GraphPoint, cost: int) -> void:
-		self.from_point = from
-		self.to_point = to
-		self.cost = cost
 
 # Path for the graph point visuals
 const GRAPH_POINT_SCENE_FILEPATH: String = "res://scenes/graph_point.tscn"
@@ -99,16 +82,11 @@ func is_boundary_tile(tile: Vector2i) -> bool:
 	return false
 	
 func is_valid_jump(start_point: Vector2, end_point: Vector2) -> bool:
-	var horizontal_distance: float = end_point.x - start_point.x
-	var vertical_distacne: float = end_point.y - start_point.y
+	var start: Vector2i = local_to_map(start_point)
+	var end: Vector2i = local_to_map(end_point)
 	
-	var horizontal_velocity: float = sign(horizontal_distance) * entity_speed
-	var vertical_velocity: float = -entity_jump_height
-	
-	var time_to_target: float = horizontal_distance / horizontal_velocity 
-	
-	if time_to_target < 0:
-		return false
+	if start.distance_to(end) < 5:
+		return true
 		
 	return false
 
@@ -224,12 +202,21 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 	if is_boundary_tile(point_position):
 		return
 	
-	var drop_point_position: Vector2i = map_to_local(Vector2i(point_position.x, point_position.y - 1))
+	var drop_position: Vector2i = map_to_local(Vector2i(point_position.x, point_position.y - 1))
 	
-	if _graph_points_by_position.has(drop_point_position):
-		var drop_point: GraphPoint = _graph_points_by_position[drop_point_position]
+	# Check if point is in point graph and that if it can be jumped back to
+	if _graph_points_by_position.has(drop_position) and !is_valid_jump(drop_position, point.graph_position):
+		var drop_point: GraphPoint = _graph_points_by_position[drop_position]
+		
 		_astar_graph.connect_points(point.point_id, drop_point.point_id, false)
 		draw_debug_line(point.graph_position, drop_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
+	elif _graph_points_by_position.has(drop_position) and is_valid_jump(drop_position, point.graph_position):
+		var jump_point: GraphPoint = _graph_points_by_position[drop_position]
+		jump_point.point_type |= GraphPoint.PointType.JUMP
+		
+		_astar_graph.connect_points(point.point_id, jump_point.point_id)
+		add_visual_point(local_to_map(jump_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+		draw_debug_line(point.graph_position, jump_point.graph_position, Color(0.077, 0.832, 1.0, 1.0))
 	else:
 		print("Drop point not found")
 		return
