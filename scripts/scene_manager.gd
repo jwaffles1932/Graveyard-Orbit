@@ -36,7 +36,12 @@ func _add_scene_into_tree(scene) -> void:
 
 #scene overlay functions to place a scene inside of another scene (without removing the other scene)
 func open_scene_overlay(scene) -> void:
-	_add_scene_into_tree.call_deferred(scene)
+	# Load the new scene.
+	var s = ResourceLoader.load(scene)
+	# Instance the new scene.
+	var overlay = s.instantiate()
+	# Add it to the active scene, as child of root.
+	get_tree().root.add_child(overlay)
 
 ##UNTESTED BELOW	
 #add specified player and level into level loader scene
