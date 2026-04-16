@@ -18,7 +18,7 @@ shader_parameter/smallStarAmount = 0.001
 shader_parameter/mediumStarAmount = 0.005
 shader_parameter/bigStarAmount = 0.02
 
-[node name="Node2D" type="Node2D" unique_id=1516876635]
+[node name="startMenu" type="Node2D" unique_id=1516876635]
 script = ExtResource("1_ouf4f")
 
 [node name="buttons_layer" type="CanvasLayer" parent="." unique_id=1434635277]
