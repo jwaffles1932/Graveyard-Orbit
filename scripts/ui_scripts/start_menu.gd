@@ -5,8 +5,12 @@ extends Node2D
 func _ready() -> void:
 	pass
 
+func _process(delta) -> void:
+	if(Input.is_action_just_pressed("debug_level")):
+		SceneManager.goto_scene(SceneManager.test_level)
+
 func _on_start_button_pressed() -> void:
-	SceneManager.goto_scene(SceneManager.test_level)
+	SceneManager.goto_scene(SceneManager.level_load)
 
 func _on_option_button_pressed() -> void:
 	SceneManager.toggle_pause()

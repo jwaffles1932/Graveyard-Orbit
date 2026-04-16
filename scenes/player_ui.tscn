@@ -25,7 +25,7 @@ region = Rect2(0, 0, 15, 9)
 [node name="playerUI" type="Control" unique_id=1407551152]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 360.0
+offset_right = 320.0
 offset_bottom = 180.0
 script = ExtResource("1_exbfu")
 

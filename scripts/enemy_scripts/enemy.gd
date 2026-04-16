@@ -25,7 +25,9 @@ func _ready() -> void:
 	var enemy_states: Array[State] = [EnemyIdleState.new(self), EnemyMoveState.new(self), 
 	EnemyJumpState.new(self), EnemyAttackState.new(self)]
 	state_machine.initialize_machine(enemy_states)
-	_player = get_tree().get_first_node_in_group("Player") as Player
+	#_player = get_tree().get_first_node_in_group("Player") as Player
+	#access player assigned in top level script
+	_player = get_parent().player
 	pathfinder.start_pathfinding(_player)
 	_start_timer = $Timer
 

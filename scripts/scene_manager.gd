@@ -81,7 +81,7 @@ func _compose_level(levelID, player) -> Node:
 	var scene = s.instantiate()
 	scene.find_child("resPort").add_child(level)
 	scene.find_child("resPort").add_child(p)
-	return s
+	return scene
 
 func goto_level(levelID = test_level, player = player_scene) -> void:
 	var level = _compose_level(levelID, player)

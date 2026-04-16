@@ -25,8 +25,9 @@ func start_wave():
 		spawn_enemy(get_spawn_position())
 
 func get_spawn_position() -> Vector2:
-	var player = get_tree().get_first_node_in_group("Player")
-	var player_pos = player.global_position
+	#player has been changed to an export var in the top layer of the scene
+	var pl = get_parent().player
+	var player_pos = pl.global_position
 	
 	var valid_points = spawn_points.filter(func(p):
 		return p.global_position.distance_to(player_pos) >= min_spawn_distance
