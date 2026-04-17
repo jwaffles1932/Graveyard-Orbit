@@ -1,24 +1,24 @@
 extends Node
 
-@export var hud: Node
 @export var enemy_scene: PackedScene
 @export var spawn_points: Array[Marker2D] = []
 @export var min_spawn_distance: float = 200.0
 
 var current_wave = 0
 var enemies_alive = 0
+#source hud node from parent
+var hud
 
 func _ready():
 	call_deferred("start_wave")
+	hud = get_parent().hud
 
 func start_wave():
 	current_wave += 1
 	var enemy_count = 4 + (current_wave - 1) * 2
 	enemies_alive = enemy_count
-	#change hud update calls to signals so waveManager and hud can be separated
 	hud.update_wave(current_wave)
 	hud.update_enemies(enemies_alive)
-	#
 	print("Starting wave ", current_wave)
 	for i in enemy_count:
 		await get_tree().create_timer(0.5).timeout

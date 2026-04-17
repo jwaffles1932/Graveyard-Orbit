@@ -1,36 +1,20 @@
 extends Control
 
-@onready var healthBar = $uiBorder/statsContainer/health
-#use the values directly from health_component.gd
-@export var player : Player
+@onready var wave_label = $CanvasLayer/VBoxContainer/WaveCount
+@onready var enemy_label = $CanvasLayer/VBoxContainer/EnemyCount
+@onready var wave_announcement = $CanvasLayer/WaveAnnouncement
 
-var health_texture_width = 11
-var ammo_texture_width = 5
+func update_wave(wave: int):
+	wave_label.text = "Wave: " + str(wave)
+	show_wave_announcement(wave)
 
-# Called when the node enters the scene tree for the first time.
-func _ready() -> void:
-	#load the player's health component
-	var healthC = player.health
-	#set max and current health to the correct values
-	healthBar.max_value = healthC.max_health;
-	healthBar.value = healthC.current_health;
-	#set health bar width
-	_set_bar_width(healthBar, health_texture_width)
-	#connect health change signals
-	healthC.max_health_changed.connect(_on_max_health_changed)
-	healthC.current_health_changed.connect(_on_current_health_changed)
+func update_enemies(count: int):
+	enemy_label.text = "Enemies: " + str(count)
 
-func _on_max_health_changed(difference) -> void:
-	healthBar.max_value += difference
-	#update health bar width to reflect new max
-	_set_bar_width(healthBar, health_texture_width)
+func show_wave_announcement(wave: int):
+	wave_announcement.text = "WAVE " + str(wave)
+	wave_announcement.modulate.a = 1.0  # fully visible
 	
-func _on_current_health_changed(difference) -> void:
-	healthBar.value += difference
-	
-func _set_bar_width(bar, texture_w) -> void:
-	#change width of bar textures depending on max amount
-	#for backing, ceil to even number
-	bar.texture_under.region = Rect2(0, 0, (ceil(bar.max_value/2)*texture_w), 0)
-	#for fill, do not round
-	bar.texture_progress.region = Rect2(0, 0, (bar.max_value/2)*texture_w, 0)
+	var tween = create_tween()
+	tween.tween_interval(1.5)  # stay visible for 1.5 seconds
+	tween.tween_property(wave_announcement, "modulate:a", 0.0, 1.0)  # fade out over 1 second

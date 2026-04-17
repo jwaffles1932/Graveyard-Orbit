@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://ouc3hdhtbey1"]
 
-[ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scripts/ui_scripts/level_ui.gd" id="1_exbfu"]
+[ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scripts/ui_scripts/player_ui.gd" id="1_exbfu"]
 [ext_resource type="Texture2D" uid="uid://df603ggghtboj" path="res://original assets/ui/heart_back.png" id="2_lodbe"]
 [ext_resource type="Texture2D" uid="uid://drmehxssfdpne" path="res://original assets/ui/heart_fill.png" id="3_0tasm"]
 [ext_resource type="Texture2D" uid="uid://bel43qiyn1kit" path="res://original assets/ui/ammo_back.png" id="4_mb5y1"]

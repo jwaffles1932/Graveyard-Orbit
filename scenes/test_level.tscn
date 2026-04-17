@@ -9,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_tmr53"]
 [ext_resource type="PackedScene" uid="uid://ouc3hdhtbey1" path="res://scenes/player_ui.tscn" id="7_7gix3"]
-[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/level_ui.gd" id="7_88ety"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6w7d"]
 texture = ExtResource("3_j6w7d")

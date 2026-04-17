@@ -3,10 +3,10 @@ extends Node
 #scene switcher code referenced from godot docs: https://docs.godotengine.org/en/latest/tutorials/scripting/singletons_autoload.html#custom-scene-switcher
 
 #scene path reference
-var start_menu = "res://scenes/start_menu.tscn"
-var options_menu = "res://scenes/options_menu.tscn"
+var start_menu = "res://scenes/gameNav/start_menu.tscn"
+var options_menu = "res://scenes/gameNav/options_menu.tscn"
 var test_level = "res://scenes/test_level.tscn"
-var level_load = "res://scenes/level_container.tscn"
+var level_load = "res://scenes/gameNav/level_container.tscn"
 
 var player_scene = "res://scenes/player.tscn"
 

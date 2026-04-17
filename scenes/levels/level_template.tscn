@@ -6,7 +6,6 @@
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_8yqn4"]
 [ext_resource type="Material" uid="uid://cmbcfxlkxxnwq" path="res://addons/TileMapDual/ghost_material.tres" id="5_bujjw"]
 [ext_resource type="TileSet" uid="uid://b1us0f7neqlsq" path="res://placeholder assets/Tilesets/placeholder.tres" id="5_hq32h"]
-[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="6_88dq5"]
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/tile_map_dual.gd" id="7_a381f"]
 
 [node name="levelTemplate" type="Node2D" unique_id=1706428748]
@@ -49,9 +48,8 @@ tile_set = ExtResource("5_hq32h")
 rendering_quadrant_size = 32
 physics_quadrant_size = 32
 
-[node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("hud", "spawn_points")]
+[node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("4_h2vd2")
-hud = NodePath("../HUD")
 enemy_scene = ExtResource("5_8yqn4")
 spawn_points = [NodePath("Spawnpoint"), NodePath("Spawnpoint2"), NodePath("Spawnpoint3"), NodePath("Spawnpoint4"), NodePath("Spawnpoint5"), NodePath("Spawnpoint6"), NodePath("Spawnpoint7"), NodePath("Spawnpoint8"), NodePath("Spawnpoint9"), NodePath("Spawnpoint10")]
 min_spawn_distance = 20.0
@@ -85,27 +83,3 @@ position = Vector2(-428, -72)
 
 [node name="Spawnpoint10" type="Marker2D" parent="WaveManager" unique_id=1328831349]
 position = Vector2(412, -70)
-
-[node name="HUD" type="CanvasLayer" parent="." unique_id=1969646754]
-visible = false
-script = ExtResource("6_88dq5")
-
-[node name="VBoxContainer" type="VBoxContainer" parent="HUD" unique_id=1092969604]
-offset_right = 40.0
-offset_bottom = 40.0
-
-[node name="WaveCount" type="Label" parent="HUD/VBoxContainer" unique_id=1111818401]
-layout_mode = 2
-
-[node name="EnemyCount" type="Label" parent="HUD/VBoxContainer" unique_id=415765072]
-layout_mode = 2
-
-[node name="WaveAnnouncement" type="Label" parent="HUD" unique_id=133324712]
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
-grow_horizontal = 2
-horizontal_alignment = 1
