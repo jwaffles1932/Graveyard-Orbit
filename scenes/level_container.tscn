@@ -33,7 +33,7 @@ render_target_update_mode = 4
 player = NodePath("Player")
 
 [node name="Player" parent="resContainer/resPort/levelTemplate" unique_id=287193624 instance=ExtResource("2_cjax4")]
-position = Vector2(1, -26)
+position = Vector2(1, -100)
 movement_stats = SubResource("Resource_8obxn")
 
 [node name="Camera" type="Camera2D" parent="resContainer/resPort/levelTemplate/Player" unique_id=1155808945]

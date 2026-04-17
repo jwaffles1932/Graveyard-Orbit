@@ -18,7 +18,7 @@ metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_qlg0r"]
 radius = 7.0
-height = 18.0
+height = 28.0
 
 [sub_resource type="Animation" id="Animation_dqkch"]
 length = 0.001
@@ -107,7 +107,7 @@ texture = ExtResource("3_smehm")
 hframes = 12
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=748629454]
-position = Vector2(4, 3)
+position = Vector2(3, -2)
 shape = SubResource("CapsuleShape2D_qlg0r")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1023331445]
