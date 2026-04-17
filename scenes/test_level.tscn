@@ -1,6 +1,7 @@
 [gd_scene format=4 uid="uid://x2n8414jq1st"]
 
 [ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="1_2venv"]
+[ext_resource type="Script" uid="uid://cs3le6ujv31q7" path="res://scripts/resource_scripts/level_template.gd" id="1_4asn1"]
 [ext_resource type="TileSet" uid="uid://c178pbu7b4as" path="res://placeholder assets/Tilesets/main_tile_set_with_phyics.tres" id="2_ahbqi"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_j6w7d"]
 [ext_resource type="Texture2D" uid="uid://cms0d5rqucd8" path="res://placeholder assets/Tilesets/SpaceStation_tileset.png" id="3_j6w7d"]
@@ -8,7 +9,7 @@
 [ext_resource type="Script" uid="uid://cmxjuj7wx7l7j" path="res://scripts/wave_manager.gd" id="5_qcd3b"]
 [ext_resource type="PackedScene" uid="uid://b2vrjg0s5qgn2" path="res://scenes/enemy.tscn" id="5_tmr53"]
 [ext_resource type="PackedScene" uid="uid://ouc3hdhtbey1" path="res://scenes/player_ui.tscn" id="7_7gix3"]
-[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/game_ui.gd" id="7_88ety"]
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/level_ui.gd" id="7_88ety"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6w7d"]
 texture = ExtResource("3_j6w7d")
@@ -334,7 +335,7 @@ texture = ExtResource("3_j6w7d")
 [sub_resource type="TileSet" id="TileSet_x4b8f"]
 sources/0 = SubResource("TileSetAtlasSource_j6w7d")
 
-[sub_resource type="Resource" id="Resource_7gix3"]
+[sub_resource type="Resource" id="Resource_4asn1"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("2_j6w7d")
@@ -345,7 +346,9 @@ grounded_deceleration = 100.0
 aerial_deceleration = 15.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
-[node name="TestLevel" type="Node2D" unique_id=1706428748]
+[node name="TestLevel" type="Node2D" unique_id=1706428748 node_paths=PackedStringArray("player")]
+script = ExtResource("1_4asn1")
+player = NodePath("Player")
 
 [node name="TileMapLayers" type="Node2D" parent="." unique_id=389467593]
 
@@ -429,4 +432,4 @@ player = NodePath("../../Player")
 
 [node name="Player" parent="." unique_id=287193624 groups=["Player"] instance=ExtResource("1_2venv")]
 position = Vector2(-3, -26)
-movement_stats = SubResource("Resource_7gix3")
+movement_stats = SubResource("Resource_4asn1")

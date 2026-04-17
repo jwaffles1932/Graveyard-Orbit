@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://dqgw6rsimrov4"]
+
+[ext_resource type="Script" uid="uid://y6kt6f4hcpe7" path="res://scripts/ui_scripts/level_ui.gd" id="1_exbfu"]
+[ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="2_qvfhj"]
+
+[node name="HUD" type="Control" unique_id=1155697974]
+visible = false
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1_exbfu")
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=609959409]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="CanvasLayer" unique_id=1727968736]
+anchors_preset = 1
+anchor_left = 1.0
+anchor_right = 1.0
+offset_left = -40.0
+offset_bottom = 172.0
+grow_horizontal = 0
+theme = ExtResource("2_qvfhj")
+
+[node name="WaveCount" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1257148456]
+layout_mode = 2
+
+[node name="EnemyCount" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1008841890]
+layout_mode = 2
+
+[node name="WaveAnnouncement" type="Label" parent="CanvasLayer" unique_id=2111120953]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -980.0
+offset_right = -940.0
+offset_bottom = 23.0
+grow_horizontal = 2
+horizontal_alignment = 1

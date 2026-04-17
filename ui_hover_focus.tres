@@ -1,4 +1,8 @@
 [gd_resource type="StyleBoxTexture" format=3 uid="uid://5tn2i7s0c77u"]
 
+[ext_resource type="Texture2D" uid="uid://cibxcoheyr07a" path="res://original assets/ui/menu_pointer.png" id="1_fv0e0"]
+
 [resource]
-content_margin_left = 25.0
+content_margin_left = 52.0
+texture = ExtResource("1_fv0e0")
+texture_margin_left = 51.0
