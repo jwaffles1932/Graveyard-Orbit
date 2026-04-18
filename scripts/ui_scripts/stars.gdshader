@@ -1,8 +1,6 @@
 shader_type canvas_item;
 
 uniform vec4 bg_color: source_color;
-uniform vec4 filter_color: source_color;
-uniform float tolerance : hint_range(0, 1);
 uniform vec2 offset;
 uniform float bigStarSlow = 2.0;
 uniform float mediumStarSlow = 6.0;
@@ -57,12 +55,5 @@ void fragment() {
 		float r = rand(normCoordSmall);
 		color = r * (0.85 * sin(TIME * (r * 5.0) + 720.0 * r) + 0.95);
 	}
-	// figure out if the shader should be applied on the current pixel
-	vec4 curr_color = texture(TEXTURE, UV);
-
-    float dist_bg = distance(curr_color.rgb, bg_color.rgb);
-    if (dist_bg <= tolerance) {
-        COLOR = vec4(vec3(color),color) + bg_color;
-    }
-	
+	COLOR = vec4(vec3(color),color) + bg_color;
 }

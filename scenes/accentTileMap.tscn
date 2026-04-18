@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://1vcv85ij6y0e"]
+
+[ext_resource type="TileSet" uid="uid://b1us0f7neqlsq" path="res://original assets/tilesets/new_tiles.tres" id="1_3xkgj"]
+
+[node name="TileMapLayer" type="TileMapLayer" unique_id=1072928387]
+z_index = 1
+position = Vector2(16, 16)
+tile_set = ExtResource("1_3xkgj")
