@@ -10,8 +10,6 @@
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_fcv5n"]
 shader = ExtResource("2_h61rw")
 shader_parameter/bg_color = Color(0.09411765, 0.08235294, 0.16078432, 1)
-shader_parameter/filter_color = Color(0.09411765, 0.08235294, 0.16078432, 1)
-shader_parameter/tolerance = 1.0
 shader_parameter/offset = Vector2(30, 10)
 shader_parameter/bigStarSlow = 3.0
 shader_parameter/mediumStarSlow = 6.0

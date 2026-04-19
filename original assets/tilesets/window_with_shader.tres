@@ -1,0 +1,25 @@
+[gd_resource type="ShaderMaterial" format=3 uid="uid://daci7yxl65khm"]
+
+[ext_resource type="Shader" uid="uid://bf7isj5ic38b3" path="res://original assets/tilesets/window_shader.gdshader" id="1_nbyf5"]
+
+[sub_resource type="Gradient" id="Gradient_bujjw"]
+colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.37254903)
+
+[sub_resource type="FastNoiseLite" id="FastNoiseLite_hq32h"]
+noise_type = 2
+fractal_type = 0
+
+[sub_resource type="NoiseTexture2D" id="NoiseTexture2D_a381f"]
+generate_mipmaps = false
+noise = SubResource("FastNoiseLite_hq32h")
+color_ramp = SubResource("Gradient_bujjw")
+seamless = true
+seamless_blend_skirt = 0.204
+
+[resource]
+shader = ExtResource("1_nbyf5")
+shader_parameter/overlay = SubResource("NoiseTexture2D_a381f")
+shader_parameter/fg_color = Color(1, 0, 0, 1)
+shader_parameter/bg_color = Color(1, 1, 1, 1)
+shader_parameter/tolerance = 0.0450000021375
+shader_parameter/tile_size = 1000.0
