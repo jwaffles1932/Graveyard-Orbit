@@ -126,11 +126,14 @@ metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 script = ExtResource("4_dqkch")
 
 [node name="Weapon" type="Marker2D" parent="." unique_id=914296972]
-position = Vector2(15, 5)
+position = Vector2(2, 1)
 
 [node name="Sniper" parent="Weapon" unique_id=760825904 instance=ExtResource("6_fjrip")]
+position = Vector2(-1, -1)
 script = ExtResource("7_smehm")
 
 [node name="Sword" parent="Weapon" unique_id=1266664139 instance=ExtResource("6_tuyoq")]
+visible = false
 
 [node name="Shotgun" parent="Weapon" unique_id=844855090 instance=ExtResource("9_ur7pv")]
+visible = false

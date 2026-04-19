@@ -1,9 +1,11 @@
 [gd_scene format=3 uid="uid://b80rnuj6ki214"]
 
 [ext_resource type="Script" uid="uid://cm6fsjywd4dai" path="res://scripts/weapon_scripts/sword.gd" id="1_ycbs3"]
+[ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="2_n355p"]
 
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_ycbs3"]
-size = Vector2(35, 8)
+[sub_resource type="AtlasTexture" id="AtlasTexture_s4ec8"]
+atlas = ExtResource("2_n355p")
+region = Rect2(0, 0, 31, 9)
 
 [sub_resource type="Animation" id="Animation_ycbs3"]
 length = 0.001
@@ -70,10 +72,11 @@ _data = {
 size = Vector2(40, 10)
 
 [node name="Sword" type="Node2D" unique_id=1266664139]
+texture_filter = 1
 script = ExtResource("1_ycbs3")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=384250924]
-texture = SubResource("PlaceholderTexture2D_ycbs3")
+texture = SubResource("AtlasTexture_s4ec8")
 offset = Vector2(10, 0)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=2066367728]

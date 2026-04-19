@@ -3,7 +3,7 @@
 [ext_resource type="Shader" uid="uid://bf7isj5ic38b3" path="res://original assets/tilesets/window_shader.gdshader" id="1_nbyf5"]
 
 [sub_resource type="Gradient" id="Gradient_bujjw"]
-colors = PackedColorArray(0, 0, 0, 0, 1, 1, 1, 0.37254903)
+colors = PackedColorArray(0, 0, 0, 0, 0.48226187, 0.5604073, 0.70256793, 0.4627451)
 
 [sub_resource type="FastNoiseLite" id="FastNoiseLite_hq32h"]
 noise_type = 2
@@ -19,7 +19,7 @@ seamless_blend_skirt = 0.204
 [resource]
 shader = ExtResource("1_nbyf5")
 shader_parameter/overlay = SubResource("NoiseTexture2D_a381f")
-shader_parameter/fg_color = Color(1, 0, 0, 1)
-shader_parameter/bg_color = Color(1, 1, 1, 1)
-shader_parameter/tolerance = 0.0450000021375
+shader_parameter/fg_color = Color(0.78039217, 0.24313726, 0.16078432, 1)
+shader_parameter/bg_color = Color(0.6509804, 0.75686276, 0.9490196, 1)
+shader_parameter/tolerance = 0.102000004845
 shader_parameter/tile_size = 1000.0

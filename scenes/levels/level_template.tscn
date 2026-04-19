@@ -13,7 +13,7 @@
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j81xe"]
 shader = ExtResource("5_j81xe")
-shader_parameter/bg_color = Color(0.09411765, 0.08235294, 0.16078432, 1)
+shader_parameter/bg_color = Color(0.08235294, 0.05490196, 0.15686275, 1)
 shader_parameter/offset = Vector2(30, 10)
 shader_parameter/bigStarSlow = 2.0
 shader_parameter/mediumStarSlow = 6.0

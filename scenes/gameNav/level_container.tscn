@@ -13,6 +13,7 @@ script = ExtResource("3_tl77k")
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [node name="LevelContainer" type="Control" unique_id=410473745]
+texture_filter = 1
 layout_mode = 3
 anchors_preset = 0
 
@@ -37,6 +38,12 @@ hud = NodePath("../../../HUD")
 [node name="Player" parent="resContainer/levelPort/levelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
 position = Vector2(0, -100)
 movement_stats = SubResource("Resource_wkfbf")
+
+[node name="Sword" parent="resContainer/levelPort/levelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
+visible = true
+
+[node name="Shotgun" parent="resContainer/levelPort/levelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="2" unique_id=844855090]
+visible = true
 
 [node name="uiPort" type="SubViewport" parent="resContainer" unique_id=1777544438]
 transparent_bg = true
@@ -68,3 +75,5 @@ anchor_right = 0.5
 anchor_bottom = 0.5
 grow_horizontal = 2
 grow_vertical = 2
+
+[editable path="resContainer/levelPort/levelTemplate/Player"]
