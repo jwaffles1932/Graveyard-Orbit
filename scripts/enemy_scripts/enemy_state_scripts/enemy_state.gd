@@ -4,11 +4,11 @@ var enemy: Enemy
 var animation_player: AnimationPlayer
 var state_machine: StateMachine
 var movement_stats: MovementStats
-var pathfinder: PathFinder
+var navigator: Navigator
 
 func _init(_enemy: Enemy) -> void:
 	enemy = _enemy
 	animation_player = _enemy.animation_player
 	state_machine = _enemy.state_machine
 	movement_stats = _enemy.movement_stats
-	pathfinder = _enemy.pathfinder
+	navigator = _enemy.navigator

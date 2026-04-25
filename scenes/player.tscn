@@ -95,7 +95,7 @@ _data = {
 &"player_walk": SubResource("Animation_smehm")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=287193624 node_paths=PackedStringArray("health")]
+[node name="Player" type="CharacterBody2D" unique_id=287193624 node_paths=PackedStringArray("health") groups=["Player"]]
 collision_layer = 2
 script = ExtResource("1_3vyb7")
 health = NodePath("HealthComponent")

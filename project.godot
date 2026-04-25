@@ -36,6 +36,7 @@ enabled=PackedStringArray("res://addons/TileMapDual/plugin.cfg")
 PathFindingLayer="Map layer that will be used for pathfinding."
 Player="Player group"
 Enemy="Enemy group"
+Pathfinder="Gets a path from a given tile map graph"
 
 [input]
 
