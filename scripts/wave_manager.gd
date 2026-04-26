@@ -43,7 +43,6 @@ func spawn_enemy(pos: Vector2):
 	enemy.global_position = pos
 	get_parent().add_child.call_deferred(enemy)
 	enemy.health.health_depleted.connect(enemy_died)
-	enemy.health.health_depleted.connect(enemy.die)
 
 func enemy_died():
 	enemies_alive -= 1

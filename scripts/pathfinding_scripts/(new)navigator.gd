@@ -10,7 +10,7 @@ var _coming_from: TileMapLayerGraph.GraphPoint = null
 
 func _ready() -> void:
 	pathfinder = get_tree().get_first_node_in_group(PATHFINDER_NAME)
-
+	print(pathfinder)
 func update_path(target: Node2D) -> void:
 	if target != null:
 		target_position = target.position

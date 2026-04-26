@@ -36,8 +36,8 @@ func _ready() -> void:
 	# access player assigned in top level script
 	# use get_parent for test level 1
 	# use get_tree() for test level 2
-	_player = get_tree().get_first_node_in_group("Player") as Player
-	#_player = get_parent().player
+	#_player = get_tree().get_first_node_in_group("Player") as Player
+	_player = get_parent().player
 	await get_tree().process_frame
 	navigator.update_path(_player)
 	
@@ -52,7 +52,7 @@ func _physics_process(delta: float) -> void:
 	
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
-		if navigator._moving_to.graph_position.distance_to(position) < 16:
+		if navigator._moving_to.graph_position.distance_to(position) < 32:
 			navigator.go_to_next_point_in_path()
 		else:
 			if navigator._moving_to.graph_position.x - position.x > 0: 
