@@ -7,6 +7,7 @@ class_name Enemy extends CharacterBody2D
 @onready var state_machine: StateMachine = $StateMachine
 @onready var navigator: Navigator = $Navigator
 @onready var timer: Timer = $Timer
+var damage_source: Node
 var _player: Player
 
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -70,8 +71,14 @@ func _input(event):
 func die():
 	queue_free()
 	
-func take_damage(amount: int):
-	health.set_current_health(health.current_health - amount)
+func take_damage(damage: int):
+	if has_node("EnemyArmor"):
+		var armor: Node = get_node("EnemyArmor")
+		armor.reduce_damage(damage_source.is_armor_piercing, damage, health)
+		
+		return
+		
+	health.set_current_health(health.current_health - damage)
 
 func _on_timer_timeout() -> void:
 	if navigator.target_position != _player.position:
