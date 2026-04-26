@@ -26,12 +26,10 @@ const CELL_IS_EMPTY: int = -1
 
 # Toggles visibity of debug graph
 @export var show_debug_graph: = true
-
-# Various stats of the entity that will be using the graph
-@export var entity_size: int = 16
-@export var entity_speed: float = 175
-@export var entity_jump_height: float = 500
-var gravity = ProjectSettings.get_setting("physics/2d/default_gravity")
+# Distance between two tiles to count as a jump
+@export var _jump_distance: int = 5
+# Height between two tiles to connect a jump                       
+@export var _jump_height: int = 4
 
 var _graph_points_by_id: Dictionary = {}
 var _graph_points_by_position: Dictionary = {}
@@ -85,7 +83,7 @@ func is_valid_jump(start_point: Vector2, end_point: Vector2) -> bool:
 	var start: Vector2i = local_to_map(start_point)
 	var end: Vector2i = local_to_map(end_point)
 	
-	if start.distance_to(end) < 5:
+	if start.distance_to(end) < _jump_distance:
 		return true
 		
 	return false
@@ -222,12 +220,35 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 		return
 	
 func connect_jump_points(point: GraphPoint, point_position: Vector2i):
-	connect_horizontal_jumps()
+	connect_horizontal_jumps(point, point_position)
 	connect_vertical_jumps()
 	connect_diagonal_jumps()
 	
-func connect_horizontal_jumps():
-	pass
+func connect_horizontal_jumps(point: GraphPoint, point_position: Vector2i):
+	
+	if point.point_type & GraphPoint.PointType.RIGHT_EDGE:
+		var second_point_position: Vector2i = map_to_local(Vector2i(point_position.x + 1, point_position.y))
+		
+		while !is_boundary_tile(local_to_map(second_point_position)):
+			second_point_position.x += 1
+			
+			if _graph_points_by_position.has(second_point_position):
+				var second_point: GraphPoint = _graph_points_by_position[second_point_position]
+				
+				if (
+						second_point.point_type & GraphPoint.PointType.LEFT_EDGE 
+						and is_valid_jump(point.graph_position, second_point.graph_position)
+				):
+					point.point_type |= GraphPoint.PointType.JUMP
+					second_point.point_type |= GraphPoint.PointType.JUMP
+					
+					_astar_graph.connect_points(point.point_id, second_point.point_id)
+					add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+					add_visual_point(local_to_map(second_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+					draw_debug_line(point.graph_position, second_point.graph_position, Color(0.077, 0.832, 1.0, 1.0))
+					
+					return
+					
 
 func connect_vertical_jumps():
 	pass
