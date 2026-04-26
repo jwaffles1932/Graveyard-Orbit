@@ -31,6 +31,7 @@ func _ready() -> void:
 	]
 	
 	state_machine.initialize_machine(enemy_states)
+	health.health_depleted.connect(die)
 	
 	# access player assigned in top level script
 	# use get_parent for test level 1
@@ -74,7 +75,8 @@ func die():
 func take_damage(damage: int):
 	if has_node("EnemyArmor"):
 		var armor: Node = get_node("EnemyArmor")
-		armor.reduce_damage(damage_source.is_armor_piercing, damage, health)
+		# Placeholder for the function call, change false to something else
+		armor.reduce_damage(false, damage, health)
 		
 		return
 		

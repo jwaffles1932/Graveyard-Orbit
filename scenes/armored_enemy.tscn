@@ -96,6 +96,7 @@ _data = {
 
 [node name="ArmoredEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
 collision_layer = 4
+collision_mask = 5
 script = ExtResource("1_7p4cb")
 health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
@@ -117,6 +118,7 @@ metadata/_custom_type_script = "uid://4qkw2bbs5hi"
 
 [node name="HealthComponent" type="Node" parent="." unique_id=606374359]
 script = ExtResource("4_krg2p")
+max_health = 100
 metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1883343453]
