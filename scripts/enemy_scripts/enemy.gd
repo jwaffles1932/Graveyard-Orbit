@@ -30,9 +30,12 @@ func _ready() -> void:
 	]
 	
 	state_machine.initialize_machine(enemy_states)
-	#_player = get_tree().get_first_node_in_group("Player") as Player
-	#access player assigned in top level script
-	_player = get_parent().player
+	
+	# access player assigned in top level script
+	# use get_parent for test level 1
+	# use get_tree() for test level 2
+	_player = get_tree().get_first_node_in_group("Player") as Player
+	#_player = get_parent().player
 	await get_tree().process_frame
 	navigator.update_path(_player)
 	

@@ -1,4 +1,4 @@
-extends Area2D
+class_name Bullet extends Area2D
 
 var direction: Vector2
 var damage = 10
@@ -17,4 +17,7 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(damage)
+	queue_free()
+	
+func projectile_deflected() -> void:
 	queue_free()

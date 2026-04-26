@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dg7236mmswbxb"]
 
-[ext_resource type="Script" uid="uid://dgbbfh1ubrjvt" path="res://scenes/shotgun.gd" id="1_voyse"]
+[ext_resource type="Script" uid="uid://dgbbfh1ubrjvt" path="res://scripts/weapon_scripts/shotgun.gd" id="1_voyse"]
 [ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="2_gnj2g"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ya1i"]

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://c2pufme557ca8"]
+
+[ext_resource type="Script" uid="uid://bl7gv4go2d1n6" path="res://scripts/enemy_scripts/enemy.gd" id="1_0yacd"]
+[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_3j2rl"]
+[ext_resource type="Texture2D" uid="uid://dt1ayg6fw02bg" path="res://original assets/enemy_placeholder.png" id="3_61xaq"]
+[ext_resource type="Script" uid="uid://cbt68q7f7rdly" path="res://scripts/enemy_scripts/enemy_shield.gd" id="4_3j2rl"]
+[ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="4_dogdk"]
+[ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="5_hid81"]
+[ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_wx4xn"]
+
+[sub_resource type="Resource" id="Resource_xwavj"]
+script = ExtResource("2_3j2rl")
+move_speed = 175.0
+max_move_speed = 200.0
+metadata/_custom_type_script = "uid://dy1roge8u8fpg"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
+size = Vector2(14, 20)
+
+[sub_resource type="Animation" id="Animation_nenq2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_md484"]
+resource_name = "enemy_attack"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+resource_name = "enemy_idle"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_xwavj"]
+resource_name = "enemy_move"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nenq2"]
+_data = {
+&"RESET": SubResource("Animation_nenq2"),
+&"enemy_attack": SubResource("Animation_md484"),
+&"enemy_idle": SubResource("Animation_c4w8v"),
+&"enemy_move": SubResource("Animation_xwavj")
+}
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_2sqbr"]
+radius = 37.054016
+
+[node name="ShieldedEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
+collision_layer = 4
+script = ExtResource("1_0yacd")
+health = NodePath("HealthComponent")
+movement_stats = SubResource("Resource_xwavj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
+position = Vector2(0, -7)
+texture = ExtResource("3_61xaq")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_c4w8v")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787839301]
+libraries/ = SubResource("AnimationLibrary_nenq2")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=1238035553]
+collision_layer = 0
+collision_mask = 4
+script = ExtResource("4_3j2rl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=701179629]
+position = Vector2(1, -10)
+shape = SubResource("CircleShape2D_2sqbr")
+debug_color = Color(0.771459, 0, 0.10237145, 0.41960785)
+
+[node name="HealthComponent" type="Node" parent="." unique_id=606374359]
+script = ExtResource("4_dogdk")
+metadata/_custom_type_script = "uid://dylcxsd8wlnue"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1883343453]
+script = ExtResource("5_hid81")
+metadata/_custom_type_script = "uid://gqocp48ro2al"
+
+[node name="Navigator" type="Node" parent="." unique_id=1999452046]
+script = ExtResource("6_wx4xn")
+metadata/_custom_type_script = "uid://c781kpn1iiwe1"
+
+[node name="Timer" type="Timer" parent="." unique_id=2107355059]
+wait_time = 0.1
+autostart = true
+
+[connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

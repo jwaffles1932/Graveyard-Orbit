@@ -7,6 +7,9 @@
 [ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="4_gpf5q"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="5_52hxo"]
 [ext_resource type="Script" uid="uid://xnx62fjdbblu" path="res://scripts/pathfinding_scripts/(new)pathfinder.gd" id="6_5h3no"]
+[ext_resource type="PackedScene" uid="uid://c2pufme557ca8" path="res://scenes/shielded_enemy.tscn" id="8_0gxo2"]
+[ext_resource type="PackedScene" uid="uid://bl17pfx02hbrf" path="res://scenes/armored_enemy.tscn" id="8_52hxo"]
+[ext_resource type="PackedScene" uid="uid://1ffqlp0jt31a" path="res://scenes/tanky_enemy.tscn" id="10_6wmoe"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_j6w7d"]
 texture = ExtResource("1_5h3no")
@@ -332,7 +335,7 @@ texture = ExtResource("1_5h3no")
 [sub_resource type="TileSet" id="TileSet_x4b8f"]
 sources/0 = SubResource("TileSetAtlasSource_j6w7d")
 
-[sub_resource type="Resource" id="Resource_slk0g"]
+[sub_resource type="Resource" id="Resource_5plf1"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("5_52hxo")
@@ -364,13 +367,16 @@ metadata/_custom_type_script = "uid://xnx62fjdbblu"
 
 [node name="Player" parent="." unique_id=287193624 instance=ExtResource("4_gpf5q")]
 position = Vector2(44, -24)
-movement_stats = SubResource("Resource_slk0g")
+movement_stats = SubResource("Resource_5plf1")
 
 [node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("3_slk0g")]
-position = Vector2(-136, -24)
+position = Vector2(73, -286)
 
-[node name="Enemy2" parent="." unique_id=2040125026 instance=ExtResource("3_slk0g")]
-position = Vector2(-155, -234)
+[node name="ArmoredEnemy" parent="." unique_id=1103296706 instance=ExtResource("8_52hxo")]
+position = Vector2(-149, -330)
 
-[node name="Enemy3" parent="." unique_id=1733887025 instance=ExtResource("3_slk0g")]
-position = Vector2(70, -202)
+[node name="ShieldedEnemy" parent="." unique_id=1668255663 instance=ExtResource("8_0gxo2")]
+position = Vector2(245, -128)
+
+[node name="TankyEnemy" parent="." unique_id=1257021257 instance=ExtResource("10_6wmoe")]
+position = Vector2(-251, -124)

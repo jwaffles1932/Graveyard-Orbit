@@ -11,7 +11,7 @@ config_version=5
 [application]
 
 config/name="Graveyard Orbit"
-run/main_scene="uid://cqkrvpg6dpawd"
+run/main_scene="uid://cs8vtgu78hmv8"
 config/features=PackedStringArray("4.6", "Forward Plus")
 config/icon="res://placeholder assets/icon.svg"
 

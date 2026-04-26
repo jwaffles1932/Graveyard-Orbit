@@ -1,0 +1,135 @@
+[gd_scene format=3 uid="uid://bl17pfx02hbrf"]
+
+[ext_resource type="Script" uid="uid://bl7gv4go2d1n6" path="res://scripts/enemy_scripts/enemy.gd" id="1_7p4cb"]
+[ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_mevfs"]
+[ext_resource type="Texture2D" uid="uid://dt1ayg6fw02bg" path="res://original assets/enemy_placeholder.png" id="3_hielu"]
+[ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="4_krg2p"]
+[ext_resource type="Script" uid="uid://4qkw2bbs5hi" path="res://scripts/enemy_scripts/enemy_armor.gd" id="4_mevfs"]
+[ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="5_v5wyu"]
+[ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_3sg4f"]
+
+[sub_resource type="Resource" id="Resource_xwavj"]
+script = ExtResource("2_mevfs")
+move_speed = 175.0
+max_move_speed = 200.0
+metadata/_custom_type_script = "uid://dy1roge8u8fpg"
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
+size = Vector2(14, 20)
+
+[sub_resource type="Animation" id="Animation_nenq2"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [0]
+}
+
+[sub_resource type="Animation" id="Animation_md484"]
+resource_name = "enemy_attack"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [10, 11, 12, 13]
+}
+
+[sub_resource type="Animation" id="Animation_c4w8v"]
+resource_name = "enemy_idle"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [0, 1, 2, 3]
+}
+
+[sub_resource type="Animation" id="Animation_xwavj"]
+resource_name = "enemy_move"
+length = 0.5
+loop_mode = 1
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125, 0.25, 0.375),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [5, 6, 7, 8]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_nenq2"]
+_data = {
+&"RESET": SubResource("Animation_nenq2"),
+&"enemy_attack": SubResource("Animation_md484"),
+&"enemy_idle": SubResource("Animation_c4w8v"),
+&"enemy_move": SubResource("Animation_xwavj")
+}
+
+[node name="ArmoredEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
+collision_layer = 4
+script = ExtResource("1_7p4cb")
+health = NodePath("HealthComponent")
+movement_stats = SubResource("Resource_xwavj")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
+position = Vector2(0, -7)
+texture = ExtResource("3_hielu")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
+position = Vector2(0, -1)
+shape = SubResource("RectangleShape2D_c4w8v")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787839301]
+libraries/ = SubResource("AnimationLibrary_nenq2")
+
+[node name="EnemyArmor" type="Node" parent="." unique_id=2007898026]
+script = ExtResource("4_mevfs")
+metadata/_custom_type_script = "uid://4qkw2bbs5hi"
+
+[node name="HealthComponent" type="Node" parent="." unique_id=606374359]
+script = ExtResource("4_krg2p")
+metadata/_custom_type_script = "uid://dylcxsd8wlnue"
+
+[node name="StateMachine" type="Node" parent="." unique_id=1883343453]
+script = ExtResource("5_v5wyu")
+is_log_enabled = true
+metadata/_custom_type_script = "uid://gqocp48ro2al"
+
+[node name="Navigator" type="Node" parent="." unique_id=1999452046]
+script = ExtResource("6_3sg4f")
+metadata/_custom_type_script = "uid://c781kpn1iiwe1"
+
+[node name="Timer" type="Timer" parent="." unique_id=2107355059]
+wait_time = 0.1
+autostart = true
+
+[connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
