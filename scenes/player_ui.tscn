@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scripts/ui_scripts/player_ui.gd" id="1_exbfu"]
 [ext_resource type="Texture2D" uid="uid://df603ggghtboj" path="res://original assets/ui/heart_back.png" id="2_lodbe"]
 [ext_resource type="Texture2D" uid="uid://drmehxssfdpne" path="res://original assets/ui/heart_fill.png" id="3_0tasm"]
+[ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="4_bkx2g"]
 [ext_resource type="Texture2D" uid="uid://bel43qiyn1kit" path="res://original assets/ui/ammo_back.png" id="4_mb5y1"]
 [ext_resource type="Texture2D" uid="uid://dyhxjn555ipq0" path="res://original assets/ui/ammo_fill.png" id="5_mcfs6"]
 
@@ -13,6 +14,10 @@ region = Rect2(0, 0, 33, 11)
 [sub_resource type="AtlasTexture" id="AtlasTexture_0tasm"]
 atlas = ExtResource("3_0tasm")
 region = Rect2(0, 0, 33, 11)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_n31oh"]
+atlas = ExtResource("4_bkx2g")
+region = Rect2(0, 22, 32, 10)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_t1san"]
 atlas = ExtResource("4_mb5y1")
@@ -55,7 +60,13 @@ value = 5.0
 texture_under = SubResource("AtlasTexture_lodbe")
 texture_progress = SubResource("AtlasTexture_0tasm")
 
+[node name="weaponDisplay" type="TextureRect" parent="uiBorder/statsContainer" unique_id=302380729]
+layout_mode = 2
+texture = SubResource("AtlasTexture_n31oh")
+stretch_mode = 2
+
 [node name="MarginContainer" type="MarginContainer" parent="uiBorder/statsContainer" unique_id=146740066]
+visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 3
 

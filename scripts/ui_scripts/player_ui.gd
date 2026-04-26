@@ -1,6 +1,7 @@
 extends Control
 
 @onready var healthBar = $uiBorder/statsContainer/health
+@onready var weaponDisplay = $uiBorder/statsContainer/weaponDisplay
 #use the values directly from health_component.gd
 @export var player : Player
 
@@ -19,6 +20,12 @@ func _ready() -> void:
 	#connect health change signals
 	healthC.max_health_changed.connect(_on_max_health_changed)
 	healthC.current_health_changed.connect(_on_current_health_changed)
+	#display current weapon
+	_track_weapon()
+
+func _process(delta) -> void:
+	#update current weapon display
+	_track_weapon()
 
 func _on_max_health_changed(difference) -> void:
 	healthBar.max_value += difference
@@ -34,3 +41,16 @@ func _set_bar_width(bar, texture_w) -> void:
 	bar.texture_under.region = Rect2(0, 0, (ceil(bar.max_value/2)*texture_w), 0)
 	#for fill, do not round
 	bar.texture_progress.region = Rect2(0, 0, (bar.max_value/2)*texture_w, 0)
+	
+func _track_weapon() -> void:
+	var weapon = player.current_weapon_index
+	match weapon:
+		0: 
+			#sniper
+			weaponDisplay.texture.region = Rect2(0, 22, 32, 10)
+		1: 
+			#sword
+			weaponDisplay.texture.region = Rect2(0, 0, 31, 9)
+		2: 
+			#shotgun
+			weaponDisplay.texture.region = Rect2(0, 12, 19, 8)
