@@ -257,8 +257,8 @@ func connect_diagonal_jump_right_edge_to_left_edge(point: GraphPoint, point_2: G
 	if point.point_type & GraphPoint.PointType.RIGHT_EDGE:
 		
 		if (	
-				point_2.point_type & GraphPoint.PointType.LEFT_EDGE
-				and point_2.graph_position.x > point.graph_position.x
+				(point_2.point_type & GraphPoint.PointType.LEFT_EDGE 
+				or point_2.point_type & GraphPoint.PointType.JUMP)
 				and point_2.graph_position.y > point.graph_position.y
 				and is_valid_jump(point.graph_position, point_2.graph_position)
 		):
@@ -277,7 +277,8 @@ func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: G
 	if point.point_type & GraphPoint.PointType.LEFT_EDGE:
 		
 		if (	
-				point_2.point_type & GraphPoint.PointType.RIGHT_EDGE
+				(point_2.point_type & GraphPoint.PointType.RIGHT_EDGE 
+				or point_2.point_type & GraphPoint.PointType.JUMP)
 				and point_2.graph_position.x < point.graph_position.x
 				and point_2.graph_position.y > point.graph_position.y
 				and is_valid_jump(point.graph_position, point_2.graph_position)

@@ -10,6 +10,7 @@ var _coming_from: TileMapLayerGraph.GraphPoint = null
 
 func _ready() -> void:
 	pathfinder = get_tree().get_first_node_in_group(PATHFINDER_NAME)
+	
 func update_path(target: Node2D) -> void:
 	if target != null:
 		target_position = target.position
@@ -25,3 +26,18 @@ func go_to_next_point_in_path() -> void:
 	
 	_coming_from = _moving_to
 	_moving_to = _path.pop_back()
+	
+func is_jump_gap() -> bool:
+	if _moving_to == null or _coming_from == null:
+		return false
+		
+	if (
+			_moving_to.point_type & _moving_to.PointType.JUMP 
+			and _coming_from.point_type & _coming_from.PointType.JUMP
+			and _coming_from.graph_position.y >= _moving_to.graph_position.y
+	):
+		return true
+		
+	return false
+		
+	
