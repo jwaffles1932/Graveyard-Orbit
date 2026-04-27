@@ -11,6 +11,9 @@
 [ext_resource type="Script" uid="uid://cjk8nronimk5r" path="res://addons/TileMapDual/tile_map_dual.gd" id="7_a381f"]
 [ext_resource type="Script" uid="uid://xnx62fjdbblu" path="res://scripts/pathfinding_scripts/(new)pathfinder.gd" id="8_a381f"]
 [ext_resource type="Material" uid="uid://daci7yxl65khm" path="res://original assets/tilesets/window_with_shader.tres" id="8_bujjw"]
+[ext_resource type="PackedScene" uid="uid://bl17pfx02hbrf" path="res://scenes/armored_enemy.tscn" id="11_fwulr"]
+[ext_resource type="PackedScene" uid="uid://c2pufme557ca8" path="res://scenes/shielded_enemy.tscn" id="12_i403b"]
+[ext_resource type="PackedScene" uid="uid://1ffqlp0jt31a" path="res://scenes/tanky_enemy.tscn" id="13_2l0hg"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_j81xe"]
 shader = ExtResource("5_j81xe")
@@ -78,7 +81,7 @@ tile_set = ExtResource("5_hq32h")
 
 [node name="WaveManager" type="Node" parent="." unique_id=134946570 node_paths=PackedStringArray("spawn_points")]
 script = ExtResource("4_h2vd2")
-enemy_scene = ExtResource("5_8yqn4")
+enemy_scenes = Array[PackedScene]([ExtResource("5_8yqn4"), ExtResource("11_fwulr"), ExtResource("12_i403b"), ExtResource("13_2l0hg")])
 spawn_points = [NodePath("Spawnpoint"), NodePath("Spawnpoint2"), NodePath("Spawnpoint3"), NodePath("Spawnpoint4"), NodePath("Spawnpoint5"), NodePath("Spawnpoint6"), NodePath("Spawnpoint7"), NodePath("Spawnpoint8"), NodePath("Spawnpoint9"), NodePath("Spawnpoint10")]
 min_spawn_distance = 20.0
 

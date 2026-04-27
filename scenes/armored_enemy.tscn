@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://4qkw2bbs5hi" path="res://scripts/enemy_scripts/enemy_armor.gd" id="4_mevfs"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="5_v5wyu"]
 [ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_3sg4f"]
+[ext_resource type="Script" uid="uid://dongwjugfl60b" path="res://scripts/health_bar.gd" id="8_hielu"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_mevfs")
@@ -133,5 +134,17 @@ metadata/_custom_type_script = "uid://c781kpn1iiwe1"
 [node name="Timer" type="Timer" parent="." unique_id=2107355059]
 wait_time = 0.1
 autostart = true
+
+[node name="HealthBar" type="Node2D" parent="." unique_id=1915110997 node_paths=PackedStringArray("health")]
+script = ExtResource("8_hielu")
+health = NodePath("../HealthComponent")
+
+[node name="Background" type="ColorRect" parent="HealthBar" unique_id=1452780535]
+offset_right = 40.0
+offset_bottom = 40.0
+
+[node name="Fill" type="ColorRect" parent="HealthBar" unique_id=393229725]
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
