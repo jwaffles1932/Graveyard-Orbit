@@ -165,7 +165,7 @@ func connect_points() -> void:
 	for position in _graph_points_by_position:
 		var point: GraphPoint = _graph_points_by_position[position]
 		connect_surface_points(point, local_to_map(position))
-		connect_jump_points(point, local_to_map(position))
+		connect_jump_points(point)
 		
 		
 func connect_surface_points(point: GraphPoint, point_position: Vector2i) -> void:
@@ -219,39 +219,73 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 		print("Drop point not found")
 		return
 	
-func connect_jump_points(point: GraphPoint, point_position: Vector2i):
-	connect_horizontal_jumps(point, point_position)
-	connect_vertical_jumps()
-	connect_diagonal_jumps()
+func connect_jump_points(point: GraphPoint):
+	for position in _graph_points_by_position:
+		var point_2: GraphPoint = _graph_points_by_position[position]
+		connect_horizontal_jumps(point, point_2)
+		connect_diagonal_jump_right_edge_to_left_edge(point, point_2)
+		connect_diagonal_jump_left_edge_to_right_edge(point, point_2)
 	
-func connect_horizontal_jumps(point: GraphPoint, point_position: Vector2i):
+func connect_horizontal_jumps(point: GraphPoint, point_2: GraphPoint):
+	if point.point_id == point_2.point_id:
+		return
+	
+	if (
+			(point.point_type & GraphPoint.PointType.RIGHT_EDGE
+			and point_2.point_type & GraphPoint.PointType.LEFT_EDGE)
+			and (point.graph_position.y == point_2.graph_position.y)
+	):
+		
+		if (
+				is_valid_jump(point.graph_position, point_2.graph_position) 
+				and point_2.graph_position.x > point.graph_position.x
+		):
+			point.point_type |= GraphPoint.PointType.JUMP
+			point_2.point_type |= GraphPoint.PointType.JUMP
+			
+			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
+			
+		
+
+func connect_diagonal_jump_right_edge_to_left_edge(point: GraphPoint, point_2: GraphPoint):
+	if point.point_id == point_2.point_id:
+		return
 	
 	if point.point_type & GraphPoint.PointType.RIGHT_EDGE:
-		var second_point_position: Vector2i = map_to_local(Vector2i(point_position.x + 1, point_position.y))
 		
-		while !is_boundary_tile(local_to_map(second_point_position)):
-			second_point_position.x += 1
+		if (	
+				point_2.point_type & GraphPoint.PointType.LEFT_EDGE
+				and point_2.graph_position.x > point.graph_position.x
+				and point_2.graph_position.y > point.graph_position.y
+				and is_valid_jump(point.graph_position, point_2.graph_position)
+		):
+			point.point_type |= GraphPoint.PointType.JUMP
+			point_2.point_type |= GraphPoint.PointType.JUMP
 			
-			if _graph_points_by_position.has(second_point_position):
-				var second_point: GraphPoint = _graph_points_by_position[second_point_position]
-				
-				if (
-						second_point.point_type & GraphPoint.PointType.LEFT_EDGE 
-						and is_valid_jump(point.graph_position, second_point.graph_position)
-				):
-					point.point_type |= GraphPoint.PointType.JUMP
-					second_point.point_type |= GraphPoint.PointType.JUMP
-					
-					_astar_graph.connect_points(point.point_id, second_point.point_id)
-					add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
-					add_visual_point(local_to_map(second_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
-					draw_debug_line(point.graph_position, second_point.graph_position, Color(0.077, 0.832, 1.0, 1.0))
-					
-					return
-					
-
-func connect_vertical_jumps():
-	pass
-
-func connect_diagonal_jumps():
-	pass
+			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
+	
+func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: GraphPoint):
+	if point.point_id == point_2.point_id:
+		return
+		
+	if point.point_type & GraphPoint.PointType.LEFT_EDGE:
+		
+		if (	
+				point_2.point_type & GraphPoint.PointType.RIGHT_EDGE
+				and point_2.graph_position.x < point.graph_position.x
+				and point_2.graph_position.y > point.graph_position.y
+				and is_valid_jump(point.graph_position, point_2.graph_position)
+		):
+			point.point_type |= GraphPoint.PointType.JUMP
+			point_2.point_type |= GraphPoint.PointType.JUMP
+			
+			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
