@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="4_bkx2g"]
 [ext_resource type="Texture2D" uid="uid://bel43qiyn1kit" path="res://original assets/ui/ammo_back.png" id="4_mb5y1"]
 [ext_resource type="Texture2D" uid="uid://dyhxjn555ipq0" path="res://original assets/ui/ammo_fill.png" id="5_mcfs6"]
+[ext_resource type="Texture2D" uid="uid://c3kjkafxpyx5m" path="res://original assets/ui/enemies_indicator.png" id="7_n31oh"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_lodbe"]
 atlas = ExtResource("2_lodbe")
@@ -27,6 +28,14 @@ region = Rect2(0, 0, 15, 9)
 atlas = ExtResource("5_mcfs6")
 region = Rect2(0, 0, 15, 9)
 
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsb5h"]
+atlas = ExtResource("7_n31oh")
+region = Rect2(0, 16, 26, 15)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4s8q"]
+atlas = ExtResource("7_n31oh")
+region = Rect2(0, 32, 26, 15)
+
 [node name="playerUI" type="Control" unique_id=1407551152]
 layout_mode = 3
 anchors_preset = 0
@@ -39,8 +48,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_right = 29.0
-offset_bottom = 7.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 6
@@ -77,3 +84,13 @@ max_value = 3.0
 value = 2.0
 texture_under = SubResource("AtlasTexture_t1san")
 texture_progress = SubResource("AtlasTexture_0y3tg")
+
+[node name="enemiesCount" type="TextureProgressBar" parent="uiBorder" unique_id=2116045456]
+texture_repeat = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+max_value = 2.0
+value = 1.0
+texture_under = SubResource("AtlasTexture_wsb5h")
+texture_progress = SubResource("AtlasTexture_g4s8q")

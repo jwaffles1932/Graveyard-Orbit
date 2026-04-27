@@ -25,6 +25,7 @@ visible = false
 layout_mode = 2
 
 [node name="EnemyCount" type="Label" parent="CanvasLayer/VBoxContainer" unique_id=1008841890]
+visible = false
 layout_mode = 2
 
 [node name="WaveAnnouncement" type="Label" parent="CanvasLayer" unique_id=2111120953]
