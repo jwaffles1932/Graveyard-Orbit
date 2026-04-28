@@ -81,8 +81,4 @@ func handle_direction_facing() -> void:
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
 
-# Kept for ranged weapon use later
-func shoot():
-	var bullet = bulletPath.instantiate()
-	owner.add_child(bullet)
-	bullet.transform = $Weapon.global_transform
+# Removed the ranged weapon since the weapon has the code.

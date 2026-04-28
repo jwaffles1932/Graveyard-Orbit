@@ -22,3 +22,5 @@ offset = Vector2(20, 0)
 [node name="hand" type="Sprite2D" parent="Sprite2D" unique_id=2142596571]
 position = Vector2(24, 4)
 texture = SubResource("AtlasTexture_4toi0")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=1886984309]

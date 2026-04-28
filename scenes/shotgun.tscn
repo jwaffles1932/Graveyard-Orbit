@@ -13,5 +13,7 @@ script = ExtResource("1_voyse")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1412489471]
 position = Vector2(6, 0)
-scale = Vector2(0.2, 0.05)
 texture = SubResource("AtlasTexture_1ya1i")
+
+[node name="Muzzle" type="Marker2D" parent="." unique_id=492336237]
+position = Vector2(14, -1)

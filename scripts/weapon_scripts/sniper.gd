@@ -22,7 +22,7 @@ func shoot():
 	print("Shooting from position: ", global_position)
 	
 	# Implemented this to make it work for shotgun
-	var from_position = weapon.global_position
+	var from_position = $Muzzle.global_position
 	var to_position = get_global_mouse_position()
 	var direction = (to_position - from_position).normalized()
 	
@@ -31,5 +31,8 @@ func shoot():
 	bullet.damage = damage
 	bullet.direction = direction
 	bullet.max_distance = max_distance
-	get_tree().current_scene.add_child(bullet)
+	bullet.global_position = from_position
+	bullet.rotation = direction.angle()
+	
+	owner.add_child(bullet)
 	bullet.global_transform = global_transform

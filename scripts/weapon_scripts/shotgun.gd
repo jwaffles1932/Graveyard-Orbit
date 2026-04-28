@@ -23,7 +23,7 @@ func attack():
 func shoot():
 	print("Shooting from position: ", global_position)
 	
-	var from_position = weapon.global_position
+	var from_position = $Muzzle.global_position
 	var to_position = get_global_mouse_position()
 	var direction = (to_position - from_position).normalized()
 	
@@ -40,7 +40,8 @@ func shoot():
 		var bullet_direction = direction.rotated(a)
 		bullet.direction = bullet_direction
 		bullet.speed = bullet_speed
-		bullet.global_position = weapon.global_position
+		bullet.global_position = from_position
 		bullet.rotation = bullet_direction.angle()
 		
-		get_tree().current_scene.add_child(bullet)
+		owner.add_child(bullet)
+		bullet.global_transform = global_transform
