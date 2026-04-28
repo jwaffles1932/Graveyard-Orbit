@@ -25,17 +25,17 @@ func _ready() -> void:
 	#connect health change signals
 	healthC.max_health_changed.connect(_on_max_health_changed)
 	healthC.current_health_changed.connect(_on_current_health_changed)
+	#connect enemy count signals
+	hud.new_wave.connect(_on_wave_changed)
+	hud.enemies_changed.connect(_on_enemies_changed)
 	#display current weapon
 	_track_weapon()
-	#set enemy tracker initial value (mult by 2 bc texture increments by full instead of half like health)
 
 func _process(delta) -> void:
 	#SUBOPTIMAL implementation -> would be ideal to change these to signal responses rather than updating every frame
 		#im not going to bother messing with other peoples code for that though
 	#update current weapon display
 	_track_weapon()
-	#update enemy kill tracker
-	update_enemies()
 
 func _on_max_health_changed(difference) -> void:
 	healthBar.max_value += difference
@@ -44,6 +44,21 @@ func _on_max_health_changed(difference) -> void:
 	
 func _on_current_health_changed(difference) -> void:
 	healthBar.value += difference
+	
+func _on_wave_changed() -> void:
+	initial_update = true
+	
+func _on_enemies_changed(count) -> void:
+	#janky solution -> only update max value on the first call of function per wave
+	if (initial_update == true):
+		#set enemy tracker initial value (mult by 2 bc texture increments by full instead of half like health)
+		_set_bar_width(enemyCount, enemy_texture_width, count*2)
+		#set max value to initial value
+		enemyCount.max_value = count
+		initial_update = false
+	#update enemy tracker -> enemies killed = initial number of enemies - current number of enemies
+	enemyCount.value = enemyCount.max_value - count
+	#print(hud.enemy_count)
 	
 func _set_bar_width(bar, texture_w, max_value) -> void:
 	#change width of bar textures depending on max amount
@@ -65,14 +80,3 @@ func _track_weapon() -> void:
 			#shotgun
 			weaponDisplay.texture.region = Rect2(0, 12, 19, 8)
 			
-func update_enemies() -> void:
-	#DOESNT WORK in ready -> triggers before enemy spawn count is set
-	#janky solution -> only update max value on the first call of function
-	if (initial_update == true):
-		_set_bar_width(enemyCount, enemy_texture_width, hud.enemy_count*2)
-		#set max value to initial value
-		enemyCount.max_value = hud.enemy_count
-		initial_update = false
-	#update enemy tracker -> enemies killed = initial number of enemies - current number of enemies
-	enemyCount.value = enemyCount.max_value - hud.enemy_count
-	#print(hud.enemy_count)

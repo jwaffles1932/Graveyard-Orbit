@@ -4,15 +4,18 @@ extends Control
 @onready var enemy_label = $CanvasLayer/VBoxContainer/EnemyCount
 @onready var wave_announcement = $CanvasLayer/WaveAnnouncement
 
-var enemy_count = 0;
+
+signal new_wave
+signal enemies_changed(current_num : int)
 
 func update_wave(wave: int):
 	wave_label.text = "Wave: " + str(wave)
 	show_wave_announcement(wave)
+	new_wave.emit()
 
 func update_enemies(count: int):
 	enemy_label.text = "Enemies: " + str(count)
-	enemy_count = count
+	enemies_changed.emit(count)
 
 func show_wave_announcement(wave: int):
 	wave_announcement.text = "WAVE " + str(wave)
