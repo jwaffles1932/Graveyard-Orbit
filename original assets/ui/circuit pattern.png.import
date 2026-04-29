@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bel43qiyn1kit"
-path="res://.godot/imported/ammo_back.png-9334513a2df517bc05f7ae45ddaf2d5a.ctex"
+uid="uid://dkt0h6a4my1ii"
+path="res://.godot/imported/circuit pattern.png-1a79e1ef10b5dc351d90a6aa50bafe6b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://original assets/ui/ammo_back.png"
-dest_files=["res://.godot/imported/ammo_back.png-9334513a2df517bc05f7ae45ddaf2d5a.ctex"]
+source_file="res://original assets/ui/circuit pattern.png"
+dest_files=["res://.godot/imported/circuit pattern.png-1a79e1ef10b5dc351d90a6aa50bafe6b.ctex"]
 
 [params]
 

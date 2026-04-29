@@ -9,7 +9,7 @@ extends Control
 
 var health_texture_width = 11
 var ammo_texture_width = 5
-var enemy_texture_width = 13
+var enemy_texture_width = 11
 
 var initial_update = true
 

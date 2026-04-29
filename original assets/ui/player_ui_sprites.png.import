@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dyhxjn555ipq0"
-path="res://.godot/imported/ammo_fill.png-34114ddc870e8d87ce0fc9b96170a142.ctex"
+uid="uid://bbgwuiaacurj2"
+path="res://.godot/imported/player_ui_sprites.png-ddfb7a3d4bd9216c1568baaedcc8ffd1.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://original assets/ui/ammo_fill.png"
-dest_files=["res://.godot/imported/ammo_fill.png-34114ddc870e8d87ce0fc9b96170a142.ctex"]
+source_file="res://original assets/ui/player_ui_sprites.png"
+dest_files=["res://.godot/imported/player_ui_sprites.png-ddfb7a3d4bd9216c1568baaedcc8ffd1.ctex"]
 
 [params]
 
