@@ -2,7 +2,7 @@ class_name Enemy extends CharacterBody2D
 
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
-@export var tile_size: int = 32
+@export var tile_size: int = 24
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
@@ -55,8 +55,10 @@ func _physics_process(delta: float) -> void:
 	
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
-		if navigator._moving_to.graph_position.distance_to(position) < tile_size and is_on_floor():
+		if navigator._moving_to.graph_position.distance_to(position) < tile_size:
+			print(navigator._moving_to.graph_position.distance_to(position))
 			navigator.go_to_next_point_in_path()
+
 		else:
 			if navigator._moving_to.graph_position.x - position.x > 0: 
 				direction.x = 1
