@@ -44,4 +44,4 @@ func shoot():
 		bullet.rotation = bullet_direction.angle()
 		
 		owner.add_child(bullet)
-		bullet.global_transform = global_transform
+		bullet.global_transform = $Muzzle.global_transform
