@@ -212,9 +212,9 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 		var jump_point: GraphPoint = _graph_points_by_position[drop_position]
 		jump_point.point_type |= GraphPoint.PointType.JUMP
 		
-		_astar_graph.connect_points(point.point_id, jump_point.point_id)
+		_astar_graph.connect_points(point.point_id, jump_point.point_id, false)
 		add_visual_point(local_to_map(jump_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
-		draw_debug_line(point.graph_position, jump_point.graph_position, Color(0.077, 0.832, 1.0, 1.0))
+		draw_debug_line(point.graph_position, jump_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
 	else:
 		print("Drop point not found")
 		return

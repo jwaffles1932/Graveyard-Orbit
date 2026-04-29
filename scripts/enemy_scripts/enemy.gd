@@ -2,7 +2,7 @@ class_name Enemy extends CharacterBody2D
 
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
-@export var tile_size: int = 16
+@export var tile_size: int = 32
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
@@ -28,6 +28,7 @@ func _ready() -> void:
 		EnemyIdleState.new(self), 
 		EnemyMoveState.new(self), 
 		EnemyJumpState.new(self), 
+		EnemyFallState.new(self),
 		EnemyAttackState.new(self),
 	]
 	
@@ -50,13 +51,12 @@ func _physics_process(delta: float) -> void:
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta
-		state_machine.transition(EnemyJumpState.state_name)
+		state_machine.transition(EnemyFallState.state_name)
 	
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
 		if navigator._moving_to.graph_position.distance_to(position) < tile_size and is_on_floor():
 			navigator.go_to_next_point_in_path()
-			jump()
 		else:
 			if navigator._moving_to.graph_position.x - position.x > 0: 
 				direction.x = 1
@@ -64,11 +64,6 @@ func _physics_process(delta: float) -> void:
 				direction.x = -1
 	
 	move_and_slide()
-	
-func  jump() -> void:
-	if navigator.is_jump_gap():
-		state_machine.transition(EnemyJumpState.state_name)
-	
 	
 #Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
 func _input(event):
