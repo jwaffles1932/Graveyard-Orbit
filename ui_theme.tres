@@ -2,10 +2,20 @@
 
 [ext_resource type="FontFile" uid="uid://b2c241ew7vsyu" path="res://placeholder assets/fonts/Nasalization Rg.otf" id="1_2pn01"]
 [ext_resource type="StyleBox" uid="uid://5tn2i7s0c77u" path="res://ui_hover_focus.tres" id="2_tbeor"]
+[ext_resource type="Texture2D" uid="uid://bcf0qr6plbc33" path="res://original assets/ui/menu_border-ezgif.com-gif-maker.png" id="3_tbeor"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_dmjyp"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_tbeor"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mk0s6"]
+texture = ExtResource("3_tbeor")
+texture_margin_left = 48.0
+texture_margin_top = 48.0
+texture_margin_right = 48.0
+texture_margin_bottom = 48.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
 
 [resource]
 Button/colors/font_color = Color(0.6745098, 0.7921569, 0.9843137, 1)
@@ -21,4 +31,5 @@ Button/styles/pressed = ExtResource("2_tbeor")
 Label/colors/font_color = Color(0.6745098, 0.7921569, 0.9843137, 1)
 Label/font_sizes/font_size = 60
 Label/fonts/font = ExtResource("1_2pn01")
+PanelContainer/styles/panel = SubResource("StyleBoxTexture_mk0s6")
 VBoxContainer/constants/separation = 28
