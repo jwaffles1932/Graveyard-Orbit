@@ -10,7 +10,7 @@ func get_state_name() -> String:
 func enter() -> void:
 	
 	if enemy.is_on_floor():
-		var jump_vector: Vector2 = jump_calculation()
+		var jump_vector: Vector2 = jump_calculation2()
 		print(jump_vector)
 		enemy.velocity = jump_vector
 		
@@ -35,29 +35,23 @@ func jump_calculation() -> Vector2:
 	var start: Vector2 = navigator._coming_from.graph_position
 	var end: Vector2 = navigator._moving_to.graph_position
 	
-	var g = 980
+	var g = enemy._gravity
 	
 	var x_distance: float = end.x - start.x
-	var y_distance: float = end.y  - start.y 
-	var theta: float = atan2(-y_distance, x_distance)
-	print(theta)
+	var y_distance: float = end.y - start.y
+	var max_height: float = y_distance - 64
+	
+	var theta: float = atan2(-max_height, x_distance)
+	theta = clampf(theta, (PI / 4), (3 * PI / 4))
+	
+	if theta == (PI / 2):
+		theta = deg_to_rad(91)
 	
 	var denom: float = 2 * (x_distance * tan(theta) - y_distance)
 	var initial_velocity: float = (x_distance / cos(theta)) * sqrt(g / denom)
 	var time: float = x_distance / (initial_velocity * cos(theta))
- 	
-	var x_velocity: float = initial_velocity * cos(theta)
+	
+	var x_veocity: float = initial_velocity * cos(theta) 
 	var y_velocity: float = initial_velocity * sin(theta) - g * time
 	
-	return Vector2(x_velocity, y_velocity)
-	
-	
-func jump_calculation2() -> Vector2:
-	var start: Vector2 = navigator._coming_from.graph_position
-	var end: Vector2 = navigator._moving_to.graph_position
-	
-	var g = enemy._gravity
-	
-	var y_distance = 0
-	
-	return Vector2.ZERO
+	return Vector2(x_veocity, y_velocity)

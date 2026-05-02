@@ -13,5 +13,5 @@ func state_physics_process(_delta: float) -> void:
 		state_machine.transition(EnemyIdleState.state_name)
 		return
 		
-	enemy.velocity.x = enemy.direction.x * enemy.movement_stats.move_speed 
+	enemy.velocity.x = enemy.direction.x * enemy.movement_stats.move_speed
 	

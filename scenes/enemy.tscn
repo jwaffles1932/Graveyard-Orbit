@@ -15,7 +15,7 @@ max_move_speed = 200.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nenq2"]
-size = Vector2(14, 22)
+size = Vector2(13, 22)
 
 [sub_resource type="Animation" id="Animation_nenq2"]
 length = 0.001
@@ -108,7 +108,7 @@ hframes = 4
 vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
-position = Vector2(1, -2.25)
+position = Vector2(0.5, -2.25)
 shape = SubResource("RectangleShape2D_nenq2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787839301]

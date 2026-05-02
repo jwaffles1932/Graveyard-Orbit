@@ -16,7 +16,6 @@ func get_new_path(start: Vector2, target: Vector2) -> Array:
 	var target_point: int = graph._astar_graph.get_closest_point(target)
 	
 	var id_path: PackedInt64Array = graph._astar_graph.get_id_path(start_point, target_point)
-	print(id_path)
 	
 	var path_stack: Array[TileMapLayerGraph.GraphPoint] = []
 	
@@ -25,7 +24,7 @@ func get_new_path(start: Vector2, target: Vector2) -> Array:
 	
 	for id in id_path:
 		path_stack.append(graph._graph_points_by_id[id])
-
+		
 	return reverse_path_stack(path_stack)
 	
 func reverse_path_stack(path_stack: Array[TileMapLayerGraph.GraphPoint]) -> Array[TileMapLayerGraph.GraphPoint]:

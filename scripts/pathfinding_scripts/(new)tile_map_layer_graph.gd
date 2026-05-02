@@ -244,8 +244,13 @@ func connect_horizontal_jumps(point: GraphPoint, point_2: GraphPoint):
 			point_2.point_type |= GraphPoint.PointType.JUMP
 			
 			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			
+			_astar_graph.set_point_weight_scale(point.point_id, 2.0)
+			_astar_graph.set_point_weight_scale(point_2.point_id, 2.0)
+			
 			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
 			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			
 			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
 			
 		
@@ -266,8 +271,13 @@ func connect_diagonal_jump_right_edge_to_left_edge(point: GraphPoint, point_2: G
 			point_2.point_type |= GraphPoint.PointType.JUMP
 			
 			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			
+			_astar_graph.set_point_weight_scale(point.point_id, 2.0)
+			_astar_graph.set_point_weight_scale(point_2.point_id, 2.0)
+			
 			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
 			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			
 			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
 	
 func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: GraphPoint):
@@ -287,6 +297,11 @@ func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: G
 			point_2.point_type |= GraphPoint.PointType.JUMP
 			
 			_astar_graph.connect_points(point.point_id, point_2.point_id)
+			
+			_astar_graph.set_point_weight_scale(point.point_id, 2.0)
+			_astar_graph.set_point_weight_scale(point_2.point_id, 2.0)
+			
 			add_visual_point(local_to_map(point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
 			add_visual_point(local_to_map(point_2.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+			
 			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
