@@ -2,7 +2,7 @@ class_name Enemy extends CharacterBody2D
 
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
-@export var tile_size: int = 32
+@export var tile_size: int = 16
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
@@ -55,7 +55,7 @@ func _physics_process(delta: float) -> void:
 	
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
-		if navigator._moving_to.graph_position.distance_to(position) <= tile_size:
+		if navigator._moving_to.graph_position.distance_to(position) < tile_size:
 			navigator.go_to_next_point_in_path()
 		else:
 			if navigator._moving_to.graph_position.x - position.x > 0: 
@@ -63,10 +63,6 @@ func _physics_process(delta: float) -> void:
 			elif navigator._moving_to.graph_position.x - position.x < 0: 
 				direction.x = -1
 			
-			
-			if navigator.is_jump_gap():
-				state_machine.transition(EnemyJumpState.state_name)
-				
 	move_and_slide()
 	
 #Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
@@ -88,6 +84,10 @@ func take_damage(damage: int):
 		return
 		
 	health.set_current_health(health.current_health - damage)
+	
+func jump():
+	if navigator.is_jump_gap():
+		state_machine.transition(EnemyJumpState.state_name)
 
 func _on_timer_timeout() -> void:
 	if navigator.target_position != _player.position:

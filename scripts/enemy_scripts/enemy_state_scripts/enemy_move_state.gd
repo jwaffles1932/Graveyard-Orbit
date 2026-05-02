@@ -14,3 +14,4 @@ func state_physics_process(_delta: float) -> void:
 		return
 		
 	enemy.velocity.x = enemy.direction.x * enemy.movement_stats.move_speed 
+	

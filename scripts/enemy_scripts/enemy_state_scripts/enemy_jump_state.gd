@@ -40,16 +40,16 @@ func jump_calculation() -> Vector2:
 	var x_distance: float = end.x - start.x
 	var y_distance: float = end.y  - start.y 
 	var theta: float = atan2(-y_distance, x_distance)
-	
+	print(theta)
 	
 	var denom: float = 2 * (x_distance * tan(theta) - y_distance)
 	var initial_velocity: float = (x_distance / cos(theta)) * sqrt(g / denom)
 	var time: float = x_distance / (initial_velocity * cos(theta))
  	
 	var x_velocity: float = initial_velocity * cos(theta)
-	var y_velocity: float = initial_velocity * sin(theta) + g * time
+	var y_velocity: float = initial_velocity * sin(theta) - g * time
 	
-	return Vector2(x_velocity, -y_velocity)
+	return Vector2(x_velocity, y_velocity)
 	
 	
 func jump_calculation2() -> Vector2:
