@@ -7,6 +7,7 @@ func get_state_name() -> String:
 
 func state_process(_delta: float) -> void:
 	animation_player.play("enemy_idle")
+	enemy.handle_direction_facing()
 
 func state_physics_process(_delta: float) -> void:
 	if navigator._moving_to != null:

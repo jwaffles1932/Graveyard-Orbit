@@ -13,7 +13,7 @@ var _player: Player
 
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 
-var direction: Vector2
+var direction: float
 
 enum Facing {
 	Left,
@@ -52,30 +52,37 @@ func _physics_process(delta: float) -> void:
 		velocity.y += _gravity * delta
 		state_machine.transition(EnemyJumpState.state_name)
 		
-	
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
 		
 		if navigator._moving_to.graph_position.distance_to(position) < tile_size:
 			navigator.go_to_next_point_in_path()
-			
-			
 		else:
-			direction.x = sign(navigator._moving_to.graph_position.x - position.x)
+			direction = sign(navigator._moving_to.graph_position.x - position.x)
 			jump()
 			
 	move_and_slide()
-	
-#Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
-func _input(event):
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_P:
-			health.set_current_health(0)
 
-#Clean up enemy sprites after death
-func die():
-	queue_free()
+func handle_direction_facing() -> void:
+	var flip: int = 0;
 	
+	if direction < 0:
+		flip = 1
+	elif direction > 0:
+		flip = -1
+	
+	if flip == -1:
+		sprite.flip_h = false
+		_direction_facing = Facing.Right
+	elif flip == 1:
+		sprite.flip_h = true
+		_direction_facing = Facing.Left
+	
+
+func jump():
+	if navigator.is_jump_gap():
+		state_machine.transition(EnemyJumpState.state_name)
+
 func take_damage(damage: int):
 	if has_node("EnemyArmor"):
 		var armor: Node = get_node("EnemyArmor")
@@ -86,10 +93,17 @@ func take_damage(damage: int):
 		
 	health.set_current_health(health.current_health - damage)
 	
-func jump():
-	if navigator.is_jump_gap():
-		state_machine.transition(EnemyJumpState.state_name)
+# Clean up enemy sprites after death
+func die():
+	queue_free()
+	
 
 func _on_timer_timeout() -> void:
 	if navigator.target_position != _player.position:
 		navigator.update_path(_player)
+
+# Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
+func _input(event):
+	if event is InputEventKey and event.pressed:
+		if event.keycode == KEY_P:
+			health.set_current_health(0)

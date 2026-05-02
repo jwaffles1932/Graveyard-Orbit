@@ -10,7 +10,7 @@ func get_state_name() -> String:
 func enter() -> void:
 	
 	if enemy.is_on_floor():
-		var jump_vector: Vector2 = jump_calculation2()
+		var jump_vector: Vector2 = jump_calculation()
 		print(jump_vector)
 		enemy.velocity = jump_vector
 		
@@ -18,7 +18,7 @@ func enter() -> void:
 	
 func state_process(_delta: float) -> void:
 	#animation_player.play("enemy_jump")
-	pass
+	enemy.handle_direction_facing()
 	
 func state_physics_process(_delta: float) -> void:
 	
