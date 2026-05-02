@@ -14,8 +14,7 @@ move_speed = 175.0
 max_move_speed = 200.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_c4w8v"]
-size = Vector2(14, 20)
+[sub_resource type="CircleShape2D" id="CircleShape2D_nenq2"]
 
 [sub_resource type="Animation" id="Animation_nenq2"]
 length = 0.001
@@ -109,7 +108,7 @@ vframes = 2
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
 position = Vector2(0, -1)
-shape = SubResource("RectangleShape2D_c4w8v")
+shape = SubResource("CircleShape2D_nenq2")
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1787839301]
 libraries/ = SubResource("AnimationLibrary_nenq2")
@@ -121,7 +120,6 @@ metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1883343453]
 script = ExtResource("2_4ra3w")
-is_log_enabled = true
 metadata/_custom_type_script = "uid://gqocp48ro2al"
 
 [node name="Navigator" type="Node" parent="." unique_id=1999452046]
