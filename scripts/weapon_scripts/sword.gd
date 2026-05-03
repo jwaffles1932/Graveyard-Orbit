@@ -39,4 +39,4 @@ func _on_area_2d_body_entered(body):
 		body.take_damage(damage)
 		
 		if initial_health <= 0 and player_current_health < player_max_health:			
-			player.get_node("HealthComponent").set_current_health(player_current_health + 2)
+			player.get_node("HealthComponent").set_current_health(player_current_health + 1)
