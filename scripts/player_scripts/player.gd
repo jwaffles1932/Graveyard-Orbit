@@ -1,5 +1,6 @@
 class_name Player extends CharacterBody2D
 const bulletPath = preload('res://scenes/bullet.tscn')
+@onready var cam : Camera2D = $Camera2D
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
 @onready var sprite: Sprite2D = $Sprite2D
@@ -10,6 +11,7 @@ var horizontal_input: float = 0
 var current_weapon_index = 0
 var is_invincible: bool = false
 var invincibility_duration: float = 3.0
+var dead : bool = false
 enum Facing {
 	Left,
 	Right
@@ -21,6 +23,7 @@ func _ready() -> void:
 	state_machine.initialize_machine(player_states)
 	equip_weapon(current_weapon_index)
 	health.health_depleted.connect(player_died)
+	
 func _physics_process(delta: float) -> void:
 	horizontal_input = Input.get_axis("move_left", "move_right")
 	
@@ -30,6 +33,9 @@ func _physics_process(delta: float) -> void:
 		state_machine.transition(PlayerJumpState.state_name)
 	# Rotate weapon towards mouse
 	var mouse_pos = get_global_mouse_position()
+	#do not rotate or attack or change weapons if dead
+	if (dead == true):
+		return
 	$Weapon.look_at(mouse_pos)
 	# Weapon swap
 	if Input.is_action_just_pressed("weapon_1"):
@@ -66,9 +72,15 @@ func handle_direction_facing() -> void:
 		
 	# Flip the player sprite
 	if flip == -1:
+		$Weapon.get_child(current_weapon_index).sprite.flip_v = false
+		#change rotation
+		$Weapon/hand.flip_h= false
 		sprite.flip_h = false
 		_direction_facing = Facing.Right
 	elif flip == 1:
+		$Weapon.get_child(current_weapon_index).sprite.flip_v = true
+		#change rotation
+		$Weapon/hand.flip_h = true
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
 # Removed the ranged weapon since the weapon has the code.
@@ -82,6 +94,8 @@ func take_damage(damage: int) -> void:
 	
 func player_died() -> void:
 	# Put player death state code here, just prints for now
+	dead = true
 	print("player died")
-	animation_player.play("player_death")
+	state_machine.current_state = null
+	animation_player.play("player_death", -1, 0.25)
 	

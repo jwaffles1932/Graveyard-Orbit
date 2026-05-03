@@ -5,6 +5,7 @@ extends Node2D
 @export var damage: int = 20
 @export var attack_cooldown: float = 0.5
 
+@onready var sprite = $Sprite2D
 var can_attack: bool = true
 
 func _ready() -> void:

@@ -48,7 +48,7 @@ func _ready() -> void:
 func _physics_process(delta: float) -> void:
 	
 	print(
-	"STATE=", state_machine.current_state.get_state_name(),
+	#"STATE=", state_machine.current_state.get_state_name(),
 	" FLOOR=", is_on_floor(),
 	" VEL=", velocity,
 	" POS=", position

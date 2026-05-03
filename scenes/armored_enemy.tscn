@@ -150,6 +150,7 @@ atlas = ExtResource("9_krg2p")
 region = Rect2(0, 16, 0, 7)
 
 [node name="ArmoredEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
+z_index = 1
 collision_layer = 4
 collision_mask = 5
 script = ExtResource("1_7p4cb")

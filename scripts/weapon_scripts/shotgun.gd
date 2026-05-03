@@ -8,6 +8,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var bullet_num: int = 5
 @export var spread: float = 0.2
 
+@onready var sprite = $Sprite2D
 @onready var weapon = $".."
 
 var can_shoot: bool = true

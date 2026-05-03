@@ -29,6 +29,8 @@ func _physics_process(delta: float) -> void:
 	else:
 		push_error("Current state is null")
 func transition(new_state_name: String):
+	if (current_state == null):
+		return
 	var new_state: State = states.get(new_state_name)
 	
 	if new_state == null:

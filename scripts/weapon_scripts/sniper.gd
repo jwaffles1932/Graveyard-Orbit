@@ -6,6 +6,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var max_distance: float = 2500.0
 @export var fire_cooldown: float = 1.5
 
+@onready var sprite = $Sprite2D
 @onready var weapon = $".."
 
 var can_shoot: bool = true

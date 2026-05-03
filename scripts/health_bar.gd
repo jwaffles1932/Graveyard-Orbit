@@ -1,8 +1,8 @@
 extends Node2D
 
 @export var health: HealthComponent
-@export var bar_width: float = 22.0
-@export var bar_height: float = 7.0
+@export var bar_width: float = 20.0
+@export var bar_height: float = 5.0
 @export var hide_delay: float = 4.0
 
 @onready var background= $Background
@@ -18,9 +18,9 @@ func _ready():
 	#add_child(outline)
 	#move_child(outline, 0)
 
-	background.size = Vector2(bar_width, bar_height)
+	background.size = Vector2(bar_width + 2, bar_height + 2)
 	#background.color = Color(0.2, 0.2, 0.2)
-	fill.size = Vector2(bar_width-2, bar_height-2)
+	fill.size = Vector2(bar_width, bar_height)
 	#fill.color = Color(0, 1, 0)
 	hide()
 	health.current_health_changed.connect(_on_health_changed)

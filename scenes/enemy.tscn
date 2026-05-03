@@ -195,11 +195,13 @@ offset_bottom = 7.0
 texture = SubResource("AtlasTexture_ipns3")
 
 [node name="Fill" type="TextureRect" parent="HealthBar" unique_id=963701902]
+z_index = 1
 offset_left = 1.0
 offset_top = 1.0
 offset_right = 21.0
 offset_bottom = 6.0
 texture = SubResource("AtlasTexture_8qclf")
+expand_mode = 1
 
 [node name="overlay" type="TextureRect" parent="HealthBar" unique_id=1724869962]
 offset_right = 22.0
