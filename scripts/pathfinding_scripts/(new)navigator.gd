@@ -28,12 +28,13 @@ func go_to_next_point_in_path() -> void:
 	_moving_to = _path.pop_back()
 	
 func is_jump_gap() -> bool:
+	var jump_type: int = 1 << 4
 	if _moving_to == null or _coming_from == null:
 		return false
 		
 	if (
-			_moving_to.point_type & _moving_to.PointType.JUMP 
-			and _coming_from.point_type & _coming_from.PointType.JUMP
+			_moving_to.point_type & jump_type
+			and _coming_from.point_type & jump_type
 			and _coming_from.graph_position.y >= _moving_to.graph_position.y
 	):
 		return true

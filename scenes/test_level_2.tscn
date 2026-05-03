@@ -367,4 +367,4 @@ position = Vector2(44, -24)
 movement_stats = SubResource("Resource_slk0g")
 
 [node name="Enemy" parent="." unique_id=1714275000 instance=ExtResource("3_slk0g")]
-position = Vector2(73, -286)
+position = Vector2(-87, -266)

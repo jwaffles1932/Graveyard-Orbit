@@ -25,6 +25,7 @@ func _ready() -> void:
 	var player_states: Array[State] = [PlayerIdleState.new(self), PlayerMoveState.new(self), PlayerJumpState.new(self)]
 	state_machine.initialize_machine(player_states)
 	equip_weapon(current_weapon_index)
+	health.health_depleted.connect(player_died)
 
 func _physics_process(delta: float) -> void:
 	horizontal_input = Input.get_axis("move_left", "move_right")
@@ -82,3 +83,11 @@ func handle_direction_facing() -> void:
 		_direction_facing = Facing.Left
 
 # Removed the ranged weapon since the weapon has the code.
+
+func take_damage(damage: int) -> void:
+	health.set_current_health(health.current_health - damage)
+	
+func player_died() -> void:
+	# Put player death state code here, just prints for now
+	print("player died")
+	

@@ -175,7 +175,6 @@ metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1883343453]
 script = ExtResource("5_lqngu")
-is_log_enabled = true
 metadata/_custom_type_script = "uid://gqocp48ro2al"
 
 [node name="Navigator" type="Node" parent="." unique_id=1999452046]
