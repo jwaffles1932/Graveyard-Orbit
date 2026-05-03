@@ -65,11 +65,12 @@ func handle_direction_facing() -> void:
 	
 	if horizontal_input < 0:
 		flip = 1
-		$Weapon.position.x = abs($Weapon.position.x) * -1
+		#$Weapon.position.x = abs($Weapon.position.x) * -1
 	elif horizontal_input > 0:
 		flip = -1
-		$Weapon.position.x = abs($Weapon.position.x) * 1
-		
+		#$Weapon.position.x = abs($Weapon.position.x) * 1
+	
+	$Weapon/hand.rotation_degrees = flip*40
 	# Flip the player sprite
 	if flip == -1:
 		$Weapon.get_child(current_weapon_index).sprite.flip_v = false
@@ -83,6 +84,7 @@ func handle_direction_facing() -> void:
 		$Weapon/hand.flip_h = true
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
+	
 # Removed the ranged weapon since the weapon has the code.
 func take_damage(damage: int) -> void:
 	if is_invincible:

@@ -1,9 +1,10 @@
 [gd_scene format=3 uid="uid://poodbovxo3dq"]
 
-[ext_resource type="PackedScene" uid="uid://co8wulvj0uqhg" path="res://scenes/levels/level_template.tscn" id="1_wkfbf"]
 [ext_resource type="Script" uid="uid://dojtmkoo6e6mk" path="res://scripts/ui_scripts/level_container.gd" id="1_yr8o3"]
 [ext_resource type="PackedScene" uid="uid://cx0uqxdmdmdau" path="res://scenes/player.tscn" id="2_yr8o3"]
+[ext_resource type="PackedScene" uid="uid://fixotn17f3rb" path="res://scenes/levels/main_level_template.tscn" id="3_16l6p"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="3_tl77k"]
+[ext_resource type="Script" uid="uid://cs3le6ujv31q7" path="res://scripts/resource_scripts/level_template.gd" id="4_7mpwc"]
 [ext_resource type="PackedScene" uid="uid://ouc3hdhtbey1" path="res://scenes/player_ui.tscn" id="4_16l6p"]
 [ext_resource type="PackedScene" uid="uid://dqgw6rsimrov4" path="res://scenes/level_ui.tscn" id="5_7mpwc"]
 [ext_resource type="PackedScene" uid="uid://bft1fs8fmn7uh" path="res://scenes/gameNav/game_over.tscn" id="7_tl77k"]
@@ -38,16 +39,17 @@ snap_2d_vertices_to_pixel = true
 size = Vector2i(320, 180)
 render_target_update_mode = 4
 
-[node name="levelTemplate" parent="resContainer/levelPort" unique_id=1706428748 instance=ExtResource("1_wkfbf")]
+[node name="MainLevelTemplate" parent="resContainer/levelPort" unique_id=249445019 instance=ExtResource("3_16l6p")]
+script = ExtResource("4_7mpwc")
 
-[node name="Player" parent="resContainer/levelPort/levelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
+[node name="Player" parent="resContainer/levelPort/MainLevelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
 position = Vector2(0, -100)
 movement_stats = SubResource("Resource_16l6p")
 
-[node name="Sword" parent="resContainer/levelPort/levelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
+[node name="Sword" parent="resContainer/levelPort/MainLevelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
 visible = true
 
-[node name="Shotgun" parent="resContainer/levelPort/levelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="2" unique_id=844855090]
+[node name="Shotgun" parent="resContainer/levelPort/MainLevelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="2" unique_id=844855090]
 visible = true
 
 [node name="uiPort" type="SubViewport" parent="resContainer" unique_id=1777544438]
@@ -66,4 +68,4 @@ layout_mode = 1
 visible = false
 layout_mode = 1
 
-[editable path="resContainer/levelPort/levelTemplate/Player"]
+[editable path="resContainer/levelPort/MainLevelTemplate/Player"]
