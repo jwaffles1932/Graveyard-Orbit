@@ -14,10 +14,9 @@ region = Rect2(24, 11, 4, 8)
 texture_filter = 1
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1205598737]
-position = Vector2(-24, -2)
 texture = SubResource("AtlasTexture_pnsbg")
 centered = false
-offset = Vector2(20, 0)
+offset = Vector2(-3, -2)
 
 [node name="hand" type="Sprite2D" parent="Sprite2D" unique_id=2142596571]
 visible = false

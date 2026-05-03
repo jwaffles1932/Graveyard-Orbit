@@ -65,10 +65,10 @@ func handle_direction_facing() -> void:
 	
 	if horizontal_input < 0:
 		flip = 1
-		#$Weapon.position.x = abs($Weapon.position.x) * -1
+		$Weapon.position.x = abs($Weapon.position.y) * -1
 	elif horizontal_input > 0:
 		flip = -1
-		#$Weapon.position.x = abs($Weapon.position.x) * 1
+		$Weapon.position.x = abs($Weapon.position.y) * 1
 	
 	$Weapon/hand.rotation_degrees = flip*40
 	# Flip the player sprite

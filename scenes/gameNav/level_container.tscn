@@ -43,7 +43,6 @@ render_target_update_mode = 4
 script = ExtResource("4_7mpwc")
 
 [node name="Player" parent="resContainer/levelPort/MainLevelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
-position = Vector2(0, -100)
 movement_stats = SubResource("Resource_16l6p")
 
 [node name="Sword" parent="resContainer/levelPort/MainLevelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
