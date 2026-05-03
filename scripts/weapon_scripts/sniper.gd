@@ -25,6 +25,11 @@ func shoot():
 	# Implemented this to make it work for shotgun
 	var from_position = $Muzzle.global_position
 	var to_position = get_global_mouse_position()
+	
+	# Clamp the minimum distance to stabilize direction
+	if to_position.distance_to(from_position) < 100:
+		to_position = from_position + (to_position - from_position).normalized() * 100
+	
 	var direction = (to_position - from_position).normalized()
 	
 	var bullet = bullet_scene.instantiate()
