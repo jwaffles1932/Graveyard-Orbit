@@ -14,5 +14,5 @@ func state_physics_process(_delta: float) -> void:
 		state_machine.transition(EnemyMoveState.state_name)
 		return
 	
-	if enemy.velocity.x != 0:
+	if enemy.velocity.x !=0:
 		enemy.velocity.x = move_toward(enemy.velocity.x, 0, movement_stats.move_speed)

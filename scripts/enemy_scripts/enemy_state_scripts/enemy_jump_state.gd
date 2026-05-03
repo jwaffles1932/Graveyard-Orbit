@@ -3,6 +3,7 @@ class_name EnemyJumpState extends EnemyState
 static var state_name = "EnemyJumpState"
 
 var _is_jumping: bool = false
+var backup_velocity: float
 
 func get_state_name() -> String:
 	return state_name
@@ -10,9 +11,11 @@ func get_state_name() -> String:
 func enter() -> void:
 	
 	if enemy.is_on_floor():
+		
 		var jump_vector: Vector2 = jump_calculation()
-		print(jump_vector)
+		backup_velocity = jump_vector.x
 		enemy.velocity = jump_vector
+		
 		
 	_is_jumping = true
 	
@@ -21,8 +24,12 @@ func state_process(_delta: float) -> void:
 	enemy.handle_direction_facing()
 	
 func state_physics_process(_delta: float) -> void:
-	
+	if !enemy.is_on_floor() and enemy.velocity.x == 0 and _is_jumping:
+		enemy.velocity.x = backup_velocity
+		return
+		
 	if enemy.is_on_floor() and _is_jumping:
+	
 		if navigator._moving_to == null:
 			state_machine.transition(EnemyIdleState.state_name)
 		else:
@@ -32,7 +39,7 @@ func exit() -> void:
 	_is_jumping = false
 	
 func jump_calculation() -> Vector2:
-	var start: Vector2 = enemy.position
+	var start: Vector2 = navigator._coming_from.graph_position
 	var end: Vector2 = navigator._moving_to.graph_position
 	
 	var g = enemy._gravity

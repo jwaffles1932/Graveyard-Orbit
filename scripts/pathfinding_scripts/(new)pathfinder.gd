@@ -15,6 +15,9 @@ func get_new_path(start: Vector2, target: Vector2) -> Array:
 	var start_point: int = graph._astar_graph.get_closest_point(start)
 	var target_point: int = graph._astar_graph.get_closest_point(target)
 	
+	if start_point == -1 or target_point == -1:
+		return []
+	
 	var id_path: PackedInt64Array = graph._astar_graph.get_id_path(start_point, target_point)
 	
 	var path_stack: Array[TileMapLayerGraph.GraphPoint] = []

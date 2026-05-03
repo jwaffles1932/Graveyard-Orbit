@@ -12,9 +12,7 @@ class_name Enemy extends CharacterBody2D
 @onready var timer: Timer = $Timer
 var damage_source: Node
 var _player: Player
-
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
-
 var direction: float
 
 enum Facing {
@@ -49,6 +47,12 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
+	print(
+	"STATE=", state_machine.current_state.get_state_name(),
+	" FLOOR=", is_on_floor(),
+	" VEL=", velocity,
+	" POS=", position
+)
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta
@@ -60,13 +64,14 @@ func _physics_process(delta: float) -> void:
 		if navigator._moving_to.graph_position.distance_to(position) < tile_size:
 			navigator.go_to_next_point_in_path()
 		else:
+			
 			direction = sign(navigator._moving_to.graph_position.x - position.x)
 			
 			if navigator.is_jump_gap():
 				state_machine.transition(EnemyJumpState.state_name)
-			
+	
 	move_and_slide()
-
+	
 func handle_direction_facing() -> void:
 	var flip: int = 0;
 	
@@ -81,11 +86,6 @@ func handle_direction_facing() -> void:
 	elif flip == 1:
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
-	
-
-
-	if navigator.is_jump_gap():
-		state_machine.transition(EnemyJumpState.state_name)
 
 func take_damage(damage: int):
 	if has_node("EnemyArmor"):

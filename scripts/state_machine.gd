@@ -3,6 +3,7 @@ class_name StateMachine extends Node
 var current_state: State
 var states: Dictionary = {}
 var _parent_node_name: String
+
 func initialize_machine(initial_states: Array[State]) -> void:
 	_parent_node_name = get_parent().name
 	

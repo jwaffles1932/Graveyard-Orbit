@@ -29,7 +29,7 @@ const CELL_IS_EMPTY: int = -1
 # Distance between two tiles to count as a jump
 @export var _jump_distance: int = 5
 # Height between two tiles to connect a jump                       
-@export var _jump_height: int = 4
+@export var _jump_height: int = 5
 
 var _graph_points_by_id: Dictionary = {}
 var _graph_points_by_position: Dictionary = {}
@@ -87,6 +87,27 @@ func is_valid_jump(start_point: Vector2, end_point: Vector2) -> bool:
 		return true
 		
 	return false
+	
+func connection_can_be_made(p1: Vector2, p2: Vector2) -> bool:
+	var start: Vector2i = local_to_map(p1)
+	var end: Vector2i = local_to_map(p2)
+
+	var dx = end.x - start.x
+	var dy = end.y - start.y
+	var steps = max(abs(dx), abs(dy))
+
+	if steps == 0:
+		return true
+
+	for i in range(steps + 1):
+		var t = float(i) / float(steps)
+		var x = round(lerp(start.x, end.x, t))
+		var y = round(lerp(start.y, end.y, t))
+
+		if get_cell_source_id(Vector2i(x, y)) != CELL_IS_EMPTY:
+			return false
+
+	return true
 
 func add_visual_point(tile: Vector2i, color: Color = Color.TRANSPARENT, scale_factor: float = 1.0) -> void:
 	#If the graph should not be shown, return out of the method
@@ -213,7 +234,7 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 		jump_point.point_type |= GraphPoint.PointType.JUMP
 		
 		_astar_graph.connect_points(point.point_id, jump_point.point_id, false)
-		add_visual_point(local_to_map(jump_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
+		#add_visual_point(local_to_map(jump_point.graph_position), Color(0.416, 0.093, 0.636, 1.0), 0.5)
 		draw_debug_line(point.graph_position, jump_point.graph_position, Color(0.99, 0.681, 0.008, 1.0))
 	else:
 		print("Drop point not found")
@@ -222,9 +243,15 @@ func connect_fall_points(point: GraphPoint, point_position: Vector2i) -> void:
 func connect_jump_points(point: GraphPoint):
 	for position in _graph_points_by_position:
 		var point_2: GraphPoint = _graph_points_by_position[position]
-		connect_horizontal_jumps(point, point_2)
-		connect_diagonal_jump_right_edge_to_left_edge(point, point_2)
-		connect_diagonal_jump_left_edge_to_right_edge(point, point_2)
+		
+		if (
+				is_valid_jump(point.graph_position, point_2.graph_position)
+				and connection_can_be_made(point.graph_position, point_2.graph_position)
+		):
+		
+			connect_horizontal_jumps(point, point_2)
+			connect_diagonal_jump_right_edge_to_left_edge(point, point_2)
+			connect_diagonal_jump_left_edge_to_right_edge(point, point_2)
 	
 func connect_horizontal_jumps(point: GraphPoint, point_2: GraphPoint):
 	if point.point_id == point_2.point_id:
@@ -237,8 +264,8 @@ func connect_horizontal_jumps(point: GraphPoint, point_2: GraphPoint):
 	):
 		
 		if (
-				is_valid_jump(point.graph_position, point_2.graph_position) 
-				and point_2.graph_position.x > point.graph_position.x
+				#is_valid_jump(point.graph_position, point_2.graph_position) 
+				point_2.graph_position.x > point.graph_position.x
 		):
 			point.point_type |= GraphPoint.PointType.JUMP
 			point_2.point_type |= GraphPoint.PointType.JUMP
@@ -264,8 +291,9 @@ func connect_diagonal_jump_right_edge_to_left_edge(point: GraphPoint, point_2: G
 		if (	
 				(point_2.point_type & GraphPoint.PointType.LEFT_EDGE 
 				or point_2.point_type & GraphPoint.PointType.JUMP)
+				and point_2.graph_position.x > point.graph_position.x
 				and point_2.graph_position.y > point.graph_position.y
-				and is_valid_jump(point.graph_position, point_2.graph_position)
+				#and is_valid_jump(point.graph_position, point_2.graph_position)
 		):
 			point.point_type |= GraphPoint.PointType.JUMP
 			point_2.point_type |= GraphPoint.PointType.JUMP
@@ -281,6 +309,7 @@ func connect_diagonal_jump_right_edge_to_left_edge(point: GraphPoint, point_2: G
 			draw_debug_line(point.graph_position, point_2.graph_position, Color(0.077, 0.832, 1.0, 1.0))
 	
 func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: GraphPoint):
+	
 	if point.point_id == point_2.point_id:
 		return
 		
@@ -291,7 +320,7 @@ func connect_diagonal_jump_left_edge_to_right_edge(point: GraphPoint, point_2: G
 				or point_2.point_type & GraphPoint.PointType.JUMP)
 				and point_2.graph_position.x < point.graph_position.x
 				and point_2.graph_position.y > point.graph_position.y
-				and is_valid_jump(point.graph_position, point_2.graph_position)
+				#and is_valid_jump(point.graph_position, point_2.graph_position)
 		):
 			point.point_type |= GraphPoint.PointType.JUMP
 			point_2.point_type |= GraphPoint.PointType.JUMP
