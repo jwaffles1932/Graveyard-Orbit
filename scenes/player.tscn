@@ -265,6 +265,7 @@ speed_scale = 1.2
 
 [node name="HealthComponent" type="Node" parent="." unique_id=1664446749]
 script = ExtResource("3_qhqgy")
+max_health = 1
 metadata/_custom_type_script = "uid://dylcxsd8wlnue"
 
 [node name="StateMachine" type="Node" parent="." unique_id=1466634147]

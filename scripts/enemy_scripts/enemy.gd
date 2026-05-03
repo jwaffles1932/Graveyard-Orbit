@@ -29,6 +29,7 @@ func _ready() -> void:
 		EnemyMoveState.new(self), 
 		EnemyJumpState.new(self),
 		EnemyAttackState.new(self),
+		EnemyDeathState.new(self)
 	]
 	
 	state_machine.initialize_machine(enemy_states)
@@ -99,10 +100,11 @@ func take_damage(damage: int):
 	
 # Clean up enemy sprites after death
 func die():
-	state_machine.current_state = null
-	animation_player.play("enemy_death")
-	await get_tree().create_timer(1.0).timeout
-	queue_free()
+	state_machine.transition(EnemyDeathState.state_name)
+	#state_machine.current_state = null
+	#animation_player.play("enemy_death")
+	#await get_tree().create_timer(1.0).timeout
+	#queue_free()
 	#sends signal when finished
 
 func _on_timer_timeout() -> void:
