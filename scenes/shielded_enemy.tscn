@@ -234,6 +234,7 @@ offset_top = 1.0
 offset_right = 21.0
 offset_bottom = 6.0
 texture = SubResource("AtlasTexture_hid81")
+expand_mode = 1
 
 [node name="overlay" type="TextureRect" parent="HealthBar" unique_id=1648222631]
 offset_right = 22.0

@@ -58,6 +58,7 @@ size = Vector2i(320, 180)
 render_target_update_mode = 4
 
 [node name="playerUI" parent="resContainer/uiPort" unique_id=1407551152 instance=ExtResource("4_16l6p")]
+top_level = true
 
 [node name="HUD" parent="." unique_id=1155697974 instance=ExtResource("5_7mpwc")]
 visible = true
