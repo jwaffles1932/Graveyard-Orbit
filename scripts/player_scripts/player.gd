@@ -61,7 +61,7 @@ func _physics_process(delta: float) -> void:
 # Show only the active weapon, hide others
 func equip_weapon(index: int) -> void:
 	var weapons = $Weapon.get_children()
-	for i in weapons.size():
+	for i in weapons.size() - 1 :
 		weapons[i].visible = (i == index)
 
 func handle_direction_facing() -> void:
@@ -90,4 +90,5 @@ func take_damage(damage: int) -> void:
 func player_died() -> void:
 	# Put player death state code here, just prints for now
 	print("player died")
+	animation_player.play("player_death")
 	

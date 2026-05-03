@@ -20,6 +20,7 @@ centered = false
 offset = Vector2(20, 0)
 
 [node name="hand" type="Sprite2D" parent="Sprite2D" unique_id=2142596571]
+visible = false
 position = Vector2(24, 4)
 texture = SubResource("AtlasTexture_4toi0")
 
