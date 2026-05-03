@@ -20,7 +20,13 @@ enum Facing {
 var _direction_facing = Facing.Right
 # Create list of player states and pass in self to set value in PlayerState constructor
 func _ready() -> void:
-	var player_states: Array[State] = [PlayerIdleState.new(self), PlayerMoveState.new(self), PlayerJumpState.new(self)]
+	var player_states: Array[State] = [
+		PlayerIdleState.new(self),
+		PlayerMoveState.new(self), 
+		PlayerJumpState.new(self),
+		PlayerDeathState.new(self),
+	]
+	
 	state_machine.initialize_machine(player_states)
 	equip_weapon(current_weapon_index)
 	health.health_depleted.connect(player_died)
@@ -104,9 +110,8 @@ func take_damage(damage: int) -> void:
 	is_invincible = false
 	
 func player_died() -> void:
-	# Put player death state code here, just prints for now
+	state_machine.transition(PlayerDeathState.state_name)
 	dead = true
-	print("player died")
-	state_machine.current_state = null
-	animation_player.play("player_death", -1, 0.25)
+	
+	
 	
