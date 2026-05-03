@@ -3,7 +3,7 @@ extends Node
 # Add all 4 enemy scenes in the Inspector (normal, armor, shield, tanky)
 @export var enemy_scenes: Array[PackedScene] = []
 # Ratios must add up to 1.0 — adjust to taste
-@export var enemy_ratios: Array[float] = [0.5, 0.2, 0.2, 0.1]
+@export var enemy_ratios: Array[float] = [0.7, 0.1, 0.1, 0.1]
 @export var spawn_points: Array[Marker2D] = []
 @export var min_spawn_distance: float = 200.0
 @export var max_on_screen: int = 20
@@ -35,7 +35,7 @@ func start_wave():
 
 func spawn_batch():
 	while enemies_alive < max_on_screen and enemies_remaining_to_spawn > 0:
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1).timeout
 		spawn_enemy(get_spawn_position())
 
 func get_spawn_position() -> Vector2:
@@ -71,7 +71,7 @@ func enemy_died():
 	hud.update_enemies(enemies_alive + enemies_remaining_to_spawn)
 	print("Alive: ", enemies_alive, " | Still to spawn: ", enemies_remaining_to_spawn)
 	if enemies_remaining_to_spawn > 0:
-		await get_tree().create_timer(0.5).timeout
+		await get_tree().create_timer(1).timeout
 		spawn_enemy(get_spawn_position())
 	elif enemies_alive <= 0:
 		print("Wave ", current_wave, " complete!")
