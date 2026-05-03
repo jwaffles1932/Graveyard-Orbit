@@ -15,6 +15,9 @@ func state_process(_delta: float) -> void:
 # Called every physics tick during godot's physics update cycle
 func state_physics_process(_delta: float) -> void:
 	pass
+	
+func state_entered() -> void:
+	pass
 
 # Returns the name of the state
 func get_state_name() -> String:

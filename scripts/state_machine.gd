@@ -1,10 +1,8 @@
 class_name StateMachine extends Node
-
 @export var is_log_enabled: bool = false
 var current_state: State
 var states: Dictionary = {}
 var _parent_node_name: String
-
 func initialize_machine(initial_states: Array[State]) -> void:
 	_parent_node_name = get_parent().name
 	
@@ -29,7 +27,6 @@ func _physics_process(delta: float) -> void:
 		current_state.state_physics_process(delta)
 	else:
 		push_error("Current state is null")
-
 func transition(new_state_name: String):
 	var new_state: State = states.get(new_state_name)
 	
@@ -47,7 +44,7 @@ func transition(new_state_name: String):
 			print("[%s]: Entering state \"%s\"" % [_parent_node_name, current_state.get_state_name()])
 		
 		current_state.enter()
+		current_state.state_entered()
 	else:
 		return
 		#push_warning("State being transitioned to is the current state")
-		
