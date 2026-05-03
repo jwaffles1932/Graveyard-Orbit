@@ -5,6 +5,7 @@ var damage = 10
 var max_distance = 500.0
 var _distance_travelled = 0.0
 var speed = 300.0
+var penetration = 1
 
 func _physics_process(delta: float) -> void:
 	var movement = direction * speed * delta
@@ -17,7 +18,10 @@ func _physics_process(delta: float) -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
 		body.take_damage(damage)
-	queue_free()
+		penetration -= 1
+	
+	if penetration == 0:
+		queue_free()
 	
 func projectile_deflected() -> void:
 	queue_free()

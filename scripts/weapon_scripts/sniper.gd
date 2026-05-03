@@ -33,6 +33,7 @@ func shoot():
 	bullet.max_distance = max_distance
 	bullet.global_position = from_position
 	bullet.rotation = direction.angle()
+	bullet.penetration = 3
 	
 	owner.add_child(bullet)
 	bullet.global_transform = $Muzzle.global_transform
