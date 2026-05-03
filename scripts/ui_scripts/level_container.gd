@@ -16,14 +16,14 @@ func _ready() -> void:
 	
 func _check_for_win(wave) -> void:
 	if (wave > 10):
-		_trigger_win(wave)
+		_trigger_win()
 		
 # handle player win -> triggered when max wave is reached and all enemies have been killed
 	
 	# either make game over node visible/interactible and pop up victory text
 	# or -> if have time (ideal)
 		# make win scene
-func _trigger_win(wave) -> void:
+func _trigger_win() -> void:
 	gameOver.visible = true
 	gameOver.find_child("win").visible = true
 	get_tree().paused = true

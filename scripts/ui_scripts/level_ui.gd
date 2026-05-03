@@ -5,7 +5,7 @@ extends Control
 @onready var wave_announcement = $CanvasLayer/WaveAnnouncement
 
 
-signal new_wave
+signal new_wave(wave : int)
 signal enemies_changed(current_num : int)
 
 func update_wave(wave: int):
