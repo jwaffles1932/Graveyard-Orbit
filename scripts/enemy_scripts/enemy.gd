@@ -61,7 +61,9 @@ func _physics_process(delta: float) -> void:
 			navigator.go_to_next_point_in_path()
 		else:
 			direction = sign(navigator._moving_to.graph_position.x - position.x)
-			jump()
+			
+			if navigator.is_jump_gap():
+				state_machine.transition(EnemyJumpState.state_name)
 			
 	move_and_slide()
 
@@ -81,7 +83,7 @@ func handle_direction_facing() -> void:
 		_direction_facing = Facing.Left
 	
 
-func jump():
+
 	if navigator.is_jump_gap():
 		state_machine.transition(EnemyJumpState.state_name)
 

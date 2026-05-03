@@ -32,7 +32,7 @@ func exit() -> void:
 	_is_jumping = false
 	
 func jump_calculation() -> Vector2:
-	var start: Vector2 = navigator._coming_from.graph_position
+	var start: Vector2 = enemy.position
 	var end: Vector2 = navigator._moving_to.graph_position
 	
 	var g = enemy._gravity
@@ -46,6 +46,8 @@ func jump_calculation() -> Vector2:
 	
 	if theta == (PI / 2):
 		theta = deg_to_rad(91)
+	elif theta == (3 * PI / 2):
+		theta = deg_to_rad(271)
 	
 	var denom: float = 2 * (x_distance * tan(theta) - y_distance)
 	var initial_velocity: float = (x_distance / cos(theta)) * sqrt(g / denom)
