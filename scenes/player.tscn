@@ -273,17 +273,17 @@ script = ExtResource("4_dqkch")
 [node name="Weapon" type="Marker2D" parent="." unique_id=914296972]
 
 [node name="Sniper" parent="Weapon" unique_id=760825904 instance=ExtResource("6_fjrip")]
-visible = false
 script = ExtResource("7_smehm")
 
 [node name="Sword" parent="Weapon" unique_id=1266664139 instance=ExtResource("6_tuyoq")]
 visible = false
-position = Vector2(2, 4)
+position = Vector2(3, 4)
 
 [node name="Shotgun" parent="Weapon" unique_id=844855090 instance=ExtResource("9_ur7pv")]
-position = Vector2(5, 2)
+visible = false
+position = Vector2(4, 4)
 
 [node name="hand" type="Sprite2D" parent="Weapon" unique_id=1069518320]
-rotation = -0.6981317
+rotation = -6.2831855
 texture = SubResource("AtlasTexture_d2wvv")
 offset = Vector2(0, 3)

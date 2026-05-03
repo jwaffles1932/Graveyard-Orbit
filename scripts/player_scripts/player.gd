@@ -6,6 +6,7 @@ const bulletPath = preload('res://scenes/bullet.tscn')
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
+var weapon_offsets : Array[Vector2]
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var horizontal_input: float = 0
 var current_weapon_index = 0
@@ -23,6 +24,9 @@ func _ready() -> void:
 	state_machine.initialize_machine(player_states)
 	equip_weapon(current_weapon_index)
 	health.health_depleted.connect(player_died)
+	var weapons = $Weapon.get_children()
+	for i in weapons.size() -1:
+		weapon_offsets.append(weapons[i].sprite.offset)
 	
 func _physics_process(delta: float) -> void:
 	horizontal_input = Input.get_axis("move_left", "move_right")
@@ -60,27 +64,32 @@ func equip_weapon(index: int) -> void:
 	var weapons = $Weapon.get_children()
 	for i in weapons.size() - 1 :
 		weapons[i].visible = (i == index)
+		
 func handle_direction_facing() -> void:
 	var flip: int = 0
 	
 	if horizontal_input < 0:
 		flip = 1
-		$Weapon.position.x = abs($Weapon.position.y) * -1
+		#$Weapon.position.x = abs($Weapon.position.y) * -1
 	elif horizontal_input > 0:
 		flip = -1
-		$Weapon.position.x = abs($Weapon.position.y) * 1
+		#$Weapon.position.x = abs($Weapon.position.y) * 1
 	
-	$Weapon/hand.rotation_degrees = flip*40
+	var currentWeapon = $Weapon.get_child(current_weapon_index)
 	# Flip the player sprite
 	if flip == -1:
-		$Weapon.get_child(current_weapon_index).sprite.flip_v = false
+		currentWeapon.sprite.flip_v = false
+		currentWeapon.sprite.offset.y = weapon_offsets[current_weapon_index].y
 		#change rotation
 		$Weapon/hand.flip_h= false
+		$Weapon/hand.rotation_degrees = -40
 		sprite.flip_h = false
 		_direction_facing = Facing.Right
 	elif flip == 1:
-		$Weapon.get_child(current_weapon_index).sprite.flip_v = true
+		currentWeapon.sprite.flip_v = true
+		currentWeapon.sprite.offset.y = -(currentWeapon.sprite.texture.region.size.y + weapon_offsets[current_weapon_index].y)
 		#change rotation
+		$Weapon/hand.rotation_degrees = 180 + 40
 		$Weapon/hand.flip_h = true
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
