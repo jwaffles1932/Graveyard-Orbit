@@ -11,7 +11,7 @@ signal enemies_changed(current_num : int)
 func update_wave(wave: int):
 	wave_label.text = "Wave: " + str(wave)
 	show_wave_announcement(wave)
-	new_wave.emit()
+	new_wave.emit(wave)
 
 func update_enemies(count: int):
 	enemy_label.text = "Enemies: " + str(count)

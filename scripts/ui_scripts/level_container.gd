@@ -1,10 +1,4 @@
 extends Control
-	
-# handle player win -> triggered when max wave is reached and all enemies have been killed
-	
-	# either make game over node visible/interactible and pop up victory text
-	# or -> if have time (ideal)
-		# make win scene
 
 #ALSO -> store child node paths here rather than grabbing them in sibling nodes using export
 @onready var player = find_child("Player")
@@ -18,6 +12,21 @@ func _ready() -> void:
 	#start with gameover overlay set to invisible, connect player death signal to loss function
 	gameOver.visible = false
 	player.health.health_depleted.connect(_trigger_loss)
+	hud.new_wave.connect(_check_for_win)
+	
+func _check_for_win(wave) -> void:
+	if (wave > 10):
+		_trigger_win(wave)
+		
+# handle player win -> triggered when max wave is reached and all enemies have been killed
+	
+	# either make game over node visible/interactible and pop up victory text
+	# or -> if have time (ideal)
+		# make win scene
+func _trigger_win(wave) -> void:
+	gameOver.visible = true
+	gameOver.find_child("win").visible = true
+	get_tree().paused = true
 	
 # handle game over -> triggered when player health reaches 0
 	# zoom on player character
