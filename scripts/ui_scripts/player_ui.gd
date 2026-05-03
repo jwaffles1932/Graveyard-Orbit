@@ -1,27 +1,30 @@
 extends Control
 
-@onready var healthBar = $uiBorder/statsContainer/health
-@onready var weaponDisplay = $uiBorder/statsContainer/weaponDisplay
-@onready var enemyCount = $uiBorder/enemiesCount
+@onready var healthBar = $uiBorder/hbox/statsContainer/health
+@onready var weaponDisplay = $uiBorder/hbox/statsContainer/weaponDisplay
+@onready var enemyCount = $uiBorder/hbox/enemyCount
 #use the values directly from health_component.gd
-@export var player : Player
-@export var hud : Node
-
-var health_texture_width = 11
-var ammo_texture_width = 5
-var enemy_texture_width = 11
+@onready var controller = $/root/LevelContainer
+var player : Player
+var hud : Control
 
 var initial_update = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	#connect signal defining player and hud nodes from root
+	controller.is_ready.connect(_on_controller_ready)
+
+func _on_controller_ready(p, h) -> void:
+	player = p
+	hud = h
 	#load the player's health component
 	var healthC = player.health
 	#set max and current health to the correct values
 	healthBar.max_value = healthC.max_health;
-	healthBar.value = healthC.current_health;
+	healthBar.current_value = healthBar.max_value
 	#set health bar width
-	_set_bar_width(healthBar, health_texture_width, healthBar.max_value)
+	healthBar.update_max()
 	#connect health change signals
 	healthC.max_health_changed.connect(_on_max_health_changed)
 	healthC.current_health_changed.connect(_on_current_health_changed)
@@ -40,10 +43,10 @@ func _process(delta) -> void:
 func _on_max_health_changed(difference) -> void:
 	healthBar.max_value += difference
 	#update health bar width to reflect new max
-	_set_bar_width(healthBar, health_texture_width, healthBar.max_value)
+	healthBar.update_max()
 	
 func _on_current_health_changed(difference) -> void:
-	healthBar.value += difference
+	healthBar.update_current_val(healthBar.current_value + difference)
 	
 func _on_wave_changed() -> void:
 	initial_update = true
@@ -51,22 +54,18 @@ func _on_wave_changed() -> void:
 func _on_enemies_changed(count) -> void:
 	#janky solution -> only update max value on the first call of function per wave
 	if (initial_update == true):
-		#set enemy tracker initial value (mult by 2 bc texture increments by full instead of half like health)
-		_set_bar_width(enemyCount, enemy_texture_width, count*2)
-		#set max value to initial value
+		#set enemy tracker initial value
 		enemyCount.max_value = count
+		enemyCount.current_value = 0
+		enemyCount.update_max()
+		#print("initial")
 		initial_update = false
-	#update enemy tracker -> enemies killed = initial number of enemies - current number of enemies
-	enemyCount.value = enemyCount.max_value - count
-	#print(hud.enemy_count)
+	else:
+		#update enemy tracker -> enemies killed = max - current enemy count
+		enemyCount.update_current_val(enemyCount.max_value - count)
 	
-func _set_bar_width(bar, texture_w, max_value) -> void:
-	#change width of bar textures depending on max amount
-	#for backing, ceil to even number
-	bar.texture_under.region.size = Vector2(ceil((max_value/2)*texture_w), bar.texture_under.region.size.y)#change only width value
-	#for fill, do not round
-	bar.texture_progress.region.size = Vector2((max_value/2)*texture_w, bar.texture_under.region.size.y) #change only width value of texture
 	
+
 func _track_weapon() -> void:
 	var weapon = player.current_weapon_index
 	match weapon:

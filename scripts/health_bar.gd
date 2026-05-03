@@ -1,27 +1,27 @@
 extends Node2D
 
 @export var health: HealthComponent
-@export var bar_width: float = 25.0
-@export var bar_height: float = 4.0
+@export var bar_width: float = 22.0
+@export var bar_height: float = 7.0
 @export var hide_delay: float = 4.0
 
-@onready var background: ColorRect = $Background
-@onready var fill: ColorRect = $Fill
+@onready var background= $Background
+@onready var fill= $Fill
 var hide_timer: SceneTreeTimer
 
 func _ready():
 	# Outline (slightly bigger than background, black)
-	var outline = ColorRect.new()
-	outline.color = Color(0, 0, 0)
-	outline.size = Vector2(bar_width + 2, bar_height + 2)
-	outline.position = Vector2(-1, -1)
-	add_child(outline)
-	move_child(outline, 0)
+	#var outline = ColorRect.new()
+	#outline.color = Color(0, 0, 0)
+	#outline.size = Vector2(bar_width + 2, bar_height + 2)
+	#outline.position = Vector2(-1, -1)
+	#add_child(outline)
+	#move_child(outline, 0)
 
 	background.size = Vector2(bar_width, bar_height)
-	background.color = Color(0.2, 0.2, 0.2)
-	fill.size = Vector2(bar_width, bar_height)
-	fill.color = Color(0, 1, 0)
+	#background.color = Color(0.2, 0.2, 0.2)
+	fill.size = Vector2(bar_width-2, bar_height-2)
+	#fill.color = Color(0, 1, 0)
 	hide()
 	health.current_health_changed.connect(_on_health_changed)
 

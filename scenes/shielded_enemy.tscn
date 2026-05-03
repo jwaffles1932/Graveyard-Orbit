@@ -9,6 +9,7 @@
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="5_hid81"]
 [ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_wx4xn"]
 [ext_resource type="Script" uid="uid://dongwjugfl60b" path="res://scripts/health_bar.gd" id="9_dogdk"]
+[ext_resource type="Texture2D" uid="uid://d2rw8yj66kkm2" path="res://original assets/ui/enemy_health.png" id="10_hid81"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_3j2rl")
@@ -33,6 +34,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -7)]
+}
 
 [sub_resource type="Animation" id="Animation_md484"]
 resource_name = "enemy_attack"
@@ -50,6 +63,46 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_ipns3"]
+resource_name = "enemy_death"
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(-1, -7), Vector2(3, -7)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Area2D/Sprite2D:self_modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(-0.125, 0.875),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 1, 1, 0)]
 }
 
 [sub_resource type="Animation" id="Animation_c4w8v"]
@@ -92,12 +145,25 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_nenq2"),
 &"enemy_attack": SubResource("Animation_md484"),
+&"enemy_death": SubResource("Animation_ipns3"),
 &"enemy_idle": SubResource("Animation_c4w8v"),
 &"enemy_move": SubResource("Animation_xwavj")
 }
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_2sqbr"]
 radius = 29.068884
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wx4xn"]
+atlas = ExtResource("10_hid81")
+region = Rect2(0, 0, 0, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_hid81"]
+atlas = ExtResource("10_hid81")
+region = Rect2(1, 9, 17, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2sqbr"]
+atlas = ExtResource("10_hid81")
+region = Rect2(0, 16, 0, 7)
 
 [node name="ShieldedEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
 collision_layer = 4
@@ -107,16 +173,16 @@ health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
-position = Vector2(0, -7)
+position = Vector2(-1, -7)
 texture = ExtResource("3_dogdk")
 hframes = 4
-vframes = 2
+vframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_c4w8v")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=375187635]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1282799204]
 libraries/ = SubResource("AnimationLibrary_dogdk")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=1238035553]
@@ -125,6 +191,7 @@ collision_mask = 4
 script = ExtResource("4_3j2rl")
 
 [node name="Sprite2D" type="Sprite2D" parent="Area2D" unique_id=1452787318]
+self_modulate = Color(1, 1, 1, 0.875)
 position = Vector2(0, -8)
 scale = Vector2(1, 0.966)
 texture = ExtResource("5_dogdk")
@@ -155,13 +222,22 @@ autostart = true
 script = ExtResource("9_dogdk")
 health = NodePath("../HealthComponent")
 
-[node name="Background" type="ColorRect" parent="HealthBar" unique_id=1539053259]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Background" type="TextureRect" parent="HealthBar" unique_id=207050482]
+offset_right = 22.0
+offset_bottom = 7.0
+texture = SubResource("AtlasTexture_wx4xn")
 
-[node name="Fill" type="ColorRect" parent="HealthBar" unique_id=360324305]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Fill" type="TextureRect" parent="HealthBar" unique_id=1179441666]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 6.0
+texture = SubResource("AtlasTexture_hid81")
+
+[node name="overlay" type="TextureRect" parent="HealthBar" unique_id=1648222631]
+offset_right = 22.0
+offset_bottom = 7.0
+texture = SubResource("AtlasTexture_2sqbr")
 
 [connection signal="area_entered" from="Area2D" to="Area2D" method="_on_area_entered"]
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

@@ -2,12 +2,13 @@
 
 [ext_resource type="Script" uid="uid://bl7gv4go2d1n6" path="res://scripts/enemy_scripts/enemy.gd" id="1_7p4cb"]
 [ext_resource type="Script" uid="uid://dy1roge8u8fpg" path="res://scripts/resource_scripts/movement_stats.gd" id="2_mevfs"]
-[ext_resource type="Texture2D" uid="uid://e77g2wm3tw0e" path="res://original assets/enemies/basic_enemy_animations.png" id="3_hielu"]
+[ext_resource type="Texture2D" uid="uid://c5ff4sgwyfn5" path="res://original assets/enemies/armored_enemy_animations.png" id="3_hielu"]
 [ext_resource type="Script" uid="uid://dylcxsd8wlnue" path="res://scripts/health_component.gd" id="4_krg2p"]
 [ext_resource type="Script" uid="uid://4qkw2bbs5hi" path="res://scripts/enemy_scripts/enemy_armor.gd" id="4_mevfs"]
 [ext_resource type="Script" uid="uid://gqocp48ro2al" path="res://scripts/state_machine.gd" id="5_v5wyu"]
 [ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_3sg4f"]
 [ext_resource type="Script" uid="uid://dongwjugfl60b" path="res://scripts/health_bar.gd" id="8_hielu"]
+[ext_resource type="Texture2D" uid="uid://d2rw8yj66kkm2" path="res://original assets/ui/enemy_health.png" id="9_krg2p"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_mevfs")
@@ -32,6 +33,18 @@ tracks/0/keys = {
 "update": 1,
 "values": [0]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-1, -7)]
+}
 
 [sub_resource type="Animation" id="Animation_md484"]
 resource_name = "enemy_attack"
@@ -49,6 +62,34 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1),
 "update": 1,
 "values": [0, 2]
+}
+
+[sub_resource type="Animation" id="Animation_ipns3"]
+resource_name = "enemy_death"
+step = 0.125
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [1, 8]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Sprite2D:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.125),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2(-1, -7), Vector2(3, -7)]
 }
 
 [sub_resource type="Animation" id="Animation_c4w8v"]
@@ -91,9 +132,22 @@ tracks/0/keys = {
 _data = {
 &"RESET": SubResource("Animation_nenq2"),
 &"enemy_attack": SubResource("Animation_md484"),
+&"enemy_death": SubResource("Animation_ipns3"),
 &"enemy_idle": SubResource("Animation_c4w8v"),
 &"enemy_move": SubResource("Animation_xwavj")
 }
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_v5wyu"]
+atlas = ExtResource("9_krg2p")
+region = Rect2(0, 0, 0, 7)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3sg4f"]
+atlas = ExtResource("9_krg2p")
+region = Rect2(1, 9, 17, 5)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_d4p34"]
+atlas = ExtResource("9_krg2p")
+region = Rect2(0, 16, 0, 7)
 
 [node name="ArmoredEnemy" type="CharacterBody2D" unique_id=1714275000 node_paths=PackedStringArray("health") groups=["Enemy"]]
 collision_layer = 4
@@ -103,16 +157,16 @@ health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
-position = Vector2(0, -7)
+position = Vector2(-1, -7)
 texture = ExtResource("3_hielu")
 hframes = 4
-vframes = 2
+vframes = 3
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1217480350]
 position = Vector2(0, -1)
 shape = SubResource("RectangleShape2D_c4w8v")
 
-[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1110724719]
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=380963525]
 libraries/ = SubResource("AnimationLibrary_hielu")
 
 [node name="EnemyArmor" type="Node" parent="." unique_id=2007898026]
@@ -141,12 +195,21 @@ autostart = true
 script = ExtResource("8_hielu")
 health = NodePath("../HealthComponent")
 
-[node name="Background" type="ColorRect" parent="HealthBar" unique_id=1452780535]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Background" type="TextureRect" parent="HealthBar" unique_id=462781509]
+offset_right = 22.0
+offset_bottom = 7.0
+texture = SubResource("AtlasTexture_v5wyu")
 
-[node name="Fill" type="ColorRect" parent="HealthBar" unique_id=393229725]
-offset_right = 40.0
-offset_bottom = 40.0
+[node name="Fill" type="TextureRect" parent="HealthBar" unique_id=891365380]
+offset_left = 1.0
+offset_top = 1.0
+offset_right = 21.0
+offset_bottom = 6.0
+texture = SubResource("AtlasTexture_3sg4f")
+
+[node name="overlay" type="TextureRect" parent="HealthBar" unique_id=1406880554]
+offset_right = 22.0
+offset_bottom = 7.0
+texture = SubResource("AtlasTexture_d4p34")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]

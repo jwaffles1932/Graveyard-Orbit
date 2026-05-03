@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dtoxcevgt30pl"]
+
+[ext_resource type="Script" uid="uid://t4p2uvuj8w5n" path="res://scripts/ui_scripts/overflow_bar.gd" id="1_yvqjt"]
+[ext_resource type="Texture2D" uid="uid://bbgwuiaacurj2" path="res://original assets/ui/player_ui_sprites.png" id="2_lk30x"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wsb5h"]
+atlas = ExtResource("2_lk30x")
+region = Rect2(0, 16, 110, 14)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_g4s8q"]
+atlas = ExtResource("2_lk30x")
+region = Rect2(0, 32, 110, 14)
+
+[node name="OverflowBar" type="VBoxContainer" unique_id=1277166493]
+size_flags_horizontal = 10
+size_flags_vertical = 0
+script = ExtResource("1_yvqjt")
+
+[node name="bar" type="TextureProgressBar" parent="." unique_id=950426596]
+texture_repeat = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+max_value = 10.0
+value = 1.0
+rounded = true
+texture_under = SubResource("AtlasTexture_wsb5h")
+texture_progress = SubResource("AtlasTexture_g4s8q")

@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://ouc3hdhtbey1"]
 
 [ext_resource type="Script" uid="uid://bclwksa0d3arx" path="res://scripts/ui_scripts/player_ui.gd" id="1_exbfu"]
+[ext_resource type="Script" uid="uid://t4p2uvuj8w5n" path="res://scripts/ui_scripts/overflow_bar.gd" id="2_8isll"]
 [ext_resource type="Texture2D" uid="uid://bbgwuiaacurj2" path="res://original assets/ui/player_ui_sprites.png" id="2_bkx2g"]
 [ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="4_bkx2g"]
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_lodbe"]
-atlas = ExtResource("2_bkx2g")
-region = Rect2(0, 80, 33, 11)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_0tasm"]
-atlas = ExtResource("2_bkx2g")
-region = Rect2(0, 96, 33, 11)
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_n31oh"]
 atlas = ExtResource("4_bkx2g")
@@ -23,14 +16,6 @@ region = Rect2(0, 65, 15, 9)
 [sub_resource type="AtlasTexture" id="AtlasTexture_0y3tg"]
 atlas = ExtResource("2_bkx2g")
 region = Rect2(0, 48, 15, 9)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_wsb5h"]
-atlas = ExtResource("2_bkx2g")
-region = Rect2(0, 16, 22, 14)
-
-[sub_resource type="AtlasTexture" id="AtlasTexture_g4s8q"]
-atlas = ExtResource("2_bkx2g")
-region = Rect2(0, 32, 22, 14)
 
 [node name="playerUI" type="Control" unique_id=1407551152]
 layout_mode = 3
@@ -51,29 +36,44 @@ theme_override_constants/margin_top = 6
 theme_override_constants/margin_right = 6
 theme_override_constants/margin_bottom = 6
 
-[node name="statsContainer" type="VBoxContainer" parent="uiBorder" unique_id=621436512]
+[node name="hbox" type="HBoxContainer" parent="uiBorder" unique_id=1254517719]
 layout_mode = 2
+alignment = 1
+
+[node name="statsContainer" type="VBoxContainer" parent="uiBorder/hbox" unique_id=621436512]
+layout_mode = 2
+size_flags_horizontal = 2
+size_flags_vertical = 0
 theme_override_constants/separation = 2
 
-[node name="health" type="TextureProgressBar" parent="uiBorder/statsContainer" unique_id=762445481]
+[node name="health" type="VBoxContainer" parent="uiBorder/hbox/statsContainer" unique_id=1277166493]
 texture_repeat = 2
 layout_mode = 2
-max_value = 10.0
-value = 5.0
-texture_under = SubResource("AtlasTexture_lodbe")
-texture_progress = SubResource("AtlasTexture_0tasm")
+size_flags_horizontal = 10
+size_flags_vertical = 0
+script = ExtResource("2_8isll")
+texture_atlas = ExtResource("2_bkx2g")
 
-[node name="weaponDisplay" type="TextureRect" parent="uiBorder/statsContainer" unique_id=302380729]
+[node name="bar" type="TextureProgressBar" parent="uiBorder/hbox/statsContainer/health" unique_id=950426596]
+texture_repeat = 2
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+max_value = 10.0
+value = 1.0
+rounded = true
+
+[node name="weaponDisplay" type="TextureRect" parent="uiBorder/hbox/statsContainer" unique_id=302380729]
 layout_mode = 2
 texture = SubResource("AtlasTexture_n31oh")
 stretch_mode = 2
 
-[node name="MarginContainer" type="MarginContainer" parent="uiBorder/statsContainer" unique_id=146740066]
+[node name="ammo" type="MarginContainer" parent="uiBorder/hbox/statsContainer" unique_id=146740066]
 visible = false
 layout_mode = 2
 theme_override_constants/margin_left = 3
 
-[node name="TextureProgressBar" type="TextureProgressBar" parent="uiBorder/statsContainer/MarginContainer" unique_id=448694405]
+[node name="TextureProgressBar" type="TextureProgressBar" parent="uiBorder/hbox/statsContainer/ammo" unique_id=448694405]
 texture_repeat = 2
 layout_mode = 2
 max_value = 3.0
@@ -81,12 +81,23 @@ value = 2.0
 texture_under = SubResource("AtlasTexture_t1san")
 texture_progress = SubResource("AtlasTexture_0y3tg")
 
-[node name="enemiesCount" type="TextureProgressBar" parent="uiBorder" unique_id=2116045456]
+[node name="enemyCount" type="VBoxContainer" parent="uiBorder/hbox" unique_id=1938974137]
+texture_repeat = 2
+layout_mode = 2
+size_flags_horizontal = 10
+size_flags_vertical = 0
+script = ExtResource("2_8isll")
+val_per_sprite = 1
+texture_height = 14
+backing_y = 16
+fill_y = 32
+texture_atlas = ExtResource("2_bkx2g")
+
+[node name="bar" type="TextureProgressBar" parent="uiBorder/hbox/enemyCount" unique_id=1131595307]
 texture_repeat = 2
 layout_mode = 2
 size_flags_horizontal = 8
 size_flags_vertical = 0
-max_value = 2.0
+max_value = 10.0
 value = 1.0
-texture_under = SubResource("AtlasTexture_wsb5h")
-texture_progress = SubResource("AtlasTexture_g4s8q")
+rounded = true

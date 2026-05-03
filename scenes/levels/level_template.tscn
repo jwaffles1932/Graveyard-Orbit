@@ -59,6 +59,11 @@ script = ExtResource("7_a381f")
 godot_4_3_compatibility = false
 metadata/_custom_type_script = "uid://cjk8nronimk5r"
 
+[node name="TileMapLayer2" type="TileMapLayer" parent="TileMapLayers/WalkableLayer/platformVisuals" unique_id=403397631]
+position = Vector2(0, 28)
+tile_map_data = PackedByteArray("AAD+//X/AgAEAAIAAAD6//X/AgAEAAIAAAD3//j/AgAEAAIAAAD0//j/AgAEAAIAAAD4//P/AgAEAAIAAADx//r/AgAEAAIAAADu//r/AgAEAAIAAAADAPX/AgAEAAIAAAAIAPX/AgAEAAIAAAAKAPf/AgAEAAIAAAAJAPf/AgAEAAIAAAALAPr/AgAEAAIAAAAQAPr/AgAEAAIAAAAQAPD/AgAEAAIAAAAMAPD/AgAEAAIAAAAGAPD/AgAEAAIAAAAQAOz/AgAEAAIAAAAKAOz/AgAEAAIAAAACAPD/AgAEAAIAAAD6//D/AgAEAAIAAAD5/+3/AgAEAAIAAADx/+3/AgAEAAIAAADu/+v/AgAEAAIAAADr/+v/AgAEAAIAAAA=")
+tile_set = ExtResource("5_hq32h")
+
 [node name="TileMapLayer" type="TileMapLayer" parent="TileMapLayers/WalkableLayer/platformVisuals" unique_id=1072928387]
 z_index = 1
 position = Vector2(16, 16)

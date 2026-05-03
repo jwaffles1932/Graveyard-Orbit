@@ -12,11 +12,16 @@ extends Node
 var current_wave = 0
 var enemies_alive = 0
 var enemies_remaining_to_spawn = 0
-var hud
+
+@onready var controller = $/root/LevelContainer
+var hud : Control
 
 func _ready():
+	controller.is_ready.connect(_on_controller_ready)
+
+func _on_controller_ready(p, h) -> void:
+	hud = h
 	call_deferred("start_wave")
-	hud = get_parent().hud
 
 func start_wave():
 	current_wave += 1

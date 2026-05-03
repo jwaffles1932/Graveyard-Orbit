@@ -24,3 +24,5 @@ func show_wave_announcement(wave: int):
 	var tween = create_tween()
 	tween.tween_interval(1.5)  # stay visible for 1.5 seconds
 	tween.tween_property(wave_announcement, "modulate:a", 0.0, 1.0)  # fade out over 1 second
+	
+	

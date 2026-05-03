@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dkt0h6a4my1ii"
-path="res://.godot/imported/circuit pattern.png-1a79e1ef10b5dc351d90a6aa50bafe6b.ctex"
+uid="uid://d2rw8yj66kkm2"
+path="res://.godot/imported/enemy_health.png-e2d998e90eb7a39f76a25c668ca9c651.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://original assets/ui/circuit pattern.png"
-dest_files=["res://.godot/imported/circuit pattern.png-1a79e1ef10b5dc351d90a6aa50bafe6b.ctex"]
+source_file="res://original assets/ui/enemy_health.png"
+dest_files=["res://.godot/imported/enemy_health.png-e2d998e90eb7a39f76a25c668ca9c651.ctex"]
 
 [params]
 

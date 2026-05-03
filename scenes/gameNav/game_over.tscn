@@ -1,0 +1,55 @@
+[gd_scene format=3 uid="uid://bft1fs8fmn7uh"]
+
+[ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="1_jgqin"]
+[ext_resource type="Script" uid="uid://qahs3muak28i" path="res://scripts/ui_scripts/game_over.gd" id="1_owhuw"]
+
+[node name="gameOver" type="Control" unique_id=993654972]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_owhuw")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1478972586]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.08235294, 0.05490196, 0.15686275, 0.5137255)
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=2094327701]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 200
+theme_override_constants/margin_top = 600
+theme_override_constants/margin_right = 100
+theme_override_constants/margin_bottom = 100
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=1155123453]
+layout_mode = 2
+theme = ExtResource("1_jgqin")
+
+[node name="retry" type="Button" parent="MarginContainer/HBoxContainer" unique_id=568983298]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "RETRY"
+alignment = 0
+
+[node name="main_menu" type="Button" parent="MarginContainer/HBoxContainer" unique_id=1489648859]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 4
+text = "MAIN MENU"
+alignment = 0
+
+[connection signal="pressed" from="MarginContainer/HBoxContainer/retry" to="." method="_on_retry_pressed"]
+[connection signal="pressed" from="MarginContainer/HBoxContainer/main_menu" to="." method="_on_main_menu_pressed"]

@@ -140,6 +140,15 @@ texture_region_size = Vector2i(32, 32)
 2:1/0/terrains_peering_bit/bottom_left_corner = 1
 2:1/0/terrains_peering_bit/top_left_corner = 1
 2:1/0/terrains_peering_bit/top_right_corner = 1
+4:2/animation_columns = 4
+4:2/animation_speed = 4.0
+4:2/animation_mode = 1
+4:2/animation_frame_0/duration = 1.0
+4:2/animation_frame_1/duration = 1.0
+4:2/animation_frame_2/duration = 1.0
+4:2/animation_frame_3/duration = 1.0
+4:2/animation_frame_4/duration = 1.0
+4:2/0 = 0
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ewehj"]
 texture = ExtResource("3_xfyfv")
