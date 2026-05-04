@@ -11,6 +11,7 @@ class_name Enemy extends CharacterBody2D
 @onready var navigator: Navigator = $Navigator
 @onready var timer: Timer = $Timer
 @onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
+
 var damage_source: Node
 var _player: Player
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
