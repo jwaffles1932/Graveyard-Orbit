@@ -65,6 +65,7 @@ text = "VOLUME"
 [node name="volume slide" type="HSlider" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control" unique_id=1963457073]
 layout_mode = 2
 max_value = 10.0
+value = 10.0
 
 [node name="control scheme" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=970886489]
 visible = false

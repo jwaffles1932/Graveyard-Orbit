@@ -4,17 +4,14 @@ extends Node2D
 
 var screenMode = 0;
 	
+func _ready() -> void:
+	if (SceneManager.current_scene.name == "startMenu"):
+		$CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/quit.visible = false
+	
 func _on_exit_pressed() -> void:
 	SceneManager.toggle_pause()
 
 func _on_quit_pressed() -> void:
-	#let parent scene specify quit behavior
-	#quit game for start menu
-	if (SceneManager.current_scene.name == "startMenu"):
-		SceneManager.quit()
-	#return to main menu for level scene
-	#possibly
-	else:
 		SceneManager.goto_scene(SceneManager.start_menu)
 		SceneManager.toggle_pause()
 
