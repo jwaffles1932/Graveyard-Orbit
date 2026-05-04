@@ -10,7 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://bft1fs8fmn7uh" path="res://scenes/gameNav/game_over.tscn" id="7_tl77k"]
 [ext_resource type="AudioStream" uid="uid://kasgqitwecvx" path="res://assets/audio/music/background battle music.wav" id="9_7mpwc"]
 
-[sub_resource type="Resource" id="Resource_3rwan"]
+[sub_resource type="Resource" id="Resource_7mpwc"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("3_tl77k")
@@ -44,7 +44,7 @@ render_target_update_mode = 4
 script = ExtResource("4_7mpwc")
 
 [node name="Player" parent="resContainer/levelPort/MainLevelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
-movement_stats = SubResource("Resource_3rwan")
+movement_stats = SubResource("Resource_7mpwc")
 
 [node name="Sword" parent="resContainer/levelPort/MainLevelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
 visible = true
