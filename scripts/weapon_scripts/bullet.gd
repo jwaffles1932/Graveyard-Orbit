@@ -25,5 +25,8 @@ func _on_body_entered(body: Node2D) -> void:
 	if penetration == 0:
 		queue_free()
 	
+	if body is TileMapLayer:
+		queue_free()
+	
 func projectile_deflected() -> void:
 	queue_free()
