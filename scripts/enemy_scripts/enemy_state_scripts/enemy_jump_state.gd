@@ -16,7 +16,6 @@ func enter() -> void:
 		backup_velocity = jump_vector.x
 		enemy.velocity = jump_vector
 		
-		
 	_is_jumping = true
 	
 func state_process(_delta: float) -> void:

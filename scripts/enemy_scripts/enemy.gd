@@ -37,11 +37,6 @@ func _ready() -> void:
 	state_machine.initialize_machine(enemy_states)
 	health.health_depleted.connect(die)
 	
-	# access player assigned in top level script
-	# use get_parent for test level 1
-	# use get_tree() for test level 2
-	
-	#_player = get_tree().get_first_node_in_group("Player") as Player
 	_player = get_parent().player
 	await get_tree().process_frame
 	navigator.update_path(_player)
@@ -56,7 +51,9 @@ func _physics_process(delta: float) -> void:
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta
-		state_machine.transition(EnemyJumpState.state_name)
+		
+		if !state_machine.current_state.get_state_name() == EnemyDeathState.state_name:
+			state_machine.transition(EnemyJumpState.state_name)
 		
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
