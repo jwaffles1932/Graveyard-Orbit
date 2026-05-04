@@ -63,6 +63,19 @@ func _physics_process(delta: float) -> void:
 		current_weapon_index = 2
 		equip_weapon(current_weapon_index)
 	
+	if Input.is_action_just_pressed("scroll_down"):
+		if current_weapon_index == 0:
+			current_weapon_index = 2
+		else:
+			current_weapon_index -= 1
+		equip_weapon(current_weapon_index)
+	if Input.is_action_just_pressed("scroll_up"):
+		if current_weapon_index == 2:
+			current_weapon_index = 0
+		else:
+			current_weapon_index += 1
+		equip_weapon(current_weapon_index)
+	
 	# Attack with currently equipped weapon
 	if Input.is_action_just_pressed("attack"):
 		var weapons = $Weapon.get_children()
