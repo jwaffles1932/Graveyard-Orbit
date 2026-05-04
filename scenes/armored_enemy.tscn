@@ -154,8 +154,11 @@ region = Rect2(0, 16, 0, 7)
 z_index = 1
 collision_layer = 4
 script = ExtResource("1_7p4cb")
+attack_range = null
+attack_damage = null
 health = NodePath("HealthComponent")
 movement_stats = SubResource("Resource_xwavj")
+tile_size = null
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1469057820]
 position = Vector2(-1, -7)

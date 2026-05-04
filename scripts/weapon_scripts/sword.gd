@@ -41,7 +41,8 @@ func _on_area_2d_body_entered(body):
 		
 		body.velocity += knockback
 		
-		body.take_damage(damage)
+		#false on armorpiercing
+		body.take_damage(damage, false)
 		
 		var enemy_health = body.get_node("HealthComponent").get_current_health()   
 

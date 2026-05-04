@@ -7,6 +7,7 @@ var _distance_travelled = 0.0
 var speed = 300.0
 var penetration = 1
 var knockback_strength = 100
+var armorpiercing = false
 
 func _physics_process(delta: float) -> void:
 	var movement = direction * speed * delta
@@ -18,7 +19,7 @@ func _physics_process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.has_method("take_damage"):
-		body.take_damage(damage)
+		body.take_damage(damage, armorpiercing)
 		penetration -= 1
 		body.velocity += direction.normalized() * knockback_strength
 	

@@ -86,7 +86,7 @@ func handle_direction_facing() -> void:
 		sprite.flip_h = true
 		_direction_facing = Facing.Left
 
-func take_damage(damage: int):
+func take_damage(damage: int, armorpiercing: bool):
 	audio_player.play()
 	
 	#color effect
@@ -97,7 +97,7 @@ func take_damage(damage: int):
 	if has_node("EnemyArmor"):
 		var armor: Node = get_node("EnemyArmor")
 		# Placeholder for the function call, change false to something else
-		armor.reduce_damage(false, damage, health)
+		armor.reduce_damage(armorpiercing, damage, health)
 		
 		return
 		

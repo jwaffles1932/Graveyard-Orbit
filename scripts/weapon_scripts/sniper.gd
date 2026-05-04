@@ -42,6 +42,7 @@ func shoot():
 	bullet.rotation = direction.angle()
 	bullet.penetration = 3
 	bullet.knockback_strength = 500
+	bullet.armorpiercing = true
 	
 	owner.add_child(bullet)
 	bullet.global_transform = $Muzzle.global_transform
