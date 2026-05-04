@@ -40,7 +40,7 @@ func _trigger_win() -> void:
 	# make game over node visible/interactible
 func _trigger_loss() -> void:
 	#zoom
-	$resContainer.stretch_shrink = 12
+	$resContainer.stretch_shrink = 10
 	player.cam.offset = Vector2(7, -10)
 	#fade in 
 	hud.wave_announcement.modulate.a = 1.0  # fully visible
@@ -48,7 +48,7 @@ func _trigger_loss() -> void:
 	gameOver.visible = true
 	#pop in
 	var playerUI = $resContainer/uiPort/playerUI
-	playerUI.position.x = -320/2
+	playerUI.position.x = -384/2
 
 	
 	

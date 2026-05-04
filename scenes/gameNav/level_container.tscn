@@ -30,13 +30,13 @@ layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 stretch = true
-stretch_shrink = 6
+stretch_shrink = 5
 
 [node name="levelPort" type="SubViewport" parent="resContainer" unique_id=1517674807]
 handle_input_locally = false
 snap_2d_transforms_to_pixel = true
 snap_2d_vertices_to_pixel = true
-size = Vector2i(320, 180)
+size = Vector2i(384, 216)
 render_target_update_mode = 4
 
 [node name="MainLevelTemplate" parent="resContainer/levelPort" unique_id=249445019 instance=ExtResource("3_16l6p")]
@@ -54,7 +54,7 @@ visible = true
 [node name="uiPort" type="SubViewport" parent="resContainer" unique_id=1777544438]
 transparent_bg = true
 handle_input_locally = false
-size = Vector2i(320, 180)
+size = Vector2i(384, 216)
 render_target_update_mode = 4
 
 [node name="playerUI" parent="resContainer/uiPort" unique_id=1407551152 instance=ExtResource("4_16l6p")]

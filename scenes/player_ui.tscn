@@ -20,8 +20,8 @@ region = Rect2(0, 48, 15, 9)
 [node name="playerUI" type="Control" unique_id=1407551152]
 layout_mode = 3
 anchors_preset = 0
-offset_right = 320.0
-offset_bottom = 180.0
+offset_right = 384.0
+offset_bottom = 216.0
 script = ExtResource("1_exbfu")
 
 [node name="uiBorder" type="MarginContainer" parent="." unique_id=1009517610]
@@ -86,6 +86,7 @@ texture_repeat = 2
 layout_mode = 2
 size_flags_horizontal = 10
 size_flags_vertical = 0
+alignment = 2
 script = ExtResource("2_8isll")
 val_per_sprite = 1
 texture_height = 14

@@ -94,6 +94,11 @@ func handle_direction_facing() -> void:
 		_direction_facing = Facing.Left
 
 func take_damage(damage: int):
+	#color effect
+	$Sprite2D.modulate = Color.WHITE*2
+	var tween = get_tree().create_tween()
+	tween.tween_property($Sprite2D, "modulate", Color.WHITE, 0.25)
+	
 	if has_node("EnemyArmor"):
 		var armor: Node = get_node("EnemyArmor")
 		# Placeholder for the function call, change false to something else

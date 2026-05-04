@@ -47,8 +47,15 @@ func _on_max_health_changed(difference) -> void:
 	
 func _on_current_health_changed(difference) -> void:
 	healthBar.update_current_val(healthBar.current_value + difference)
+	#hit effect (animate)
+	if (difference < 0):
+		player.modulate = Color.RED*2
+		healthBar.modulate = Color.WHITE*2
+		var tween = get_tree().create_tween()
+		tween.tween_property(player, "modulate", Color.WHITE, 0.75)
+		tween.tween_property(healthBar, "modulate", Color.WHITE, 0.5)
 	
-func _on_wave_changed() -> void:
+func _on_wave_changed(wave) -> void:
 	initial_update = true
 	
 func _on_enemies_changed(count) -> void:

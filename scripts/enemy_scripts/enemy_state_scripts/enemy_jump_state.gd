@@ -39,7 +39,7 @@ func exit() -> void:
 	_is_jumping = false
 	
 func jump_calculation() -> Vector2:
-	var start: Vector2 = navigator._coming_from.graph_position
+	var start: Vector2 = enemy.global_position
 	var end: Vector2 = navigator._moving_to.graph_position
 	
 	var g = enemy._gravity
