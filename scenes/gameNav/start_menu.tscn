@@ -108,7 +108,6 @@ stretch_mode = 4
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=545906154]
 process_mode = 3
 stream = ExtResource("5_2gvye")
-parameters/looping = true
 
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/start_button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/option_button" to="." method="_on_option_button_pressed"]
