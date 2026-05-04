@@ -14,9 +14,18 @@ func _ready() -> void:
 func update_path(target: Node2D) -> void:
 	if target != null:
 		target_position = target.position
-		_path = pathfinder.get_new_path(parent.position, target_position)
-		go_to_next_point_in_path()
 		
+		var new_path = pathfinder.get_new_path(parent.position, target_position)
+		
+		if new_path.is_empty():
+			return
+			
+		_path = new_path
+		
+		_coming_from = null
+		_moving_to = null
+		
+		go_to_next_point_in_path()
 
 func go_to_next_point_in_path() -> void:
 	if _path.size() <= 0:

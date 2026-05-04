@@ -1,10 +1,10 @@
 class_name Enemy extends CharacterBody2D
 
-@export var attack_range: float = 35
+@export var attack_range: float = 25
 @export var attack_damage: int = 1
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
-@export var tile_size: int = 32
+@export var tile_size: int = 20
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
@@ -15,6 +15,7 @@ class_name Enemy extends CharacterBody2D
 var damage_source: Node
 var _player: Player
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
+var _was_on_floor: bool = false
 var direction: float
 const KNOCKBACK_DECAY = 20
 
@@ -49,12 +50,17 @@ func _physics_process(delta: float) -> void:
 	
 	# Apply knockback decay (reduces velocity over time)
 	velocity = velocity.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+	var just_landed: bool = is_on_floor() and !_was_on_floor
+	_was_on_floor = is_on_floor()
+	
+	if just_landed:
+		resync_path()
 	
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta
 		
-		if !state_machine.current_state.get_state_name() == EnemyDeathState.state_name:
+		if state_machine.current_state.get_state_name() != EnemyDeathState.state_name:
 			state_machine.transition(EnemyJumpState.state_name)
 		
 	if navigator._moving_to != null:
@@ -111,6 +117,9 @@ func die():
 	#await get_tree().create_timer(1.0).timeout
 	#queue_free()
 	#sends signal when finished
+	
+func resync_path() -> void:
+	navigator.update_path(_player)
 
 func _on_timer_timeout() -> void:
 	if navigator.target_position != _player.position:

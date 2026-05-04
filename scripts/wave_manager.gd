@@ -51,7 +51,7 @@ func get_spawn_position() -> Vector2:
 func pick_enemy_scene() -> PackedScene:
 	var roll = randf()
 	var cumulative = 0.0
-	for i in enemy_scenes.size():
+	for i in range(enemy_scenes.size()):
 		cumulative += enemy_ratios[i]
 		if roll < cumulative:
 			return enemy_scenes[i]
@@ -70,10 +70,10 @@ func enemy_died():
 	enemies_alive -= 1
 	hud.update_enemies(enemies_alive + enemies_remaining_to_spawn)
 	print("Alive: ", enemies_alive, " | Still to spawn: ", enemies_remaining_to_spawn)
-	if enemies_remaining_to_spawn > 0:
-		await get_tree().create_timer(1).timeout
-		spawn_enemy(get_spawn_position())
-	elif enemies_alive <= 0:
+	#if enemies_remaining_to_spawn > 0:
+		#await get_tree().create_timer(1).timeout
+		#spawn_enemy(get_spawn_position())
+	if enemies_alive <= 0:
 		print("Wave ", current_wave, " complete!")
 		await get_tree().create_timer(2.0).timeout
 		start_wave()

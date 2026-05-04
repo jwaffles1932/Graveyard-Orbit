@@ -45,7 +45,7 @@ func _physics_process(delta: float) -> void:
 	if not is_on_floor():
 		velocity.y += _gravity * delta
 		
-		if !state_machine.current_state.get_state_name() == PlayerDeathState.state_name:
+		if state_machine.current_state.get_state_name() != PlayerDeathState.state_name:
 			state_machine.transition(PlayerJumpState.state_name)
 		
 	# Rotate weapon towards mouse

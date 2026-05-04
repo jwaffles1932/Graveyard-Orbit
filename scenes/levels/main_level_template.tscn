@@ -86,6 +86,7 @@ script = ExtResource("12_xkqt6")
 enemy_scenes = Array[PackedScene]([ExtResource("3_qnfex"), ExtResource("13_ucsg7"), ExtResource("14_dda6b"), ExtResource("15_qevf1")])
 spawn_points = [NodePath("SpawnPoint"), NodePath("SpawnPoint2"), NodePath("SpawnPoint3"), NodePath("SpawnPoint4"), NodePath("SpawnPoint5"), NodePath("SpawnPoint6"), NodePath("SpawnPoint7"), NodePath("SpawnPoint8"), NodePath("SpawnPoint9"), NodePath("SpawnPoint10")]
 min_spawn_distance = 20.0
+max_on_screen = 30
 
 [node name="SpawnPoint" type="Marker2D" parent="WaveManager" unique_id=1797848805]
 position = Vector2(0, -388)

@@ -17,7 +17,7 @@ max_move_speed = 200.0
 metadata/_custom_type_script = "uid://dy1roge8u8fpg"
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_nenq2"]
-size = Vector2(13, 22)
+size = Vector2(14, 22)
 
 [sub_resource type="Animation" id="Animation_nenq2"]
 step = 0.125
