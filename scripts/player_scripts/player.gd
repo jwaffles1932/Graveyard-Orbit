@@ -11,7 +11,7 @@ var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var horizontal_input: float = 0
 var current_weapon_index = 0
 var is_invincible: bool = false
-var invincibility_duration: float = 1.0
+var invincibility_duration: float = 0.5
 var dead : bool = false
 
 enum Facing {

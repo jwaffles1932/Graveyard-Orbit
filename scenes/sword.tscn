@@ -70,11 +70,12 @@ _data = {
 }
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ej6i0"]
-size = Vector2(40, 10)
+size = Vector2(45, 10)
 
 [node name="Sword" type="Node2D" unique_id=1266664139]
 texture_filter = 1
 script = ExtResource("1_ycbs3")
+damage = 25
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=384250924]
 texture = SubResource("AtlasTexture_s4ec8")
@@ -88,7 +89,7 @@ collision_layer = 0
 collision_mask = 4
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=158620703]
-position = Vector2(9, 0)
+position = Vector2(11.5, 0)
 shape = SubResource("RectangleShape2D_ej6i0")
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1646705232]
