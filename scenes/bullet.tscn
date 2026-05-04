@@ -1,10 +1,14 @@
 [gd_scene format=3 uid="uid://md3058hi60u8"]
 
-[ext_resource type="Texture2D" uid="uid://bg5nswhegygal" path="res://placeholder assets/icon.svg" id="1_mkf8s"]
 [ext_resource type="Script" uid="uid://chvn3kf12f6je" path="res://scripts/weapon_scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="2_y25gk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_h1aey"]
 size = Vector2(6, 6)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_l5glv"]
+atlas = ExtResource("2_y25gk")
+region = Rect2(15, 9, 6, 3)
 
 [node name="Bullet" type="Area2D" unique_id=87529363]
 collision_layer = 4
@@ -15,7 +19,6 @@ script = ExtResource("1_y25gk")
 shape = SubResource("RectangleShape2D_h1aey")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=980957974]
-scale = Vector2(0.05, 0.05)
-texture = ExtResource("1_mkf8s")
+texture = SubResource("AtlasTexture_l5glv")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
