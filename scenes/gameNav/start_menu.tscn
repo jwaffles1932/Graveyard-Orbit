@@ -106,6 +106,7 @@ texture = ExtResource("2_m7x51")
 stretch_mode = 4
 
 [node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=545906154]
+process_mode = 3
 stream = ExtResource("5_2gvye")
 parameters/looping = true
 
