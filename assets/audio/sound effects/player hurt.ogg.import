@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://ch5qwiqr46pcg"
+path="res://.godot/imported/player hurt.ogg-b3ef023adcf04019b293f0ed60a0827d.oggvorbisstr"
+
+[deps]
+
+source_file="res://assets/audio/sound effects/player hurt.ogg"
+dest_files=["res://.godot/imported/player hurt.ogg-b3ef023adcf04019b293f0ed60a0827d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0.0
+bpm=0.0
+beat_count=0
+bar_beats=4

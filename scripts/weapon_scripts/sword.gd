@@ -8,6 +8,7 @@ extends Node2D
 
 @onready var player = $"../.."
 @onready var sprite = $Sprite2D
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 var can_attack: bool = true
 
 func _ready() -> void:
@@ -19,11 +20,13 @@ func attack():
 	
 	can_attack = false
 	animation_player.play("attack")
+	audio_player.play()
 	hitbox.monitoring = true
 	await get_tree().create_timer(0.2).timeout
 	hitbox.monitoring = false
 	await get_tree().create_timer(attack_cooldown).timeout
 	can_attack = true
+	
 
 func _on_area_2d_body_entered(body):
 	if body.has_method("take_damage"):

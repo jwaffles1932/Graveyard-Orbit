@@ -3,11 +3,12 @@ extends Node2D
 const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var damage: int = 80
 @export var bullet_speed: float = 800.0
-@export var max_distance: float = 500.0
+@export var max_distance: float = 600.0
 @export var fire_cooldown: float = 1.5
 
 @onready var sprite = $Sprite2D
 @onready var weapon = $".."
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var can_shoot: bool = true
 
@@ -40,7 +41,8 @@ func shoot():
 	bullet.global_position = from_position
 	bullet.rotation = direction.angle()
 	bullet.penetration = 3
-	bullet.knockback_strength = 1000
+	bullet.knockback_strength = 500
 	
 	owner.add_child(bullet)
 	bullet.global_transform = $Muzzle.global_transform
+	audio_player.play()

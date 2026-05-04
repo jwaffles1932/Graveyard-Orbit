@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://brnajagaryxiq"]
 
 [ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="1_4toi0"]
+[ext_resource type="AudioStream" uid="uid://c463th47kuf6q" path="res://assets/audio/sound effects/railgun.wav" id="2_pnsbg"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_pnsbg"]
 atlas = ExtResource("1_4toi0")
@@ -16,3 +17,6 @@ offset = Vector2(-3, -2)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=1886984309]
 position = Vector2(27, 2)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1615004274]
+stream = ExtResource("2_pnsbg")

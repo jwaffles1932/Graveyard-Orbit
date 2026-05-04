@@ -1,0 +1,24 @@
+[remap]
+
+importer="wav"
+type="AudioStreamWAV"
+uid="uid://kasgqitwecvx"
+path="res://.godot/imported/background battle music.wav-4e01120e49dcc5ef6728a32d71d647cc.sample"
+
+[deps]
+
+source_file="res://assets/audio/music/background battle music.wav"
+dest_files=["res://.godot/imported/background battle music.wav-4e01120e49dcc5ef6728a32d71d647cc.sample"]
+
+[params]
+
+force/8_bit=false
+force/mono=false
+force/max_rate=false
+force/max_rate_hz=44100
+edit/trim=false
+edit/normalize=false
+edit/loop_mode=2
+edit/loop_begin=0
+edit/loop_end=-1
+compress/mode=2

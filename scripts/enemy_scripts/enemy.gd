@@ -1,6 +1,6 @@
 class_name Enemy extends CharacterBody2D
 
-@export var attack_range: float = 50.0
+@export var attack_range: float = 35
 @export var attack_damage: int = 1
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
@@ -10,6 +10,7 @@ class_name Enemy extends CharacterBody2D
 @onready var state_machine: StateMachine = $StateMachine
 @onready var navigator: Navigator = $Navigator
 @onready var timer: Timer = $Timer
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 var damage_source: Node
 var _player: Player
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -85,6 +86,8 @@ func handle_direction_facing() -> void:
 		_direction_facing = Facing.Left
 
 func take_damage(damage: int):
+	audio_player.play()
+	
 	#color effect
 	$Sprite2D.modulate = Color.WHITE*2
 	var tween = get_tree().create_tween()

@@ -11,6 +11,7 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 
 @onready var sprite = $Sprite2D
 @onready var player = $"../.."
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var can_shoot: bool = true
 
@@ -53,3 +54,4 @@ func shoot():
 		
 		owner.add_child(bullet)
 		bullet.global_transform = $Muzzle.global_transform
+		audio_player.play()
