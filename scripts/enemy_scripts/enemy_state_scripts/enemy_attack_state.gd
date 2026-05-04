@@ -11,7 +11,7 @@ func state_entered() -> void:
 	enemy.velocity.x = 0
 	
 func state_process(delta: float) -> void:
-	animation_player.play("enemy_idle")
+	animation_player.play("enemy_attack")
 	
 	var dist = enemy.global_position.distance_to(enemy._player.global_position)
 	if dist > enemy.attack_range:

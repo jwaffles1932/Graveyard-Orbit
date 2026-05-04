@@ -1,6 +1,6 @@
 class_name Enemy extends CharacterBody2D
 
-@export var attack_range: float = 35
+@export var attack_range: float = 40
 @export var attack_damage: int = 1
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
@@ -11,6 +11,7 @@ class_name Enemy extends CharacterBody2D
 @onready var navigator: Navigator = $Navigator
 @onready var timer: Timer = $Timer
 @onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
+
 var damage_source: Node
 var _player: Player
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
@@ -59,7 +60,7 @@ func _physics_process(delta: float) -> void:
 	if navigator._moving_to != null:
 		# If the distance to the next point is less than the tile size go to next point
 		
-		if navigator._moving_to.graph_position.distance_to(position) < tile_size:
+		if navigator._moving_to.graph_position.distance_to(position) <= tile_size:
 			navigator.go_to_next_point_in_path()
 		else:
 			
@@ -114,7 +115,11 @@ func die():
 func _on_timer_timeout() -> void:
 	if navigator.target_position != _player.position:
 		navigator.update_path(_player)
-
+	elif (navigator._path.size() == 0 and position.distance_to(_player.position) > tile_size):
+		navigator.update_path(_player)
+	#elif abs(position.x) < abs(navigator._coming_from.graph_position.x):
+		#navigator.update_path(_player)
+	
 # Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
 func _input(event):
 	if event is InputEventKey and event.pressed:
