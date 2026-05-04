@@ -6,6 +6,8 @@ const bulletPath = preload('res://scenes/bullet.tscn')
 @onready var sprite: Sprite2D = $Sprite2D
 @onready var animation_player: AnimationPlayer = $AnimationPlayer
 @onready var state_machine: StateMachine = $StateMachine
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
+
 var weapon_offsets : Array[Vector2]
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var horizontal_input: float = 0
@@ -119,14 +121,15 @@ func handle_direction_facing() -> void:
 		_direction_facing = Facing.Left
 	
 # Removed the ranged weapon since the weapon has the code.
-func take_damage(damage: int) -> void:
+func take_damage(damage: int) -> void:	
 	if is_invincible:
 		return
+	audio_player.play()
 	health.set_current_health(health.current_health - damage)
 	is_invincible = true
 	await get_tree().create_timer(invincibility_duration).timeout
 	is_invincible = false
-	
+		
 func player_died() -> void:
 	state_machine.transition(PlayerDeathState.state_name)
 	dead = true

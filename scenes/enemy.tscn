@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://c781kpn1iiwe1" path="res://scripts/pathfinding_scripts/(new)navigator.gd" id="6_xwavj"]
 [ext_resource type="Script" uid="uid://dongwjugfl60b" path="res://scripts/health_bar.gd" id="7_nenq2"]
 [ext_resource type="Texture2D" uid="uid://d2rw8yj66kkm2" path="res://original assets/ui/enemy_health.png" id="8_md484"]
+[ext_resource type="AudioStream" uid="uid://c1lglfvhelyw6" path="res://assets/audio/sound effects/enemy hurt.wav" id="9_ipns3"]
 
 [sub_resource type="Resource" id="Resource_xwavj"]
 script = ExtResource("2_c4w8v")
@@ -207,5 +208,8 @@ expand_mode = 1
 offset_right = 22.0
 offset_bottom = 7.0
 texture = SubResource("AtlasTexture_w8i8w")
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=77791997]
+stream = ExtResource("9_ipns3")
 
 [connection signal="timeout" from="Timer" to="." method="_on_timer_timeout"]
