@@ -50,8 +50,12 @@ custom_minimum_size = Vector2(480, 0)
 layout_mode = 2
 theme = ExtResource("1_liyum")
 
+[node name="screen toggle" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1803083550]
+layout_mode = 2
+text = "WINDOWED"
+alignment = 0
+
 [node name="volume control" type="VBoxContainer" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=603149059]
-visible = false
 layout_mode = 2
 
 [node name="Label" type="Label" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control" unique_id=809344892]
@@ -60,11 +64,7 @@ text = "VOLUME"
 
 [node name="volume slide" type="HSlider" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control" unique_id=1963457073]
 layout_mode = 2
-
-[node name="screen toggle" type="Button" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1803083550]
-layout_mode = 2
-text = "WINDOWED"
-alignment = 0
+max_value = 10.0
 
 [node name="control scheme" type="OptionButton" parent="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer" unique_id=970886489]
 visible = false
@@ -84,7 +84,7 @@ layout_mode = 2
 text = "QUIT"
 alignment = 0
 
-[connection signal="value_changed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control/volume slide" to="." method="_on_volume_slide_value_changed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/screen toggle" to="." method="_on_screen_toggle_pressed"]
+[connection signal="value_changed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/volume control/volume slide" to="." method="_on_volume_slide_value_changed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/exit" to="." method="_on_exit_pressed"]
 [connection signal="pressed" from="CanvasLayer/PanelContainer/MarginContainer/VBoxContainer/quit" to="." method="_on_quit_pressed"]

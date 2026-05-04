@@ -34,5 +34,4 @@ func _on_screen_toggle_pressed() -> void:
 		screenMode = 0;
 
 func _on_volume_slide_value_changed(value: float) -> void:
-	pass # Replace with function body.
-	#may have to wait for some audio to be added
+	AudioServer.set_bus_volume_linear(0, value/10.0)

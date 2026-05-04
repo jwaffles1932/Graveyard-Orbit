@@ -14,6 +14,7 @@ var current_scene = null
 #option menu node
 var o = null;
 
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	process_mode = Node.PROCESS_MODE_ALWAYS
@@ -57,6 +58,7 @@ func open_scene_overlay(scene) -> Node:
 	get_tree().root.add_child(overlay)
 	return overlay
 
+	
 #pause with options menu opening
 func toggle_pause() -> void:
 	#pause or unpause based on current value
