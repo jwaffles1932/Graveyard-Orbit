@@ -121,7 +121,7 @@ func _on_timer_timeout() -> void:
 		#navigator.update_path(_player)
 	
 # Kill enemies for wave spawning/increasing testing "press P to kill all enemies"
-func _input(event):
-	if event is InputEventKey and event.pressed:
-		if event.keycode == KEY_P:
-			health.set_current_health(0)
+#func _input(event):
+	#if event is InputEventKey and event.pressed:
+		#if event.keycode == KEY_P:
+			#health.set_current_health(0)
