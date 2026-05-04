@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dgbbfh1ubrjvt" path="res://scripts/weapon_scripts/shotgun.gd" id="1_voyse"]
 [ext_resource type="Texture2D" uid="uid://cxgihjygi0x3s" path="res://original assets/player/weapons.png" id="2_gnj2g"]
+[ext_resource type="AudioStream" uid="uid://djmqwagc1na2k" path="res://assets/audio/sound effects/shotgun.wav" id="3_1ya1i"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_1ya1i"]
 atlas = ExtResource("2_gnj2g")
@@ -17,3 +18,6 @@ offset = Vector2(7, -2)
 
 [node name="Muzzle" type="Marker2D" parent="." unique_id=492336237]
 position = Vector2(15, -4)
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1868270015]
+stream = ExtResource("3_1ya1i")

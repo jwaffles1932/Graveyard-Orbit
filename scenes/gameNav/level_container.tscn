@@ -8,8 +8,9 @@
 [ext_resource type="PackedScene" uid="uid://ouc3hdhtbey1" path="res://scenes/player_ui.tscn" id="4_16l6p"]
 [ext_resource type="PackedScene" uid="uid://dqgw6rsimrov4" path="res://scenes/level_ui.tscn" id="5_7mpwc"]
 [ext_resource type="PackedScene" uid="uid://bft1fs8fmn7uh" path="res://scenes/gameNav/game_over.tscn" id="7_tl77k"]
+[ext_resource type="AudioStream" uid="uid://kasgqitwecvx" path="res://assets/audio/music/background battle music.wav" id="9_7mpwc"]
 
-[sub_resource type="Resource" id="Resource_16l6p"]
+[sub_resource type="Resource" id="Resource_3rwan"]
 resource_local_to_scene = true
 resource_name = "PlayerMovementStats"
 script = ExtResource("3_tl77k")
@@ -43,7 +44,7 @@ render_target_update_mode = 4
 script = ExtResource("4_7mpwc")
 
 [node name="Player" parent="resContainer/levelPort/MainLevelTemplate" unique_id=287193624 instance=ExtResource("2_yr8o3")]
-movement_stats = SubResource("Resource_16l6p")
+movement_stats = SubResource("Resource_3rwan")
 
 [node name="Sword" parent="resContainer/levelPort/MainLevelTemplate/Player/Weapon" parent_id_path=PackedInt32Array(287193624, 914296972) index="1" unique_id=1266664139]
 visible = true
@@ -67,5 +68,10 @@ layout_mode = 1
 [node name="gameOver" parent="." unique_id=993654972 instance=ExtResource("7_tl77k")]
 visible = false
 layout_mode = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2087848042]
+stream = ExtResource("9_7mpwc")
+volume_db = -10.0
+autoplay = true
 
 [editable path="resContainer/levelPort/MainLevelTemplate/Player"]

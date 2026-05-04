@@ -4,6 +4,7 @@ extends Control
 @onready var player = find_child("Player")
 @onready var hud = find_child("HUD")
 @onready var gameOver = find_child("gameOver")
+@onready var audio_player: AudioStreamPlayer = $AudioStreamPlayer
 
 var TILESIZE = 32
 
@@ -21,6 +22,8 @@ func _ready() -> void:
 	player.cam.limit_right = 52*TILESIZE
 	player.cam.limit_top = -52*TILESIZE
 	player.cam.limit_bottom = 3*TILESIZE
+	
+	audio_player.play()
 	
 func _check_for_win(wave) -> void:
 	if (wave > 10):

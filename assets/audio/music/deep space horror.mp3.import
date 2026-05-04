@@ -1,0 +1,19 @@
+[remap]
+
+importer="mp3"
+type="AudioStreamMP3"
+uid="uid://1qqsvkwnlvjv"
+path="res://.godot/imported/deep space horror.mp3-e69f1204c3ec905acb66ae3909537972.mp3str"
+
+[deps]
+
+source_file="res://assets/audio/music/deep space horror.mp3"
+dest_files=["res://.godot/imported/deep space horror.mp3-e69f1204c3ec905acb66ae3909537972.mp3str"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

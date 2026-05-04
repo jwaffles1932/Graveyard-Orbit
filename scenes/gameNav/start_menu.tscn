@@ -4,6 +4,7 @@
 [ext_resource type="Shader" uid="uid://csmd6x1rv5rpq" path="res://scripts/ui_scripts/stars.gdshader" id="2_h61rw"]
 [ext_resource type="Texture2D" uid="uid://c5vxierr2kb08" path="res://original assets/go-start.png" id="2_m7x51"]
 [ext_resource type="Theme" uid="uid://bqowbv5wmhxky" path="res://ui_theme.tres" id="2_thu50"]
+[ext_resource type="AudioStream" uid="uid://1qqsvkwnlvjv" path="res://assets/audio/music/deep space horror.mp3" id="5_2gvye"]
 
 [sub_resource type="Theme" id="Theme_m7x51"]
 
@@ -100,6 +101,10 @@ size_flags_horizontal = 8
 size_flags_vertical = 0
 texture = ExtResource("2_m7x51")
 stretch_mode = 4
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=545906154]
+stream = ExtResource("5_2gvye")
+parameters/looping = true
 
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/start_button" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="buttons_layer/MarginContainer/menu/option_button" to="." method="_on_option_button_pressed"]
