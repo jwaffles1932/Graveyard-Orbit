@@ -1,6 +1,6 @@
 class_name Enemy extends CharacterBody2D
 
-@export var attack_range: float = 40
+@export var attack_range: float = 35
 @export var attack_damage: int = 1
 @export var health: HealthComponent
 @export var movement_stats: MovementStats
