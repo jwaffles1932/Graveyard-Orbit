@@ -13,10 +13,12 @@ var current_weapon_index = 0
 var is_invincible: bool = false
 var invincibility_duration: float = 3.0
 var dead : bool = false
+
 enum Facing {
 	Left,
 	Right
 }
+
 var _direction_facing = Facing.Right
 # Create list of player states and pass in self to set value in PlayerState constructor
 func _ready() -> void:

@@ -28,17 +28,30 @@ func go_to_next_point_in_path() -> void:
 	_moving_to = _path.pop_back()
 	
 func is_jump_gap() -> bool:
-	var jump_type: int = 1 << 4
 	if _moving_to == null or _coming_from == null:
 		return false
-		
-	if (
-			_moving_to.point_type & jump_type
-			and _coming_from.point_type & jump_type
-			and _coming_from.graph_position.y >= _moving_to.graph_position.y
-	):
+
+	var from = _coming_from.graph_position
+	var to = _moving_to.graph_position
+
+	var dx = abs(to.x - from.x)
+	var dy = to.y - from.y
+
+	# Only jump if:
+	# 1. There's horizontal movement
+	# 2. And either:
+	#    - gap (no floor)
+	#    - or upward movement
+
+	if dx == 0:
+		return false
+
+	# upward or diagonal jump
+	if dy < 0:
 		return true
-		
+
+	# horizontal gap (same height but not adjacent)
+	if dy == 0 and dx > 32: # or tile_size
+		return true
+
 	return false
-		
-	
