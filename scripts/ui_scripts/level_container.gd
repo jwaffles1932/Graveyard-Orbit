@@ -5,6 +5,8 @@ extends Control
 @onready var hud = find_child("HUD")
 @onready var gameOver = find_child("gameOver")
 
+var TILESIZE = 32
+
 signal is_ready(p, h)
 
 func _ready() -> void:
@@ -13,6 +15,12 @@ func _ready() -> void:
 	gameOver.visible = false
 	player.health.health_depleted.connect(_trigger_loss)
 	hud.new_wave.connect(_check_for_win)
+	
+	#limit player cam to level borders
+	player.cam.limit_left = -52*TILESIZE
+	player.cam.limit_right = 52*TILESIZE
+	player.cam.limit_top = -52*TILESIZE
+	player.cam.limit_bottom = 3*TILESIZE
 	
 func _check_for_win(wave) -> void:
 	if (wave > 10):
