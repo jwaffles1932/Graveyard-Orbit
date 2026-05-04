@@ -14,6 +14,8 @@ var damage_source: Node
 var _player: Player
 var _gravity: float = ProjectSettings.get_setting("physics/2d/default_gravity")
 var direction: float
+const KNOCKBACK_DECAY = 20
+
 
 enum Facing {
 	Left,
@@ -53,7 +55,10 @@ func _physics_process(delta: float) -> void:
 	" FLOOR=", is_on_floor(),
 	" VEL=", velocity,
 	" POS=", position
-)
+)	
+	# Apply knockback decay (reduces velocity over time)
+	velocity = velocity.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
+	
 	# Always apply gravity reguardless of state
 	if not is_on_floor():
 		velocity.y += _gravity * delta

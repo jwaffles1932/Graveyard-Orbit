@@ -7,9 +7,10 @@ const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var fire_cooldown: float = 0.4
 @export var bullet_num: int = 5
 @export var spread: float = 0.2
+@export var knockback_strength: int = 500
 
 @onready var sprite = $Sprite2D
-@onready var weapon = $".."
+@onready var player = $"../.."
 
 var can_shoot: bool = true
 
@@ -26,6 +27,19 @@ func shoot():
 	
 	var from_position = $Muzzle.global_position
 	var to_position = get_global_mouse_position()
+	
+	# Calculating the knockback for the shotgun
+	var from_player_position = player.global_position
+	var knockback_direction = (to_position - from_player_position).normalized()
+	
+	var knockback = -knockback_direction * knockback_strength
+	
+	player.velocity += knockback
+		
+	# Clamp the minimum distance to stabilize direction
+	if to_position.distance_to(from_position) < 100:
+		to_position = from_position + (to_position - from_position).normalized() * 100
+	
 	var direction = (to_position - from_position).normalized()
 	
 	# Rotating the bullets to be able to shoot multiple
