@@ -30,7 +30,7 @@ func _on_area_2d_body_entered(body):
 		var player_current_health = player.get_node("HealthComponent").get_current_health()
 		var player_max_health = player.get_node("HealthComponent").get_max_health()
 		
-		# Knockback for enemies
+		# Knockback for enemies with the sword
 		var from_player_position = player.global_position
 		var to_position = get_global_mouse_position()
 		var knockback_direction = (to_position - from_player_position).normalized()

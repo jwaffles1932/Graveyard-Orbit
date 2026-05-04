@@ -3,7 +3,7 @@ extends Node2D
 const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var damage: int = 80
 @export var bullet_speed: float = 800.0
-@export var max_distance: float = 2500.0
+@export var max_distance: float = 500.0
 @export var fire_cooldown: float = 1.5
 
 @onready var sprite = $Sprite2D
@@ -40,6 +40,7 @@ func shoot():
 	bullet.global_position = from_position
 	bullet.rotation = direction.angle()
 	bullet.penetration = 3
+	bullet.knockback_strength = 1000
 	
 	owner.add_child(bullet)
 	bullet.global_transform = $Muzzle.global_transform

@@ -3,7 +3,7 @@ extends Node2D
 const bullet_scene = preload("res://scenes/bullet.tscn")
 @export var damage: int = 20
 @export var bullet_speed: float = 200.0
-@export var max_distance: float = 500.0
+@export var max_distance: float = 100.0
 @export var fire_cooldown: float = 0.4
 @export var bullet_num: int = 5
 @export var spread: float = 0.2
@@ -32,18 +32,14 @@ func shoot():
 	if to_position.distance_to(from_position) < 100:
 		to_position = from_position + (to_position - from_position).normalized() * 100
 	
-	var direction = (to_position - from_position).normalized()
-	
-	var knockback = -direction * knockback_strength
-	
-	player.velocity += knockback
-
+	var direction = (to_position - from_position).normalized()	
 	
 	# Rotating the bullets to be able to shoot multiple
 	for index in range(bullet_num):
 		var bullet = bullet_scene.instantiate()
 		bullet.damage = damage
 		bullet.max_distance = max_distance
+		bullet.knockback_strength = 150
 		
 		print("Shooting bullet ", index)
 		
