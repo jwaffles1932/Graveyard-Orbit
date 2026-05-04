@@ -41,8 +41,8 @@ func _ready() -> void:
 	# use get_parent for test level 1
 	# use get_tree() for test level 2
 	
-	_player = get_tree().get_first_node_in_group("Player") as Player
-	#_player = get_parent().player
+	#_player = get_tree().get_first_node_in_group("Player") as Player
+	_player = get_parent().player
 	await get_tree().process_frame
 	navigator.update_path(_player)
 	
@@ -50,12 +50,6 @@ func _ready() -> void:
 
 func _physics_process(delta: float) -> void:
 	
-	print(
-	#"STATE=", state_machine.current_state.get_state_name(),
-	" FLOOR=", is_on_floor(),
-	" VEL=", velocity,
-	" POS=", position
-)	
 	# Apply knockback decay (reduces velocity over time)
 	velocity = velocity.move_toward(Vector2.ZERO, KNOCKBACK_DECAY * delta)
 	
