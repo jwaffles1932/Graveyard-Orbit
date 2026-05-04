@@ -4,6 +4,7 @@ extends Node2D
 @onready var animation_player = $AnimationPlayer
 @export var damage: int = 20
 @export var attack_cooldown: float = 0.5
+@export var knockback_strength: int = 300
 
 @onready var player = $"../.."
 @onready var sprite = $Sprite2D
@@ -15,6 +16,7 @@ func _ready() -> void:
 func attack():
 	if !can_attack:
 		return
+	
 	can_attack = false
 	animation_player.play("attack")
 	hitbox.monitoring = true
@@ -28,14 +30,17 @@ func _on_area_2d_body_entered(body):
 		var player_current_health = player.get_node("HealthComponent").get_current_health()
 		var player_max_health = player.get_node("HealthComponent").get_max_health()
 		
+		# Knockback for enemies
+		var from_player_position = player.global_position
+		var to_position = get_global_mouse_position()
+		var knockback_direction = (to_position - from_player_position).normalized()
+		var knockback = knockback_direction * knockback_strength
+		
+		body.velocity += knockback
+		
 		body.take_damage(damage)
 		
 		var enemy_health = body.get_node("HealthComponent").get_current_health()   
 
 		if enemy_health <= 0 and player_current_health < player_max_health:
-			player.get_node("HealthComponent").set_current_health(player_current_health + 2)
-
-			
-		
-		#if initial_health <= 0 and player_current_health < player_max_health:			
-		#	player.get_node("HealthComponent").set_current_health(player_current_health + 1)
+			player.get_node("HealthComponent").set_current_health(player_current_health + 1)

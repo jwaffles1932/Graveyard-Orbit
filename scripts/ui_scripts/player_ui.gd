@@ -55,7 +55,7 @@ func _on_current_health_changed(difference) -> void:
 		tween.tween_property(player, "modulate", Color.WHITE, 0.75)
 		tween.tween_property(healthBar, "modulate", Color.WHITE, 0.5)
 	
-func _on_wave_changed() -> void:
+func _on_wave_changed(wave) -> void:
 	initial_update = true
 	
 func _on_enemies_changed(count) -> void:
