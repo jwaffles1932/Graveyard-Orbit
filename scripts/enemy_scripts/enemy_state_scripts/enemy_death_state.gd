@@ -16,3 +16,6 @@ func state_process(_delta: float) -> void:
 func state_physics_process(_delta: float) -> void:
 	if enemy.velocity != Vector2.ZERO:
 		enemy.velocity = Vector2.ZERO
+
+func exit() -> void:
+	enemy.queue_free()

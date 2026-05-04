@@ -83,31 +83,31 @@ spawn_points = [NodePath("SpawnPoint"), NodePath("SpawnPoint2"), NodePath("Spawn
 min_spawn_distance = 20.0
 
 [node name="SpawnPoint" type="Marker2D" parent="WaveManager" unique_id=1797848805]
-position = Vector2(0, -375)
+position = Vector2(0, -388)
 
 [node name="SpawnPoint2" type="Marker2D" parent="WaveManager" unique_id=64561242]
-position = Vector2(180, -7)
+position = Vector2(8, -188)
 
 [node name="SpawnPoint3" type="Marker2D" parent="WaveManager" unique_id=1762071122]
-position = Vector2(0, -832)
+position = Vector2(0, -857)
 
 [node name="SpawnPoint4" type="Marker2D" parent="WaveManager" unique_id=1398879152]
 position = Vector2(-782, -438)
 
 [node name="SpawnPoint5" type="Marker2D" parent="WaveManager" unique_id=1740064576]
-position = Vector2(810, -416)
+position = Vector2(810, -430)
 
 [node name="SpawnPoint6" type="Marker2D" parent="WaveManager" unique_id=567544764]
-position = Vector2(1596, -894)
+position = Vector2(1431, -964)
 
 [node name="SpawnPoint7" type="Marker2D" parent="WaveManager" unique_id=1706900340]
-position = Vector2(-1549, -887)
+position = Vector2(-1395, -957)
 
 [node name="SpawnPoint8" type="Marker2D" parent="WaveManager" unique_id=1061695766]
-position = Vector2(-1550, -132)
+position = Vector2(-1533, -159)
 
 [node name="SpawnPoint9" type="Marker2D" parent="WaveManager" unique_id=556384339]
-position = Vector2(1586, -129)
+position = Vector2(1580, -150)
 
 [node name="SpawnPoint10" type="Marker2D" parent="WaveManager" unique_id=510968911]
-position = Vector2(3, -1127)
+position = Vector2(11, -1135)
